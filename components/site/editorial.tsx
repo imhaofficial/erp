@@ -40,10 +40,10 @@ export function PageMasthead({
 
 export function SiteNav({ active }: { active?: string }) {
     const items = [
-        { href: "/product", label: "Product" },
-        { href: "/modules", label: "Modules" },
-        { href: "/compliance", label: "Compliance" },
-        { href: "/pricing", label: "Pricing" },
+        { href: "/", label: "Product" },
+        { href: "/#modules", label: "Modules" },
+        { href: "/#compliance", label: "Compliance" },
+        { href: "/contact", label: "Contact" },
     ];
     return (
         <nav className="hidden items-center gap-8 md:flex">

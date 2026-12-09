@@ -1,11 +1,10 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
-import { AuthProvider } from '@/components/zustand/auth-provider'
 
 export const metadata: Metadata = {
   title: { default: 'Nizam ERP | Workforce & Rental Management', template: '%s | Nizam ERP' },
-  description: 'A complete workforce, manpower, rental, HR and finance ERP workspace for Saudi operations.',
+  description: 'A complete workforce, manpower, rental, HR and finance ERP workspace for UAE operations.',
   icons: {
     icon: [
       {
@@ -37,13 +36,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <AuthProvider>
-
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
-      </AuthProvider>
     </html>
   )
 }

@@ -25,7 +25,7 @@ export const signUpSchema = z.object({
   email: emailSchema,
   password: passwordSchema,
   companyName: z.string().trim().min(2, "Enter your company").max(160),
-  companyCity: z.string().trim().min(2).max(80).default("Riyadh"),
+  companyCity: z.string().trim().min(2).max(80).default("Dubai"),
   vatNumber: z.string().trim().max(32).optional(),
 });
 
