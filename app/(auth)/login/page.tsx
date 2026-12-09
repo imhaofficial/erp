@@ -7,15 +7,16 @@ import { ArrowRight } from "lucide-react";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { Field } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { useAuthStore } from "@/lib/auth-store";
-import { ApiError } from "@/lib/api";
+import { buildSession, writeSession } from "@/lib/session";
 import { signInSchema, flattenZodErrors } from "@/lib/validators";
+
+const DEMO_EMAIL = "nadia@nizam-erp.ae";
+const DEMO_PASSWORD = "NizamDemo2026!";
 
 export default function LoginPage() {
   const router = useRouter();
-  const signIn = useAuthStore((s) => s.signIn);
 
-  const [form, setForm] = useState({ email: "", password: "" });
+  const [form, setForm] = useState({ email: DEMO_EMAIL, password: DEMO_PASSWORD });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -39,26 +40,9 @@ export default function LoginPage() {
 
     setLoading(true);
 
-    try {
-      await signIn(parsed.data.email, parsed.data.password);
-      router.replace("/workspace");
-    } catch (err) {
-      if (err instanceof ApiError) {
-        setFormError(err.message);
-
-        if (err.errors.length) {
-          setErrors(
-            Object.fromEntries(
-              err.errors.map((x) => [x.field || "_", x.message]),
-            ),
-          );
-        }
-      } else {
-        setFormError("Something went wrong. Please try again.");
-      }
-    } finally {
-      setLoading(false);
-    }
+    // Demo session only — no auth server, no credentials transmitted.
+    writeSession(buildSession({ email: parsed.data.email }));
+    router.replace("/dashboard");
   }
 
   return (
@@ -97,7 +81,7 @@ export default function LoginPage() {
           name="email"
           type="email"
           autoComplete="email"
-          placeholder="you@company.sa"
+          placeholder="you@company.ae"
           value={form.email}
           onChange={(e) => set("email", e.target.value)}
           error={errors.email}
@@ -131,14 +115,15 @@ export default function LoginPage() {
       <div className="mt-5 flex items-center gap-3">
         <span className="h-px flex-1 bg-stone-200" />
         <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-stone-400">
-          Secure session
+          Demo session
         </span>
         <span className="h-px flex-1 bg-stone-200" />
       </div>
 
       <p className="mt-3 font-mono text-[10px] leading-relaxed text-stone-400">
-        Access tokens are short-lived. Refresh rotates on every use. Signing out
-        revokes the session on all devices.
+        Prototype sign-in: any email and password opens the workspace. No
+        credentials are sent anywhere — the session is stored in this browser
+        only.
       </p>
     </AuthShell>
   );

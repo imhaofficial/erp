@@ -55,7 +55,7 @@ export default function ContactPage() {
         <PageMasthead
           eyebrow="Contact · Nizam"
           title="Talk to the people who built it."
-          lede="Sales, onboarding, and support are the same team. Most inquiries reach a founder within one working day, Riyadh time."
+          lede="Sales, onboarding, and support are the same team. Most inquiries reach a founder within one working day, Dubai time."
         />
 
         <section className="grid grid-cols-1 gap-12 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20 lg:py-24">
@@ -72,7 +72,7 @@ export default function ContactPage() {
                 </h3>
                 <p className="mt-2 text-[13px] text-stone-600">
                   We&apos;ll reply to {form.email || "your email"} within one
-                  working day, Riyadh time.
+                  working day, Dubai time.
                 </p>
                 <button
                   onClick={() => setStatus("idle")}
@@ -150,7 +150,7 @@ export default function ContactPage() {
                     <option>Demo</option>
                     <option>Onboarding</option>
                     <option>Pricing</option>
-                    <option>ZATCA / compliance</option>
+                    <option>UAE VAT / compliance</option>
                     <option>Support</option>
                     <option>Partnership</option>
                   </select>
@@ -176,7 +176,7 @@ export default function ContactPage() {
                 )}
                 <div className="flex items-center justify-between pt-2">
                   <p className="font-mono text-[10.5px] text-stone-400">
-                    Riyadh time · replies within 1 working day
+                    Dubai time · replies within 1 working day
                   </p>
                   <button
                     disabled={status === "sending"}
@@ -217,8 +217,8 @@ export default function ContactPage() {
                 {
                   icon: MapPin,
                   label: "Head office",
-                  value: "King Fahd Road, Olaya · Riyadh 12213",
-                  href: "https://maps.google.com/?q=King+Fahd+Road+Olaya+Riyadh",
+                  value: "Bay Square, Business Bay · Dubai",
+                  href: "https://maps.google.com/?q=Business+Bay+Dubai",
                 },
               ].map((item) => {
                 const Icon = item.icon;
@@ -251,7 +251,7 @@ export default function ContactPage() {
               </div>
               <div className="mt-3 divide-y divide-stone-100">
                 <div className="flex justify-between py-2 text-[13px]">
-                  <span className="text-stone-600">Sunday – Thursday</span>
+                  <span className="text-stone-600">Monday – Friday</span>
                   <span className="font-mono text-stone-900">
                     08:00 – 18:00
                   </span>
@@ -263,7 +263,7 @@ export default function ContactPage() {
                   </span>
                 </div>
                 <div className="flex justify-between py-2 text-[13px]">
-                  <span className="text-stone-600">Friday</span>
+                  <span className="text-stone-600">Saturday</span>
                   <span className="font-mono text-stone-400">Closed</span>
                 </div>
               </div>

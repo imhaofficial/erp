@@ -7,22 +7,29 @@ import { ArrowRight } from "lucide-react";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { Field } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { useAuthStore, type SignUpInput } from "@/lib/auth-store";
-import { ApiError } from "@/lib/api";
+import { buildSession, writeSession } from "@/lib/session";
 import { signUpSchema, flattenZodErrors } from "@/lib/validators";
+
+type SignUpInput = {
+  fullName: string;
+  email: string;
+  password: string;
+  companyName: string;
+  companyCity: string;
+  vatNumber?: string;
+};
 
 const empty: SignUpInput = {
   fullName: "",
   email: "",
   password: "",
   companyName: "",
-  companyCity: "Riyadh",
+  companyCity: "Dubai",
   vatNumber: "",
 };
 
 export default function SignUpPage() {
   const router = useRouter();
-  const signUp = useAuthStore((s) => s.signUp);
 
   const [form, setForm] = useState<SignUpInput>(empty);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -35,7 +42,7 @@ export default function SignUpPage() {
     setFormError(null);
   }
 
-  async function onSubmit(e: React.FormEvent) {
+  function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setFormError(null);
 
@@ -46,32 +53,15 @@ export default function SignUpPage() {
     }
 
     setLoading(true);
-    try {
-      // Backend expects optional vatNumber as string (default ""); city defaults to Riyadh.
-      await signUp({
+    // Demo account creation only — nothing leaves the browser.
+    writeSession(
+      buildSession({
         ...parsed.data,
-        companyCity: parsed.data.companyCity || "Riyadh",
+        companyCity: parsed.data.companyCity || "Dubai",
         vatNumber: parsed.data.vatNumber ?? "",
-      });
-      router.replace("/workspace");
-    } catch (err) {
-      if (err instanceof ApiError) {
-        setFormError(err.message);
-        if (err.status === 409)
-          setErrors({ email: "An account with this email already exists" });
-        if (err.errors.length) {
-          setErrors(
-            Object.fromEntries(
-              err.errors.map((x) => [x.field || "_", x.message]),
-            ),
-          );
-        }
-      } else {
-        setFormError("Something went wrong. Please try again.");
-      }
-    } finally {
-      setLoading(false);
-    }
+      }),
+    );
+    router.replace("/dashboard");
   }
 
   return (
@@ -119,7 +109,7 @@ export default function SignUpPage() {
           name="email"
           type="email"
           autoComplete="email"
-          placeholder="you@company.sa"
+          placeholder="you@company.ae"
           value={form.email}
           onChange={(e) => set("email", e.target.value)}
           error={errors.email}
@@ -149,7 +139,7 @@ export default function SignUpPage() {
           <Field
             label="Head office city"
             name="companyCity"
-            placeholder="Riyadh"
+            placeholder="Dubai"
             value={form.companyCity}
             onChange={(e) => set("companyCity", e.target.value)}
             error={errors.companyCity}
@@ -181,7 +171,7 @@ export default function SignUpPage() {
       </form>
 
       <p className="mt-4 font-mono text-[10px] leading-relaxed text-stone-400">
-        By continuing you agree to the Terms and the PDPL-aligned privacy
+        By continuing you agree to the Terms and the UAE PDPL-aligned privacy
         notice. You can add teammates and roles from Access Control after
         signing in.
       </p>

@@ -67,11 +67,27 @@ const sections = [
   },
 ];
 
+const siteLinks = [
+  { label: "Modules", href: "#modules" },
+  { label: "Compliance", href: "#compliance" },
+  { label: "About", href: "/about" },
+  { label: "Partners", href: "/partners" },
+];
+
+/** Marketing module names → live workspace routes. */
+const moduleRoutes: Record<string, string> = {
+  "Allowances & Deductions": "/allowances-deductions",
+  "Client Purchase Orders": "/purchase-orders",
+};
+
+const moduleHref = (item: string) =>
+  moduleRoutes[item] ?? `/${item.toLowerCase().replaceAll(" ", "-")}`;
+
 const stats = [
-  { value: "34", label: "modular workspaces", mono: true },
+  { value: "37", label: "modular workspaces", mono: true },
   {
-    value: "SAR",
-    label: "native Saudi currency, VAT, and ZATCA-ready invoicing",
+    value: "AED",
+    label: "native UAE dirham, 5% VAT, and Arabic-ready tax invoicing",
     mono: true,
   },
   {
@@ -91,7 +107,7 @@ const sampleWorkers = [
     name: "Ahmed Al-Farsi",
     code: "WRK-0142",
     trade: "Site Supervisor",
-    iqama: "2027-03-14",
+    emiratesId: "2027-03-14",
     status: "Active",
     project: "Marina Towers",
   },
@@ -99,7 +115,7 @@ const sampleWorkers = [
     name: "Rajan Kumar",
     code: "WRK-0087",
     trade: "Steel Fixer",
-    iqama: "2026-12-02",
+    emiratesIdLine: "2026-12-02",
     status: "Expiring",
     project: "Marina Towers",
   },
@@ -107,7 +123,7 @@ const sampleWorkers = [
     name: "Mohammed Saleh",
     code: "WRK-0210",
     trade: "MEP Technician",
-    iqama: "2027-08-19",
+    emiratesIdLine: "2027-08-19",
     status: "Active",
     project: "Red Sea Villas",
   },
@@ -117,9 +133,9 @@ const samplePayroll = {
   month: "November 2026",
   run: "PAY-2026-11",
   lines: 42,
-  gross: "SAR 218,400",
-  deductions: "SAR 12,150",
-  net: "SAR 206,250",
+  gross: "AED 218,400",
+  deductions: "AED 12,150",
+  net: "AED 206,250",
   status: "Ready for bank file",
 };
 
@@ -140,9 +156,9 @@ function Rule({ label }: { label: string }) {
 
 export default function LandingPage() {
   const [scrolled, setScrolled] = useState(false);
-  function getRiyadhTime(): string {
+  function getDubaiTime(): string {
     return new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Riyadh",
+      timeZone: "Asia/Dubai",
       hour: "2-digit",
       minute: "2-digit",
       hour12: false, // 24-hour format, matching your UI
@@ -174,20 +190,20 @@ export default function LandingPage() {
                 Nizam
               </strong>
               <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-stone-500">
-                Workforce ERP · KSA
+                Workforce ERP · UAE
               </span>
             </span>
           </Link>
 
           <nav className="hidden items-center gap-8 md:flex">
-            {["Product", "Modules", "Compliance", "Pricing"].map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
+            {siteLinks.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
                 className="text-[13px] text-stone-600 transition-colors hover:text-stone-900"
               >
-                {item}
-              </a>
+                {item.label}
+              </Link>
             ))}
           </nav>
 
@@ -199,7 +215,7 @@ export default function LandingPage() {
               Sign in
             </Link>
             <Link
-              href="/workspace"
+              href="/dashboard"
               className="group inline-flex items-center gap-1.5 rounded-md bg-teal-900 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-teal-800"
             >
               Open workspace
@@ -220,7 +236,7 @@ export default function LandingPage() {
               </span>
               <span className="h-px w-8 bg-teal-800/40" />
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400">
-                Riyadh · 2026
+                Dubai · 2026
               </span>
             </div>
 
@@ -231,7 +247,7 @@ export default function LandingPage() {
             </h1>
 
             <p className="mt-6 max-w-[46ch] text-[15px] leading-relaxed text-stone-600">
-              Nizam is the operating system for Saudi workforce and rental
+              Nizam is the operating system for UAE workforce and rental
               businesses — one place for workers, documents, timesheets,
               payroll, contracts, invoices, and cash. Built for the way
               operations actually run on site.
@@ -239,7 +255,7 @@ export default function LandingPage() {
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link
-                href="/workspace"
+                href="/dashboard"
                 className="group inline-flex items-center gap-2 rounded-md bg-stone-900 px-5 py-3 text-[13px] font-medium text-white transition-colors hover:bg-stone-800"
               >
                 Enter the workspace
@@ -256,15 +272,15 @@ export default function LandingPage() {
 
             <div className="mt-10 flex items-center gap-6 border-t border-stone-200 pt-6 text-[12px] text-stone-500">
               <span className="inline-flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-teal-700" /> ZATCA-ready
+                <Check className="h-3.5 w-3.5 text-teal-700" /> UAE VAT
                 invoicing
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-teal-700" /> Iqama & passport
+                <Check className="h-3.5 w-3.5 text-teal-700" /> Emirates ID & passport
                 tracking
               </span>
               <span className="hidden items-center gap-1.5 sm:inline-flex">
-                <Check className="h-3.5 w-3.5 text-teal-700" /> SAR native
+                <Check className="h-3.5 w-3.5 text-teal-700" /> AED native
               </span>
             </div>
           </div>
@@ -288,7 +304,7 @@ export default function LandingPage() {
                 </div>
                 <span className="font-mono text-[10px] text-stone-400">
                   {" "}
-                  {getRiyadhTime()} AST
+                  {getDubaiTime()} GST
                 </span>
               </div>
 
@@ -343,12 +359,12 @@ export default function LandingPage() {
                     </div>
                     <div className="text-right">
                       <div className="font-mono text-[10px] text-stone-500">
-                        Iqama
+                        Emirates ID
                       </div>
                       <div
                         className={`font-mono text-[10.5px] ${w.status === "Expiring" ? "text-amber-700" : "text-stone-700"}`}
                       >
-                        {w.iqama}
+                        {w.emiratesIdLine}
                       </div>
                     </div>
                     <span
@@ -417,7 +433,7 @@ export default function LandingPage() {
             <div className="space-y-5 text-[15px] leading-relaxed text-stone-600">
               <p>
                 In a workforce business, the same worker appears on a timesheet,
-                a payroll run, a client invoice, a contract, and an Iqama
+                a payroll run, a client invoice, a contract, and an Emirates ID
                 renewal notice. In spreadsheets they live in five different
                 places. In Nizam they are one record.
               </p>
@@ -430,7 +446,7 @@ export default function LandingPage() {
               </p>
               <p className="border-l-2 border-teal-800 pl-4 font-medium text-stone-800">
                 Nizam is not a collection of tools. It is a single operational
-                spine for a Saudi workforce business.
+                spine for a UAE workforce business.
               </p>
             </div>
           </div>
@@ -441,10 +457,10 @@ export default function LandingPage() {
           <Rule label="02 / MODULES" />
           <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
             <h2 className="max-w-[22ch] text-[30px] font-medium leading-[1.1] tracking-[-0.02em] text-stone-900 lg:text-[36px]">
-              34 workspaces. Arranged the way operations think.
+              37 workspaces. Arranged the way operations think.
             </h2>
             <Link
-              href="/workspace"
+              href="/dashboard"
               className="inline-flex items-center gap-1 text-[13px] font-medium text-teal-900 hover:text-teal-800"
             >
               Explore the full workspace <ArrowRight className="h-3.5 w-3.5" />
@@ -469,7 +485,7 @@ export default function LandingPage() {
                   {group.items.map((item) => (
                     <Link
                       key={item}
-                      href={`/workspace/${item.toLowerCase().replaceAll(" ", "-").replaceAll("&", "and")}`}
+                      href={moduleHref(item)}
                       className="group inline-flex items-center gap-1 text-[13.5px] text-stone-600 transition-colors hover:text-teal-900"
                     >
                       <span className="border-b border-transparent transition-colors group-hover:border-teal-900/30">
@@ -498,7 +514,7 @@ export default function LandingPage() {
                 between months.
               </p>
               <Link
-                href="/workspace/payroll"
+                href="/payroll"
                 className="mt-7 inline-flex items-center gap-1.5 text-[13px] font-medium text-teal-900 hover:text-teal-800"
               >
                 See the payroll workspace <ArrowRight className="h-3.5 w-3.5" />
@@ -563,17 +579,17 @@ export default function LandingPage() {
 
         {/* ── Compliance strip ──────────────────────── */}
         <section id="compliance" className="pb-20 lg:pb-28">
-          <Rule label="04 / BUILT FOR KSA" />
+          <Rule label="04 / BUILT FOR THE UAE" />
           <div className="mt-2 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-stone-200 bg-stone-200 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 icon: FileCheck2,
-                title: "ZATCA-ready invoicing",
+                title: "UAE VAT invoicing",
                 body: "VAT, invoice numbering, and Arabic-ready document templates.",
               },
               {
                 icon: Clock3,
-                title: "Iqama & passport expiry",
+                title: "Emirates ID & passport expiry",
                 body: "30-day and 90-day renewal windows per worker, surfaced automatically.",
               },
               {
@@ -583,7 +599,7 @@ export default function LandingPage() {
               },
               {
                 icon: Receipt,
-                title: "Multi-entity, SAR native",
+                title: "Multi-entity, AED native",
                 body: "Run multiple companies with a shared or per-entity chart of accounts.",
               },
             ].map((item) => {
@@ -616,14 +632,14 @@ export default function LandingPage() {
                 Open the workspace. Bring your site.
               </h2>
               <p className="mt-5 max-w-[44ch] text-[15px] leading-relaxed text-stone-600">
-                Nizam is running as a live prototype with a real Saudi workforce
+                Nizam is running as a live prototype with a real UAE workforce
                 dataset. Explore it directly — workers, timesheets, payroll,
                 invoices, and finance — all connected.
               </p>
             </div>
             <div className="flex flex-col gap-3">
               <Link
-                href="/workspace"
+                href="/dashboard"
                 className="group flex items-center justify-between rounded-md bg-teal-900 px-5 py-4 text-[14px] font-medium text-white transition-colors hover:bg-teal-800"
               >
                 Enter the workspace
@@ -658,21 +674,36 @@ export default function LandingPage() {
                 </span>
               </Link>
               <p className="mt-3 max-w-[24ch] text-[11.5px] leading-relaxed text-stone-500">
-                The operating system for Saudi workforce and rental businesses.
+                The operating system for UAE workforce and rental businesses.
               </p>
             </div>
             {[
               {
                 title: "Product",
-                links: ["Workspace", "Modules", "Compliance", "Pricing"],
+                links: [
+                  { label: "Workspace", href: "/dashboard" },
+                  { label: "Modules", href: "#modules" },
+                  { label: "Compliance", href: "#compliance" },
+                  { label: "Financial overview", href: "/financial-overview" },
+                ],
               },
               {
                 title: "Company",
-                links: ["About", "Contact", "Careers", "Partners"],
+                links: [
+                  { label: "About", href: "/about" },
+                  { label: "Contact", href: "/contact" },
+                  { label: "Partners", href: "/partners" },
+                  { label: "Sign in", href: "/login" },
+                ],
               },
               {
                 title: "Legal",
-                links: ["Privacy", "Terms", "Security", "ZATCA"],
+                links: [
+                  { label: "Company settings", href: "/company-settings" },
+                  { label: "Document settings", href: "/document-settings" },
+                  { label: "Audit logs", href: "/audit-logs" },
+                  { label: "Privacy", href: "/about" },
+                ],
               },
             ].map((col) => (
               <div key={col.title}>
@@ -681,13 +712,13 @@ export default function LandingPage() {
                 </h4>
                 <ul className="mt-3 space-y-2">
                   {col.links.map((link) => (
-                    <li key={link}>
-                      <a
-                        href="#"
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
                         className="text-[12.5px] text-stone-600 transition-colors hover:text-stone-900"
                       >
-                        {link}
-                      </a>
+                        {link.label}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -696,10 +727,10 @@ export default function LandingPage() {
           </div>
           <div className="flex flex-col items-start justify-between gap-2 border-t border-stone-200 py-6 sm:flex-row sm:items-center">
             <span className="font-mono text-[10.5px] text-stone-400">
-              © 2026 Nizam Integrated Services · Riyadh, KSA
+              © 2026 Nizam Integrated Services · Dubai, UAE
             </span>
             <span className="font-mono text-[10.5px] text-stone-400">
-              SAR · ZATCA · PDPL
+              AED · VAT · UAE PDPL
             </span>
           </div>
         </div>
