@@ -12,7 +12,7 @@ import { StatCard, StatGrid } from "@/components/erp/stat-card";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
-import { formatAED, formatDate, formatMonth, getWorkerName, todayISO, type Advance } from "@/lib/uae-data";
+import { formatSAR, formatDate, formatMonth, getWorkerName, todayISO, type Advance } from "@/lib/ksa-data";
 
 export function AdvancesView() {
   const store = useErp();
@@ -53,7 +53,7 @@ export function AdvancesView() {
       },
       { label: String(values.purpose) },
     );
-    store.notify(`Advance of ${formatAED(approvedFinal)} recorded.`);
+    store.notify(`Advance of ${formatSAR(approvedFinal)} recorded.`);
     setCreateOpen(false);
     return null;
   };
@@ -75,10 +75,10 @@ export function AdvancesView() {
     },
     { key: "purpose", header: "Purpose", sortValue: (row) => row.purpose, render: (row) => <span className="text-[10.5px] text-slate-600">{row.purpose}</span> },
     { key: "date", header: "Requested", sortValue: (row) => row.date, render: (row) => <span className="tabular-nums text-[10px]">{formatDate(row.date)}</span> },
-    { key: "requested", header: "Requested", align: "right", sortValue: (row) => row.requestedAmount, render: (row) => <span className="tabular-nums">{formatAED(row.requestedAmount)}</span> },
-    { key: "approved", header: "Approved", align: "right", sortValue: (row) => row.approvedAmount, render: (row) => <span className="tabular-nums">{formatAED(row.approvedAmount)}</span> },
-    { key: "installment", header: "Monthly installment", align: "right", render: (row) => <span className="text-[10px] tabular-nums text-slate-600">{formatAED(row.installmentAmount)} × {row.installments}</span> },
-    { key: "balance", header: "Outstanding", align: "right", sortValue: (row) => row.remainingBalance, render: (row) => <span className="font-semibold tabular-nums text-slate-800">{formatAED(row.remainingBalance)}</span> },
+    { key: "requested", header: "Requested", align: "right", sortValue: (row) => row.requestedAmount, render: (row) => <span className="tabular-nums">{formatSAR(row.requestedAmount)}</span> },
+    { key: "approved", header: "Approved", align: "right", sortValue: (row) => row.approvedAmount, render: (row) => <span className="tabular-nums">{formatSAR(row.approvedAmount)}</span> },
+    { key: "installment", header: "Monthly installment", align: "right", render: (row) => <span className="text-[10px] tabular-nums text-slate-600">{formatSAR(row.installmentAmount)} × {row.installments}</span> },
+    { key: "balance", header: "Outstanding", align: "right", sortValue: (row) => row.remainingBalance, render: (row) => <span className="font-semibold tabular-nums text-slate-800">{formatSAR(row.remainingBalance)}</span> },
     { key: "status", header: "Status", sortValue: (row) => row.status, render: (row) => <StatusBadge status={row.status} /> },
     { key: "start", header: "Recovery from", render: (row) => <span className="text-[10px] text-slate-500">{formatMonth(row.startMonth)}</span> },
   ];
@@ -98,10 +98,10 @@ export function AdvancesView() {
       />
 
       <StatGrid className="mb-4">
-        <StatCard label="Advances issued" value={formatAED(advances.reduce((sum, row) => sum + row.approvedAmount, 0))} icon={<HandCoins />} sub={`${advances.length} requests`} />
-        <StatCard label="Outstanding balance" value={formatAED(outstanding)} icon={<Wallet />} tone="amber" sub={`${advances.filter((row) => row.remainingBalance > 0).length} active recoveries`} />
+        <StatCard label="Advances issued" value={formatSAR(advances.reduce((sum, row) => sum + row.approvedAmount, 0))} icon={<HandCoins />} sub={`${advances.length} requests`} />
+        <StatCard label="Outstanding balance" value={formatSAR(outstanding)} icon={<Wallet />} tone="amber" sub={`${advances.filter((row) => row.remainingBalance > 0).length} active recoveries`} />
         <StatCard label="Awaiting approval" value={advances.filter((row) => row.status === "Pending").length} icon={<Check />} tone="blue" sub="Finance decision required" />
-        <StatCard label="Monthly recovery" value={formatAED(advances.filter((row) => row.status === "Active").reduce((sum, row) => sum + row.installmentAmount, 0))} icon={<Wallet />} tone="green" sub="Deducted in payroll" />
+        <StatCard label="Monthly recovery" value={formatSAR(advances.filter((row) => row.status === "Active").reduce((sum, row) => sum + row.installmentAmount, 0))} icon={<Wallet />} tone="green" sub="Deducted in payroll" />
       </StatGrid>
 
       <DataTable
@@ -126,7 +126,7 @@ export function AdvancesView() {
             actions={[
               { label: "Approve advance", hidden: row.status !== "Pending", onSelect: () => { store.update("advances", row.id, { status: "Active", approvedAmount: row.requestedAmount, remainingBalance: row.requestedAmount, approvedBy: "Finance Manager" }); store.notify("Advance approved and scheduled for recovery."); } },
               { label: "Reject request", hidden: row.status !== "Pending", destructive: true, onSelect: () => { store.update("advances", row.id, { status: "Rejected", approvedAmount: 0, remainingBalance: 0 }); store.notify("Advance rejected."); } },
-              { label: "Record installment", hidden: row.remainingBalance <= 0, onSelect: () => { const next = Math.max(0, row.remainingBalance - row.installmentAmount); store.update("advances", row.id, { remainingBalance: next, status: next === 0 ? "Settled" : "Active" }); store.notify(`Installment of ${formatAED(row.installmentAmount)} recovered.`); } },
+              { label: "Record installment", hidden: row.remainingBalance <= 0, onSelect: () => { const next = Math.max(0, row.remainingBalance - row.installmentAmount); store.update("advances", row.id, { remainingBalance: next, status: next === 0 ? "Settled" : "Active" }); store.notify(`Installment of ${formatSAR(row.installmentAmount)} recovered.`); } },
               { label: "Settle in full", hidden: row.remainingBalance <= 0, onSelect: () => { store.update("advances", row.id, { remainingBalance: 0, status: "Settled" }); store.notify("Advance settled."); } },
             ]}
           />

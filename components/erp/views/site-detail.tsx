@@ -8,7 +8,7 @@ import { StatCard, StatGrid } from "@/components/erp/stat-card";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { attendanceRate } from "@/lib/metrics";
-import { formatDate, getWorkerName } from "@/lib/uae-data";
+import { formatDate, getWorkerName } from "@/lib/ksa-data";
 
 export function SiteDetailView() {
   const params = useParams<{ id: string }>();
@@ -26,7 +26,7 @@ export function SiteDetailView() {
   return (
     <DetailLayout
       title={site.name}
-      subtitle={`${site.code} · ${site.location}, ${site.emirate}`}
+      subtitle={`${site.code} · ${site.location}, ${site.region}`}
       backHref="/sites"
       backLabel="Sites"
       badges={<StatusBadge status={site.status} />}

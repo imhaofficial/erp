@@ -12,7 +12,7 @@ import { StatCard, StatGrid } from "@/components/erp/stat-card";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
-import { formatDate, getWorkerName, todayISO, type WorkerDocument } from "@/lib/uae-data";
+import { formatDate, getWorkerName, todayISO, type WorkerDocument } from "@/lib/ksa-data";
 import { documentBucket } from "@/lib/metrics";
 
 export function WorkerDocumentsView() {
@@ -107,7 +107,7 @@ export function WorkerDocumentsView() {
       <PageHeader
         title="Worker documents"
         eyebrow="Workforce"
-        description="Compliance register for Emirates ID, passport, residency visa, labour card, medical certificate and health insurance. Filters mirror the renewal windows used by HR."
+        description="Compliance register for Iqama, passport, residency visa, work permit, medical certificate and health insurance. Filters mirror the renewal windows used by HR."
         breadcrumbs={[{ label: "Workforce" }, { label: "Worker documents" }]}
         exportRows={documents.map((row) => ({ Worker: getWorkerName(workers.find((w) => w.id === row.workerId)), Type: row.type, Number: row.number, Expiry: row.expiryDate, Status: row.status }))}
         exportName="nizam-worker-documents"

@@ -15,7 +15,7 @@ import { computeTotals, emptyLine } from "@/components/erp/line-items";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
 import { billBalance } from "@/lib/metrics";
-import { daysUntil, formatAED, formatDate, type VendorBill } from "@/lib/uae-data";
+import { daysUntil, formatSAR, formatDate, type VendorBill } from "@/lib/ksa-data";
 import { useQueryParam } from "@/components/erp/use-query-param";
 
 export function VendorBillsView() {
@@ -75,9 +75,9 @@ export function VendorBillsView() {
       ),
     },
     { key: "dates", header: "Bill / due", sortValue: (row) => row.dueDate, render: (row) => <span className="whitespace-nowrap text-[10px] tabular-nums text-slate-500">{formatDate(row.billDate)} → {formatDate(row.dueDate)}</span> },
-    { key: "total", header: "Total", align: "right", sortValue: (row) => row.total, render: (row) => <span className="tabular-nums">{formatAED(row.total)}</span> },
-    { key: "paid", header: "Paid", align: "right", render: (row) => <span className="tabular-nums text-emerald-700">{formatAED(row.paid)}</span> },
-    { key: "balance", header: "Balance", align: "right", sortValue: (row) => billBalance(row), render: (row) => <span className="font-semibold tabular-nums text-slate-800">{formatAED(billBalance(row))}</span> },
+    { key: "total", header: "Total", align: "right", sortValue: (row) => row.total, render: (row) => <span className="tabular-nums">{formatSAR(row.total)}</span> },
+    { key: "paid", header: "Paid", align: "right", render: (row) => <span className="tabular-nums text-emerald-700">{formatSAR(row.paid)}</span> },
+    { key: "balance", header: "Balance", align: "right", sortValue: (row) => billBalance(row), render: (row) => <span className="font-semibold tabular-nums text-slate-800">{formatSAR(billBalance(row))}</span> },
     { key: "age", header: "Due in", align: "right", sortValue: (row) => daysUntil(row.dueDate), render: (row) => { const days = daysUntil(row.dueDate); return <span className={`tabular-nums text-[10px] ${days < 0 && billBalance(row) > 0 ? "font-semibold text-rose-600" : "text-slate-500"}`}>{days < 0 ? `${Math.abs(days)}d overdue` : `${days}d`}</span>; } },
     { key: "status", header: "Status", sortValue: (row) => row.status, render: (row) => <StatusBadge status={row.status} /> },
   ];
@@ -95,9 +95,9 @@ export function VendorBillsView() {
       />
 
       <StatGrid className="mb-4">
-        <StatCard label="Bills recorded" value={bills.length} icon={<FileText />} sub={formatAED(bills.reduce((sum, row) => sum + row.total, 0))} />
-        <StatCard label="Outstanding" value={formatAED(bills.reduce((sum, row) => sum + billBalance(row), 0))} icon={<Truck />} tone="amber" sub={`${bills.filter((row) => billBalance(row) > 0).length} open bills`} />
-        <StatCard label="Overdue" value={formatAED(bills.filter((row) => billBalance(row) > 0 && daysUntil(row.dueDate) < 0).reduce((sum, row) => sum + billBalance(row), 0))} icon={<CircleAlert />} tone="rose" sub="Past due date" />
+        <StatCard label="Bills recorded" value={bills.length} icon={<FileText />} sub={formatSAR(bills.reduce((sum, row) => sum + row.total, 0))} />
+        <StatCard label="Outstanding" value={formatSAR(bills.reduce((sum, row) => sum + billBalance(row), 0))} icon={<Truck />} tone="amber" sub={`${bills.filter((row) => billBalance(row) > 0).length} open bills`} />
+        <StatCard label="Overdue" value={formatSAR(bills.filter((row) => billBalance(row) > 0 && daysUntil(row.dueDate) < 0).reduce((sum, row) => sum + billBalance(row), 0))} icon={<CircleAlert />} tone="rose" sub="Past due date" />
         <StatCard label="Pending approval" value={bills.filter((row) => row.status === "Pending approval").length} icon={<FileText />} tone="blue" sub="Awaiting finance sign-off" />
       </StatGrid>
 

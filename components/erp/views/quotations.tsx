@@ -14,7 +14,7 @@ import type { FormField, FormValues } from "@/components/erp/form";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
 import { computeTotals, emptyLine } from "@/components/erp/line-items";
-import { formatAED, formatDate, type Quotation } from "@/lib/uae-data";
+import { formatSAR, formatDate, type Quotation } from "@/lib/ksa-data";
 
 export function QuotationsView() {
   const store = useErp();
@@ -111,9 +111,9 @@ export function QuotationsView() {
     },
     { key: "client", header: "Client", render: (row) => <span className="block max-w-[200px] truncate text-[10.5px] text-slate-600">{clients.find((c) => c.id === row.clientId)?.name ?? "—"}</span> },
     { key: "items", header: "Lines", align: "right", render: (row) => <span className="tabular-nums">{row.items.length}</span> },
-    { key: "subtotal", header: "Subtotal", align: "right", sortValue: (row) => row.subtotal, render: (row) => <span className="tabular-nums">{formatAED(row.subtotal)}</span> },
-    { key: "vat", header: "VAT 5%", align: "right", render: (row) => <span className="tabular-nums text-slate-500">{formatAED(row.vat)}</span> },
-    { key: "total", header: "Total", align: "right", sortValue: (row) => row.total, render: (row) => <span className="font-semibold tabular-nums text-slate-800">{formatAED(row.total)}</span> },
+    { key: "subtotal", header: "Subtotal", align: "right", sortValue: (row) => row.subtotal, render: (row) => <span className="tabular-nums">{formatSAR(row.subtotal)}</span> },
+    { key: "vat", header: "VAT 15%", align: "right", render: (row) => <span className="tabular-nums text-slate-500">{formatSAR(row.vat)}</span> },
+    { key: "total", header: "Total", align: "right", sortValue: (row) => row.total, render: (row) => <span className="font-semibold tabular-nums text-slate-800">{formatSAR(row.total)}</span> },
     { key: "valid", header: "Valid until", sortValue: (row) => row.validUntil, render: (row) => <span className="text-[10px] tabular-nums text-slate-500">{formatDate(row.validUntil)}</span> },
     { key: "status", header: "Status", sortValue: (row) => row.status, render: (row) => <StatusBadge status={row.status} /> },
   ];
@@ -123,7 +123,7 @@ export function QuotationsView() {
       <PageHeader
         title="Quotations"
         eyebrow="Sales & operations"
-        description="Prepare commercial offers with line items, 5% VAT and validity windows. Accepted quotations convert into client purchase orders in one click."
+        description="Prepare commercial offers with line items, 15% VAT and validity windows. Accepted quotations convert into client purchase orders in one click."
         breadcrumbs={[{ label: "Sales & operations" }, { label: "Quotations" }]}
         exportRows={quotations.map((row) => ({ Quote: row.quoteNo, Client: clients.find((c) => c.id === row.clientId)?.name, Total: row.total, ValidUntil: row.validUntil, Status: row.status }))}
         exportName="nizam-quotations"
@@ -132,8 +132,8 @@ export function QuotationsView() {
 
       <StatGrid className="mb-4">
         <StatCard label="Quotations" value={quotations.length} icon={<FileText />} sub={`${quotations.filter((row) => row.status === "Sent").length} awaiting response`} />
-        <StatCard label="Accepted" value={quotations.filter((row) => row.status === "Accepted").length} icon={<Send />} tone="green" sub={formatAED(quotations.filter((row) => row.status === "Accepted").reduce((sum, row) => sum + row.total, 0))} />
-        <StatCard label="Pipeline value" value={formatAED(quotations.filter((row) => ["Sent", "Draft"].includes(row.status)).reduce((sum, row) => sum + row.total, 0))} icon={<FileText />} tone="amber" sub="Sent and draft quotations" />
+        <StatCard label="Accepted" value={quotations.filter((row) => row.status === "Accepted").length} icon={<Send />} tone="green" sub={formatSAR(quotations.filter((row) => row.status === "Accepted").reduce((sum, row) => sum + row.total, 0))} />
+        <StatCard label="Pipeline value" value={formatSAR(quotations.filter((row) => ["Sent", "Draft"].includes(row.status)).reduce((sum, row) => sum + row.total, 0))} icon={<FileText />} tone="amber" sub="Sent and draft quotations" />
         <StatCard label="Expired" value={quotations.filter((row) => row.status === "Expired").length} icon={<ArrowRight />} tone="rose" sub="Beyond validity date" />
       </StatGrid>
 
@@ -169,7 +169,7 @@ export function QuotationsView() {
         initialItems={[emptyLine(5)]}
         submitLabel="Create quotation"
         onSubmit={submit}
-        renderTotalsNote={(total) => `Quotation total including 5% VAT: ${formatAED(total)}.`}
+        renderTotalsNote={(total) => `Quotation total including 15% VAT: ${formatSAR(total)}.`}
       />
     </div>
   );

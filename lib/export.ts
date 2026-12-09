@@ -44,7 +44,7 @@ export function downloadTextFile(content: string, filename: string, mime = "text
 export function buildWpsFile(rows: { workerCode: string; name: string; iban: string; net: number; month: string }[]) {
   const header = "EmployeeCode,Name,IBAN,NetSalary,Currency,PayPeriod";
   const body = rows
-    .map((row) => [row.workerCode, row.name, row.iban, row.net.toFixed(2), "AED", row.month].join(","))
+    .map((row) => [row.workerCode, row.name, row.iban, row.net.toFixed(2), "SAR", row.month].join(","))
     .join("\n");
   return [header, body].join("\n");
 }

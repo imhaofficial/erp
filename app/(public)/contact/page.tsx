@@ -55,7 +55,7 @@ export default function ContactPage() {
         <PageMasthead
           eyebrow="Contact · Nizam"
           title="Talk to the people who built it."
-          lede="Sales, onboarding, and support are the same team. Most inquiries reach a founder within one working day, Dubai time."
+          lede="Sales, onboarding, and support are the same team. Most inquiries reach a founder within one working day, Riyadh time."
         />
 
         <section className="grid grid-cols-1 gap-12 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20 lg:py-24">
@@ -72,7 +72,7 @@ export default function ContactPage() {
                 </h3>
                 <p className="mt-2 text-[13px] text-stone-600">
                   We&apos;ll reply to {form.email || "your email"} within one
-                  working day, Dubai time.
+                  working day, Riyadh time.
                 </p>
                 <button
                   onClick={() => setStatus("idle")}
@@ -150,7 +150,7 @@ export default function ContactPage() {
                     <option>Demo</option>
                     <option>Onboarding</option>
                     <option>Pricing</option>
-                    <option>UAE VAT / compliance</option>
+                    <option>Saudi VAT / compliance</option>
                     <option>Support</option>
                     <option>Partnership</option>
                   </select>
@@ -176,7 +176,7 @@ export default function ContactPage() {
                 )}
                 <div className="flex items-center justify-between pt-2">
                   <p className="font-mono text-[10.5px] text-stone-400">
-                    Dubai time · replies within 1 working day
+                    Riyadh time · replies within 1 working day
                   </p>
                   <button
                     disabled={status === "sending"}
@@ -217,8 +217,8 @@ export default function ContactPage() {
                 {
                   icon: MapPin,
                   label: "Head office",
-                  value: "Bay Square, Business Bay · Dubai",
-                  href: "https://maps.google.com/?q=Business+Bay+Dubai",
+                  value: "Al Faisaliah Tower, Olaya · Riyadh",
+                  href: "https://maps.google.com/?q=Olaya+Riyadh",
                 },
               ].map((item) => {
                 const Icon = item.icon;

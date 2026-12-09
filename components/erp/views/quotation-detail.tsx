@@ -9,7 +9,7 @@ import { DocumentPreview } from "@/components/erp/document-preview";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { Panel } from "@/components/erp/panel";
-import { formatAED } from "@/lib/uae-data";
+import { formatSAR } from "@/lib/ksa-data";
 
 export function QuotationDetailView() {
   const params = useParams<{ id: string }>();
@@ -55,9 +55,9 @@ export function QuotationDetailView() {
       sidebar={
         <Panel title="Summary">
           <div className="flex flex-col gap-1.5 text-[10.5px] text-slate-600">
-            <div className="flex justify-between"><span>Subtotal</span><strong className="tabular-nums">{formatAED(quote.subtotal)}</strong></div>
-            <div className="flex justify-between"><span>VAT 5%</span><strong className="tabular-nums">{formatAED(quote.vat)}</strong></div>
-            <div className="flex justify-between border-t border-slate-200 pt-1.5 text-[12px]"><span>Total</span><strong className="tabular-nums">{formatAED(quote.total)}</strong></div>
+            <div className="flex justify-between"><span>Subtotal</span><strong className="tabular-nums">{formatSAR(quote.subtotal)}</strong></div>
+            <div className="flex justify-between"><span>VAT 15%</span><strong className="tabular-nums">{formatSAR(quote.vat)}</strong></div>
+            <div className="flex justify-between border-t border-slate-200 pt-1.5 text-[12px]"><span>Total</span><strong className="tabular-nums">{formatSAR(quote.total)}</strong></div>
           </div>
           <div className="mt-3 border-t border-slate-100 pt-2 text-[10px] text-slate-500">
             <p><strong>Project:</strong> {project?.name ?? "Not linked"}</p>
@@ -78,7 +78,7 @@ export function QuotationDetailView() {
           { label: "Project", value: project?.name ?? "—" },
           { label: "Revision", value: String(quote.revision) },
           { label: "Prepared by", value: "Operations" },
-          { label: "Currency", value: "AED" },
+          { label: "Currency", value: "SAR" },
         ]}
         items={quote.items}
         notes={quote.terms}

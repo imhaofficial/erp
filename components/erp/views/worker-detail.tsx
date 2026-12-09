@@ -16,7 +16,7 @@ import {
   attendanceRate,
   invoiceBalance,
 } from "@/lib/metrics";
-import { formatAED, formatDate, formatDateTime, formatMonth, formatNumber, getWorkerName } from "@/lib/uae-data";
+import { formatSAR, formatDate, formatDateTime, formatMonth, formatNumber, getWorkerName } from "@/lib/ksa-data";
 
 export function WorkerDetailView() {
   const params = useParams<{ id: string }>();
@@ -125,7 +125,7 @@ export function WorkerDetailView() {
               rows={[
                 { label: "Nationality", value: worker.nationality },
                 { label: "Date of birth", value: formatDate(worker.dateOfBirth) },
-                { label: "Emirates ID", value: worker.emiratesId },
+                { label: "Iqama", value: worker.iqamaNumber },
                 { label: "Passport", value: worker.passportNumber },
                 { label: "Visa expiry", value: formatDate(worker.visaExpiry) },
                 { label: "Accommodation", value: worker.accommodationStatus },
@@ -152,10 +152,10 @@ export function WorkerDetailView() {
       {tab === "overview" ? (
         <>
           <StatGrid className="lg:grid-cols-4">
-            <StatCard label="Gross monthly package" value={formatAED(gross)} sub="Basic + allowances" icon={<Banknote />} />
+            <StatCard label="Gross monthly package" value={formatSAR(gross)} sub="Basic + allowances" icon={<Banknote />} />
             <StatCard label="Attendance (Dec)" value={`${attendanceRate(attendance.filter((a) => a.date.startsWith("2026-12")))}%`} sub={`${attendance.filter((a) => a.date.startsWith("2026-12") && a.status === "Present").length} present days`} tone="blue" />
-            <StatCard label="Net pay last month" value={formatAED(currentPayroll?.netSalary ?? 0)} sub={currentPayroll ? formatMonth(currentPayroll.month) : "No payroll"} tone="green" />
-            <StatCard label="Advance balance" value={formatAED(advances.reduce((sum, row) => sum + row.remainingBalance, 0))} sub={`${advances.length} advances recorded`} tone="amber" />
+            <StatCard label="Net pay last month" value={formatSAR(currentPayroll?.netSalary ?? 0)} sub={currentPayroll ? formatMonth(currentPayroll.month) : "No payroll"} tone="green" />
+            <StatCard label="Advance balance" value={formatSAR(advances.reduce((sum, row) => sum + row.remainingBalance, 0))} sub={`${advances.length} advances recorded`} tone="amber" />
           </StatGrid>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Panel title="Employment summary">
@@ -225,12 +225,12 @@ export function WorkerDetailView() {
           <Panel title="Salary and bank details">
             <DataList
               rows={[
-                { label: "Basic salary", value: formatAED(worker.basicSalary) },
-                { label: "Housing allowance", value: formatAED(worker.housingAllowance) },
-                { label: "Transport allowance", value: formatAED(worker.transportAllowance) },
-                { label: "Food allowance", value: formatAED(worker.foodAllowance) },
-                { label: "Site allowance", value: formatAED(worker.siteAllowance) },
-                { label: "Hourly rate", value: `AED ${worker.hourlyRate}` },
+                { label: "Basic salary", value: formatSAR(worker.basicSalary) },
+                { label: "Housing allowance", value: formatSAR(worker.housingAllowance) },
+                { label: "Transport allowance", value: formatSAR(worker.transportAllowance) },
+                { label: "Food allowance", value: formatSAR(worker.foodAllowance) },
+                { label: "Site allowance", value: formatSAR(worker.siteAllowance) },
+                { label: "Hourly rate", value: `SAR ${worker.hourlyRate}` },
                 { label: "Bank", value: worker.bankName },
                 { label: "Account name", value: worker.bankAccountName },
                 { label: "IBAN", value: <span className="break-all">{worker.iban}</span> },
@@ -244,7 +244,7 @@ export function WorkerDetailView() {
       {tab === "documents" ? (
         <Panel
           title="Worker documents"
-          description="Emirates ID, passport, visa, labour card, medical and insurance records"
+          description="Iqama, passport, visa, work permit, medical and insurance records"
           action={
             <div className="flex items-center gap-2">
               <input
@@ -351,9 +351,9 @@ export function WorkerDetailView() {
       {tab === "payroll" ? (
         <>
           <StatGrid className="lg:grid-cols-3">
-            <StatCard label="Last net pay" value={formatAED(currentPayroll?.netSalary ?? 0)} sub={currentPayroll ? formatMonth(currentPayroll.month) : "—"} />
-            <StatCard label="Total paid (3 months)" value={formatAED(payroll.filter((p) => p.status === "Paid").reduce((sum, p) => sum + p.netSalary, 0))} tone="green" />
-            <StatCard label="Outstanding advance" value={formatAED(advances.reduce((sum, row) => sum + row.remainingBalance, 0))} tone="amber" />
+            <StatCard label="Last net pay" value={formatSAR(currentPayroll?.netSalary ?? 0)} sub={currentPayroll ? formatMonth(currentPayroll.month) : "—"} />
+            <StatCard label="Total paid (3 months)" value={formatSAR(payroll.filter((p) => p.status === "Paid").reduce((sum, p) => sum + p.netSalary, 0))} tone="green" />
+            <StatCard label="Outstanding advance" value={formatSAR(advances.reduce((sum, row) => sum + row.remainingBalance, 0))} tone="amber" />
           </StatGrid>
           <Panel title="Payslip history">
             <div className="overflow-x-auto">
@@ -412,7 +412,7 @@ export function WorkerDetailView() {
       ) : null}
       {currentPayroll ? (
         <p className="text-[9.5px] text-slate-400">
-          Invoice exposure linked to this worker&apos;s project: {formatAED(store.items("invoices").filter((row) => row.projectId === worker.projectId).reduce((sum, row) => sum + invoiceBalance(row), 0))}.
+          Invoice exposure linked to this worker&apos;s project: {formatSAR(store.items("invoices").filter((row) => row.projectId === worker.projectId).reduce((sum, row) => sum + invoiceBalance(row), 0))}.
         </p>
       ) : null}
     </DetailLayout>

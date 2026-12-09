@@ -2,7 +2,7 @@
 
 import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { formatMoney, type DocumentLine } from "@/lib/uae-data";
+import { formatMoney, type DocumentLine } from "@/lib/ksa-data";
 
 export function emptyLine(vatRate = 5): DocumentLine {
   return {
@@ -160,7 +160,7 @@ export function LineItemsEditor({
             <span className="tabular-nums">{formatMoney(totals.vat)}</span>
           </div>
           <div className="mt-1 flex justify-between border-t border-slate-200 pt-1 text-[12px] font-semibold text-slate-800">
-            <span>Total AED</span>
+            <span>Total SAR</span>
             <span className="tabular-nums">{formatMoney(totals.total)}</span>
           </div>
         </div>
@@ -212,7 +212,7 @@ export function LineItemsTable({ items }: { items: DocumentLine[] }) {
           </tr>
           <tr>
             <td colSpan={4} className="pt-1 text-right text-[12px] font-semibold text-slate-800">Total</td>
-            <td className="pt-1 text-right text-[12px] font-semibold tabular-nums text-slate-900">AED {formatMoney(totals.total)}</td>
+            <td className="pt-1 text-right text-[12px] font-semibold tabular-nums text-slate-900">SAR {formatMoney(totals.total)}</td>
           </tr>
         </tfoot>
       </table>

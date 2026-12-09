@@ -32,7 +32,7 @@ import {
   revenueMetrics,
   vatSummary,
 } from "@/lib/metrics";
-import { formatAED, formatDate, formatMonth } from "@/lib/uae-data";
+import { formatSAR, formatDate, formatMonth } from "@/lib/ksa-data";
 
 const COLORS = ["#0f766e", "#3f8f86", "#7fb3a9", "#c3d9d3", "#c99a3f"];
 
@@ -93,7 +93,7 @@ export function FinancialOverviewView() {
       <PageHeader
         title="Financial overview"
         eyebrow="Finance"
-        description="Consolidated view of revenue, cost, profit, receivables, payables and VAT for the selected UAE entity. Every figure is derived from the shared mock ledger."
+        description="Consolidated view of revenue, cost, profit, receivables, payables and VAT for the selected Saudi entity. Every figure is derived from the shared mock ledger."
         breadcrumbs={[{ label: "Finance" }, { label: "Financial overview" }]}
         actions={
           <select aria-label="Reporting period" className="erp-select h-8 text-[11px]" value={period} onChange={(event) => setPeriod(event.target.value)}>
@@ -105,28 +105,28 @@ export function FinancialOverviewView() {
       />
 
       <StatGrid className="mb-4">
-        <StatCard label="Revenue (net of credits)" value={formatAED(rev.netRevenue)} icon={<TrendingUp />} sub={`${rev.invoices.length} invoices issued`} trend={{ value: "+9.8%" }} />
-        <StatCard label="Operating cost" value={formatAED(exp.total)} icon={<Receipt />} tone="amber" sub="Expenses + vendor bills" />
-        <StatCard label="Gross profit" value={formatAED(grossProfit)} icon={<TrendingUp />} tone="green" sub={`${Math.round((grossProfit / (rev.netRevenue || 1)) * 100)}% margin`} />
-        <StatCard label="Net profit (est.)" value={formatAED(netProfit)} icon={<TrendingUp />} tone="teal" sub="After overhead allocation" />
+        <StatCard label="Revenue (net of credits)" value={formatSAR(rev.netRevenue)} icon={<TrendingUp />} sub={`${rev.invoices.length} invoices issued`} trend={{ value: "+9.8%" }} />
+        <StatCard label="Operating cost" value={formatSAR(exp.total)} icon={<Receipt />} tone="amber" sub="Expenses + vendor bills" />
+        <StatCard label="Gross profit" value={formatSAR(grossProfit)} icon={<TrendingUp />} tone="green" sub={`${Math.round((grossProfit / (rev.netRevenue || 1)) * 100)}% margin`} />
+        <StatCard label="Net profit (est.)" value={formatSAR(netProfit)} icon={<TrendingUp />} tone="teal" sub="After overhead allocation" />
       </StatGrid>
 
       <StatGrid className="mb-4">
-        <StatCard label="Accounts receivable" value={formatAED(rev.outstanding)} icon={<CircleAlert />} tone="rose" sub={`${formatAED(rev.overdue)} overdue`} />
-        <StatCard label="Accounts payable" value={formatAED(payable.payable)} icon={<Truck />} tone="amber" sub={`${formatAED(payable.overdue)} overdue`} />
-        <StatCard label="Cash collected" value={formatAED(rev.collected)} icon={<Banknote />} tone="green" sub={`${Math.round((rev.collected / (rev.netRevenue || 1)) * 100)}% of revenue`} />
-        <StatCard label="Net VAT position" value={formatAED(vat.payable)} icon={<Percent />} tone="violet" sub="Output − input tax" />
+        <StatCard label="Accounts receivable" value={formatSAR(rev.outstanding)} icon={<CircleAlert />} tone="rose" sub={`${formatSAR(rev.overdue)} overdue`} />
+        <StatCard label="Accounts payable" value={formatSAR(payable.payable)} icon={<Truck />} tone="amber" sub={`${formatSAR(payable.overdue)} overdue`} />
+        <StatCard label="Cash collected" value={formatSAR(rev.collected)} icon={<Banknote />} tone="green" sub={`${Math.round((rev.collected / (rev.netRevenue || 1)) * 100)}% of revenue`} />
+        <StatCard label="Net VAT position" value={formatSAR(vat.payable)} icon={<Percent />} tone="violet" sub="Output − input tax" />
       </StatGrid>
 
       <div className="mb-4 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <Panel title="Revenue vs cost trend" description="Monthly invoiced revenue, operating cost and collections" action={<span className="chart-note">AED · Jul–Dec 2026</span>}>
+        <Panel title="Revenue vs cost trend" description="Monthly invoiced revenue, operating cost and collections" action={<span className="chart-note">SAR · Jul–Dec 2026</span>}>
           <div className="h-[250px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={monthly} margin={{ top: 6, right: 8, left: -18, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#eef2f2" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 10, fill: "#7c898e" }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 9, fill: "#9aa4a7" }} axisLine={false} tickLine={false} tickFormatter={(value) => `${Math.round(Number(value) / 1000)}k`} />
-                <Tooltip formatter={(value) => formatAED(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
+                <Tooltip formatter={(value) => formatSAR(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
                 <Bar dataKey="revenue" name="Revenue" fill={COLORS[0]} radius={[3, 3, 0, 0]} />
                 <Bar dataKey="cost" name="Cost" fill={COLORS[3]} radius={[3, 3, 0, 0]} />
@@ -144,7 +144,7 @@ export function FinancialOverviewView() {
                     <Cell key={entry.label} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip formatter={(value) => formatAED(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
+                <Tooltip formatter={(value) => formatSAR(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
               </PieChart>
             </ResponsiveContainer>
           </div>
@@ -152,7 +152,7 @@ export function FinancialOverviewView() {
             {ageing.map((row, index) => (
               <div key={row.label} className="flex items-center justify-between text-[10px] text-slate-600">
                 <span className="flex items-center gap-1.5"><i className="legend-dot" style={{ background: COLORS[index % COLORS.length] }} />{row.label}</span>
-                <span className="flex gap-2"><strong className="tabular-nums">{formatAED(row.amount)}</strong><span className="text-slate-400">{row.count}</span></span>
+                <span className="flex gap-2"><strong className="tabular-nums">{formatSAR(row.amount)}</strong><span className="text-slate-400">{row.count}</span></span>
               </div>
             ))}
           </div>
@@ -167,18 +167,18 @@ export function FinancialOverviewView() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#eef2f2" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 9, fill: "#8a959a" }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 9, fill: "#9aa4a7" }} axisLine={false} tickLine={false} tickFormatter={(value) => `${Math.round(Number(value) / 1000)}k`} />
-                <Tooltip formatter={(value) => formatAED(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
+                <Tooltip formatter={(value) => formatSAR(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
                 <Area type="monotone" dataKey="inflow" name="Inflow" stroke={COLORS[0]} fill={COLORS[0]} fillOpacity={0.18} />
                 <Area type="monotone" dataKey="outflow" name="Outflow" stroke={COLORS[4]} fill={COLORS[4]} fillOpacity={0.14} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
         </Panel>
-        <Panel title="VAT position" description="Indicative 5% VAT summary">
+        <Panel title="VAT position" description="Indicative 15% VAT summary">
           <div className="flex flex-col gap-1.5 text-[10.5px] text-slate-600">
-            <div className="flex justify-between"><span>Output VAT (sales)</span><strong className="tabular-nums">{formatAED(vat.output)}</strong></div>
-            <div className="flex justify-between"><span>Input VAT (bills)</span><strong className="tabular-nums">{formatAED(vat.input)}</strong></div>
-            <div className="flex justify-between border-t border-slate-200 pt-1.5 text-[12px]"><span>Net VAT payable</span><strong className="tabular-nums">{formatAED(vat.payable)}</strong></div>
+            <div className="flex justify-between"><span>Output VAT (sales)</span><strong className="tabular-nums">{formatSAR(vat.output)}</strong></div>
+            <div className="flex justify-between"><span>Input VAT (bills)</span><strong className="tabular-nums">{formatSAR(vat.input)}</strong></div>
+            <div className="flex justify-between border-t border-slate-200 pt-1.5 text-[12px]"><span>Net VAT payable</span><strong className="tabular-nums">{formatSAR(vat.payable)}</strong></div>
             <p className="mt-1 text-[9.5px] leading-relaxed text-slate-400">VAT filing is presented for design purposes only. No FTA submission occurs and no tax advice is implied.</p>
           </div>
         </Panel>
@@ -191,7 +191,7 @@ export function FinancialOverviewView() {
               .map((row) => (
                 <div key={row.vendor.id} className="flex items-center justify-between text-[10px] text-slate-600">
                   <span className="max-w-[150px] truncate">{row.vendor.name}</span>
-                  <strong className="tabular-nums">{formatAED(row.balance)}</strong>
+                  <strong className="tabular-nums">{formatSAR(row.balance)}</strong>
                 </div>
               ))}
           </div>
@@ -205,8 +205,8 @@ export function FinancialOverviewView() {
               <Link key={row.client.id} href={`/clients/${row.client.id}`} className="flex items-center justify-between border-b border-slate-100 py-1.5 text-[10.5px] last:border-0">
                 <span className="max-w-[190px] truncate">{row.client.name}</span>
                 <span className="flex items-center gap-3">
-                  <span className="tabular-nums text-slate-700">{formatAED(row.revenue)}</span>
-                  <span className="tabular-nums text-[9.5px] text-rose-500">{formatAED(row.outstanding)}</span>
+                  <span className="tabular-nums text-slate-700">{formatSAR(row.revenue)}</span>
+                  <span className="tabular-nums text-[9.5px] text-rose-500">{formatSAR(row.outstanding)}</span>
                 </span>
               </Link>
             ))}
@@ -221,7 +221,7 @@ export function FinancialOverviewView() {
               .map((row) => (
                 <Link key={row.id} href={`/invoices/${row.id}`} className="flex items-center justify-between border-b border-slate-100 py-1.5 text-[10.5px] last:border-0">
                   <span><strong className="block text-slate-700">{row.invoiceNo}</strong><small className="text-[9px] text-slate-400">Due {formatDate(row.dueDate)}</small></span>
-                  <span className="flex items-center gap-2"><span className="tabular-nums">{formatAED(invoiceBalance(row))}</span><StatusBadge status={row.status} /></span>
+                  <span className="flex items-center gap-2"><span className="tabular-nums">{formatSAR(invoiceBalance(row))}</span><StatusBadge status={row.status} /></span>
                 </Link>
               ))}
           </div>

@@ -12,7 +12,7 @@ import { StatCard, StatGrid } from "@/components/erp/stat-card";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
-import { daysUntil, formatAED, formatDate, type Contract } from "@/lib/uae-data";
+import { daysUntil, formatSAR, formatDate, type Contract } from "@/lib/ksa-data";
 
 export function ContractsView() {
   const store = useErp();
@@ -81,7 +81,7 @@ export function ContractsView() {
       ),
     },
     { key: "client", header: "Client", render: (row) => <span className="block max-w-[170px] truncate text-[10px] text-slate-600">{clients.find((c) => c.id === row.clientId)?.name ?? "—"}</span> },
-    { key: "value", header: "Value", align: "right", sortValue: (row) => row.value, render: (row) => <span className="tabular-nums">{formatAED(row.value)}</span> },
+    { key: "value", header: "Value", align: "right", sortValue: (row) => row.value, render: (row) => <span className="tabular-nums">{formatSAR(row.value)}</span> },
     { key: "retention", header: "Retention", align: "right", render: (row) => <span className="tabular-nums text-[10px]">{row.retention}%</span> },
     { key: "dates", header: "Period", sortValue: (row) => row.endDate, render: (row) => <span className="whitespace-nowrap text-[10px] tabular-nums text-slate-500">{formatDate(row.startDate)} → {formatDate(row.endDate)}</span> },
     { key: "expiry", header: "Days to expiry", align: "right", sortValue: (row) => daysUntil(row.endDate), render: (row) => { const days = daysUntil(row.endDate); return <span className={`tabular-nums text-[10px] ${days < 30 ? "font-semibold text-rose-600" : "text-slate-500"}`}>{days}</span>; } },
@@ -104,9 +104,9 @@ export function ContractsView() {
 
       <StatGrid className="mb-4">
         <StatCard label="Contracts" value={contracts.length} icon={<FileCheck2 />} sub={`${contracts.filter((row) => row.status === "Active").length} active`} />
-        <StatCard label="Total value" value={formatAED(contracts.reduce((sum, row) => sum + row.value, 0))} icon={<FileCheck2 />} tone="blue" sub="Contract portfolio" />
+        <StatCard label="Total value" value={formatSAR(contracts.reduce((sum, row) => sum + row.value, 0))} icon={<FileCheck2 />} tone="blue" sub="Contract portfolio" />
         <StatCard label="Expiring ≤ 60 days" value={expiring.length} icon={<FileClock />} tone="amber" sub="Renewal required" />
-        <StatCard label="Retention held" value={formatAED(contracts.reduce((sum, row) => sum + row.value * (row.retention / 100), 0))} icon={<Percent />} tone="violet" sub="Client-retained amounts" />
+        <StatCard label="Retention held" value={formatSAR(contracts.reduce((sum, row) => sum + row.value * (row.retention / 100), 0))} icon={<Percent />} tone="violet" sub="Client-retained amounts" />
       </StatGrid>
 
       <DataTable

@@ -9,7 +9,7 @@ import { StatCard, StatGrid } from "@/components/erp/stat-card";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { billBalance } from "@/lib/metrics";
-import { formatAED, formatDate } from "@/lib/uae-data";
+import { formatSAR, formatDate } from "@/lib/ksa-data";
 
 export function VendorDetailView() {
   const params = useParams<{ id: string }>();
@@ -26,7 +26,7 @@ export function VendorDetailView() {
   return (
     <DetailLayout
       title={vendor.name}
-      subtitle={`${vendor.code} · ${vendor.category} · ${vendor.emirate}`}
+      subtitle={`${vendor.code} · ${vendor.category} · ${vendor.region}`}
       backHref="/vendors"
       backLabel="Vendors"
       badges={<StatusBadge status={vendor.status} />}
@@ -34,7 +34,7 @@ export function VendorDetailView() {
         { label: "Contact", value: `${vendor.contactPerson} · ${vendor.phone}` },
         { label: "TRN", value: vendor.trn },
         { label: "Payment terms", value: vendor.paymentTerms },
-        { label: "Outstanding", value: <span className="font-semibold text-rose-600">{formatAED(outstanding)}</span> },
+        { label: "Outstanding", value: <span className="font-semibold text-rose-600">{formatSAR(outstanding)}</span> },
       ]}
       actions={<Button size="sm" render={<Link href="/vendor-bills?new=1" />}>Add bill</Button>}
       sidebar={
@@ -54,9 +54,9 @@ export function VendorDetailView() {
       }
     >
       <StatGrid className="lg:grid-cols-3">
-        <StatCard label="Billed" value={formatAED(bills.reduce((sum, row) => sum + row.total, 0))} sub={`${bills.length} bills`} />
-        <StatCard label="Paid" value={formatAED(paid)} tone="green" sub={`${payments.length} payments`} />
-        <StatCard label="Outstanding" value={formatAED(outstanding)} tone="rose" sub="Payable balance" />
+        <StatCard label="Billed" value={formatSAR(bills.reduce((sum, row) => sum + row.total, 0))} sub={`${bills.length} bills`} />
+        <StatCard label="Paid" value={formatSAR(paid)} tone="green" sub={`${payments.length} payments`} />
+        <StatCard label="Outstanding" value={formatSAR(outstanding)} tone="rose" sub="Payable balance" />
       </StatGrid>
       <Panel title="Vendor bills">
         <div className="overflow-x-auto">
@@ -70,8 +70,8 @@ export function VendorDetailView() {
                   <td className="py-1.5"><Link href={`/vendor-bills/${row.id}`} className="text-teal-700 hover:underline">{row.billNo}</Link></td>
                   <td className="py-1.5 tabular-nums text-slate-500">{formatDate(row.billDate)}</td>
                   <td className="py-1.5 tabular-nums text-slate-500">{formatDate(row.dueDate)}</td>
-                  <td className="py-1.5 text-right tabular-nums">{formatAED(row.total)}</td>
-                  <td className="py-1.5 text-right font-medium tabular-nums">{formatAED(billBalance(row))}</td>
+                  <td className="py-1.5 text-right tabular-nums">{formatSAR(row.total)}</td>
+                  <td className="py-1.5 text-right font-medium tabular-nums">{formatSAR(billBalance(row))}</td>
                   <td className="py-1.5"><StatusBadge status={row.status} /></td>
                 </tr>
               ))}

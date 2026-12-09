@@ -53,13 +53,13 @@ const milestones = [
     year: "2018",
     tag: "Origin",
     event:
-      "Founded in Dubai as a manpower supply operator for two Gulf construction contractors.",
+      "Founded in Riyadh as a manpower supply operator for two Gulf construction contractors.",
   },
   {
     year: "2019",
     tag: "Scale",
     event:
-      "First 200-worker deployment on a Marina district tower project. Emirates ID tracking built in-house.",
+      "First 200-worker deployment on a Olaya district tower project. Iqama tracking built in-house.",
   },
   {
     year: "2021",
@@ -71,13 +71,13 @@ const milestones = [
     year: "2023",
     tag: "Compliance",
     event:
-      "UAE VAT e-invoicing workflow. 5% VAT invoices generated directly from delivery notes.",
+      "Saudi VAT e-invoicing workflow. 15% VAT invoices generated directly from delivery notes.",
   },
   {
     year: "2025",
     tag: "Product",
     event:
-      "Nizam opened to six UAE workforce and rental businesses as a shared operating system.",
+      "Nizam opened to six Saudi workforce and rental businesses as a shared operating system.",
   },
   {
     year: "2026",
@@ -96,7 +96,7 @@ const principles = [
   {
     n: "02",
     title: "Compliance is a workflow, not a report.",
-    body: "Emirates ID, visa and passport renewals are surfaced 90 days out, routed to the site lead, and closed when the new document is uploaded — not filed in a quarterly PDF.",
+    body: "Iqama, visa and passport renewals are surfaced 90 days out, routed to the site lead, and closed when the new document is uploaded — not filed in a quarterly PDF.",
   },
   {
     n: "03",
@@ -105,15 +105,15 @@ const principles = [
   },
   {
     n: "04",
-    title: "Built for the UAE floor.",
-    body: "Arabic-ready documents, UAE VAT e-invoicing, AED-native, UAE data-protection aligned. The defaults are the local defaults, not translated imports.",
+    title: "Built for the Saudi floor.",
+    body: "Arabic-ready documents, Saudi VAT e-invoicing, SAR-native, Saudi data-protection aligned. The defaults are the local defaults, not translated imports.",
   },
 ];
 
 const identity = [
-  { icon: MapPin, label: "Headquarters", value: "Business Bay, Dubai" },
-  { icon: Building2, label: "Operating companies", value: "4 UAE entities" },
-  { icon: ShieldCheck, label: "Compliance", value: "UAE VAT · WPS-ready payroll · PDPL" },
+  { icon: MapPin, label: "Headquarters", value: "Olaya, Riyadh" },
+  { icon: Building2, label: "Operating companies", value: "4 Saudi entities" },
+  { icon: ShieldCheck, label: "Compliance", value: "Saudi VAT · WPS-ready payroll · PDPL" },
 ];
 
 const values = [
@@ -125,12 +125,12 @@ const values = [
   {
     icon: FileCheck2,
     title: "Ship the version that works on Sunday.",
-    body: "We release weekly, in Arabic and English, with real UAE payroll data in test.",
+    body: "We release weekly, in Arabic and English, with real Saudi payroll data in test.",
   },
   {
     icon: Clock3,
     title: "Gulf calendar, fixed hours.",
-    body: "Monday to Friday, 8:00 to 18:00 Dubai time. Weekends are off, not on-call.",
+    body: "Monday to Friday, 8:00 to 18:00 Riyadh time. Weekends are off, not on-call.",
   },
 ];
 
@@ -151,7 +151,7 @@ export default function AboutPage() {
                 Nizam
               </strong>
               <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-stone-500">
-                Workforce ERP · UAE
+                Workforce ERP · KSA
               </span>
             </span>
           </Link>
@@ -183,14 +183,14 @@ export default function AboutPage() {
             </span>
             <span className="h-px w-8 bg-teal-800/40" />
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400">
-              Est. 2018 · Dubai
+              Est. 2018 · Riyadh
             </span>
           </div>
           <h1 className="max-w-[22ch] text-[40px] font-medium leading-[1.02] tracking-[-0.03em] text-stone-900 sm:text-[52px] lg:text-[60px]">
             An operating system built from the site up.
           </h1>
           <p className="mt-6 max-w-[52ch] text-[15px] leading-relaxed text-stone-600">
-            Nizam began as an internal tool for a UAE manpower operator who
+            Nizam began as an internal tool for a Saudi manpower operator who
             was tired of running 1,900 workers across five spreadsheets. It is
             now a shared system for workforce and rental businesses that need
             the same operational spine.
@@ -329,7 +329,7 @@ export default function AboutPage() {
                 </span>
               </Link>
               <p className="mt-3 max-w-[24ch] text-[11.5px] leading-relaxed text-stone-500">
-                The operating system for UAE workforce and rental businesses.
+                The operating system for Saudi workforce and rental businesses.
               </p>
             </div>
             {[
@@ -382,10 +382,10 @@ export default function AboutPage() {
           </div>
           <div className="flex flex-col items-start justify-between gap-2 border-t border-stone-200 py-6 sm:flex-row sm:items-center">
             <span className="font-mono text-[10.5px] text-stone-400">
-              © 2026 Nizam Integrated Services · Dubai, UAE
+              © 2026 Nizam Integrated Services · Riyadh, KSA
             </span>
             <span className="font-mono text-[10.5px] text-stone-400">
-              AED · VAT · UAE PDPL
+              SAR · ZATCA · PDPL
             </span>
           </div>
         </div>

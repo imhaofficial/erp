@@ -117,7 +117,7 @@ export function FieldControl({
         <div className="relative">
           {field.type === "money" ? (
             <span className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-slate-400">
-              AED
+              SAR
             </span>
           ) : null}
           <input

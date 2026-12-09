@@ -86,8 +86,8 @@ const moduleHref = (item: string) =>
 const stats = [
   { value: "37", label: "modular workspaces", mono: true },
   {
-    value: "AED",
-    label: "native UAE dirham, 5% VAT, and Arabic-ready tax invoicing",
+    value: "SAR",
+    label: "native Saudi riyal, 115% VAT, and Arabic-ready tax invoicing",
     mono: true,
   },
   {
@@ -133,9 +133,9 @@ const samplePayroll = {
   month: "November 2026",
   run: "PAY-2026-11",
   lines: 42,
-  gross: "AED 218,400",
-  deductions: "AED 12,150",
-  net: "AED 206,250",
+  gross: "SAR 218,400",
+  deductions: "SAR 12,150",
+  net: "SAR 206,250",
   status: "Ready for bank file",
 };
 
@@ -156,9 +156,9 @@ function Rule({ label }: { label: string }) {
 
 export default function LandingPage() {
   const [scrolled, setScrolled] = useState(false);
-  function getDubaiTime(): string {
+  function getRiyadhTime(): string {
     return new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Dubai",
+      timeZone: "Asia/Riyadh",
       hour: "2-digit",
       minute: "2-digit",
       hour12: false, // 24-hour format, matching your UI
@@ -190,7 +190,7 @@ export default function LandingPage() {
                 Nizam
               </strong>
               <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-stone-500">
-                Workforce ERP · UAE
+                Workforce ERP · KSA
               </span>
             </span>
           </Link>
@@ -236,7 +236,7 @@ export default function LandingPage() {
               </span>
               <span className="h-px w-8 bg-teal-800/40" />
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400">
-                Dubai · 2026
+                Riyadh · 2026
               </span>
             </div>
 
@@ -247,7 +247,7 @@ export default function LandingPage() {
             </h1>
 
             <p className="mt-6 max-w-[46ch] text-[15px] leading-relaxed text-stone-600">
-              Nizam is the operating system for UAE workforce and rental
+              Nizam is the operating system for Saudi workforce and rental
               businesses — one place for workers, documents, timesheets,
               payroll, contracts, invoices, and cash. Built for the way
               operations actually run on site.
@@ -272,15 +272,15 @@ export default function LandingPage() {
 
             <div className="mt-10 flex items-center gap-6 border-t border-stone-200 pt-6 text-[12px] text-stone-500">
               <span className="inline-flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-teal-700" /> UAE VAT
+                <Check className="h-3.5 w-3.5 text-teal-700" /> Saudi VAT
                 invoicing
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-teal-700" /> Emirates ID & passport
+                <Check className="h-3.5 w-3.5 text-teal-700" /> Iqama & passport
                 tracking
               </span>
               <span className="hidden items-center gap-1.5 sm:inline-flex">
-                <Check className="h-3.5 w-3.5 text-teal-700" /> AED native
+                <Check className="h-3.5 w-3.5 text-teal-700" /> SAR native
               </span>
             </div>
           </div>
@@ -304,7 +304,7 @@ export default function LandingPage() {
                 </div>
                 <span className="font-mono text-[10px] text-stone-400">
                   {" "}
-                  {getDubaiTime()} GST
+                  {getRiyadhTime()} AST
                 </span>
               </div>
 
@@ -359,7 +359,7 @@ export default function LandingPage() {
                     </div>
                     <div className="text-right">
                       <div className="font-mono text-[10px] text-stone-500">
-                        Emirates ID
+                        Iqama
                       </div>
                       <div
                         className={`font-mono text-[10.5px] ${w.status === "Expiring" ? "text-amber-700" : "text-stone-700"}`}
@@ -433,7 +433,7 @@ export default function LandingPage() {
             <div className="space-y-5 text-[15px] leading-relaxed text-stone-600">
               <p>
                 In a workforce business, the same worker appears on a timesheet,
-                a payroll run, a client invoice, a contract, and an Emirates ID
+                a payroll run, a client invoice, a contract, and an Iqama
                 renewal notice. In spreadsheets they live in five different
                 places. In Nizam they are one record.
               </p>
@@ -446,7 +446,7 @@ export default function LandingPage() {
               </p>
               <p className="border-l-2 border-teal-800 pl-4 font-medium text-stone-800">
                 Nizam is not a collection of tools. It is a single operational
-                spine for a UAE workforce business.
+                spine for a Saudi workforce business.
               </p>
             </div>
           </div>
@@ -579,17 +579,17 @@ export default function LandingPage() {
 
         {/* ── Compliance strip ──────────────────────── */}
         <section id="compliance" className="pb-20 lg:pb-28">
-          <Rule label="04 / BUILT FOR THE UAE" />
+          <Rule label="04 / BUILT FOR KSA" />
           <div className="mt-2 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-stone-200 bg-stone-200 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 icon: FileCheck2,
-                title: "UAE VAT invoicing",
+                title: "Saudi VAT invoicing",
                 body: "VAT, invoice numbering, and Arabic-ready document templates.",
               },
               {
                 icon: Clock3,
-                title: "Emirates ID & passport expiry",
+                title: "Iqama & passport expiry",
                 body: "30-day and 90-day renewal windows per worker, surfaced automatically.",
               },
               {
@@ -599,7 +599,7 @@ export default function LandingPage() {
               },
               {
                 icon: Receipt,
-                title: "Multi-entity, AED native",
+                title: "Multi-entity, SAR native",
                 body: "Run multiple companies with a shared or per-entity chart of accounts.",
               },
             ].map((item) => {
@@ -632,7 +632,7 @@ export default function LandingPage() {
                 Open the workspace. Bring your site.
               </h2>
               <p className="mt-5 max-w-[44ch] text-[15px] leading-relaxed text-stone-600">
-                Nizam is running as a live prototype with a real UAE workforce
+                Nizam is running as a live prototype with a real Saudi workforce
                 dataset. Explore it directly — workers, timesheets, payroll,
                 invoices, and finance — all connected.
               </p>
@@ -674,7 +674,7 @@ export default function LandingPage() {
                 </span>
               </Link>
               <p className="mt-3 max-w-[24ch] text-[11.5px] leading-relaxed text-stone-500">
-                The operating system for UAE workforce and rental businesses.
+                The operating system for Saudi workforce and rental businesses.
               </p>
             </div>
             {[
@@ -727,10 +727,10 @@ export default function LandingPage() {
           </div>
           <div className="flex flex-col items-start justify-between gap-2 border-t border-stone-200 py-6 sm:flex-row sm:items-center">
             <span className="font-mono text-[10.5px] text-stone-400">
-              © 2026 Nizam Integrated Services · Dubai, UAE
+              © 2026 Nizam Integrated Services · Riyadh, KSA
             </span>
             <span className="font-mono text-[10.5px] text-stone-400">
-              AED · VAT · UAE PDPL
+              SAR · ZATCA · PDPL
             </span>
           </div>
         </div>

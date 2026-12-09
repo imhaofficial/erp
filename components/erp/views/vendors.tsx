@@ -13,7 +13,7 @@ import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
 import { vendorBalance } from "@/lib/metrics";
-import { formatAED, EMIRATES, type Vendor } from "@/lib/uae-data";
+import { formatSAR, REGIONS, type Vendor } from "@/lib/ksa-data";
 
 export function VendorsView() {
   const store = useErp();
@@ -31,7 +31,7 @@ export function VendorsView() {
     { key: "phone", label: "Phone", type: "tel", required: true },
     { key: "email", label: "Email", type: "email" },
     { key: "trn", label: "TRN" },
-    { key: "emirate", label: "Emirate", type: "select", options: EMIRATES.map((value) => ({ value, label: value })) },
+    { key: "region", label: "Region", type: "select", options: REGIONS.map((value) => ({ value, label: value })) },
     { key: "paymentTerms", label: "Payment terms", type: "select", options: ["30 days", "45 days", "60 days", "Cash on delivery"].map((value) => ({ value, label: value })) },
     { key: "status", label: "Status", type: "select", options: ["Active", "Inactive", "Blacklisted"].map((value) => ({ value, label: value })), defaultValue: "Active" },
     { key: "bankName", label: "Bank" },
@@ -68,7 +68,7 @@ export function VendorsView() {
     { key: "trn", header: "TRN", render: (row) => <span className="text-[9.5px] tabular-nums text-slate-500">{row.trn}</span> },
     { key: "terms", header: "Terms", render: (row) => <span className="text-[10px] text-slate-600">{row.paymentTerms}</span> },
     { key: "bills", header: "Bills", align: "right", render: (row) => <span className="tabular-nums">{bills.filter((b) => b.vendorId === row.id).length}</span> },
-    { key: "payable", header: "Outstanding", align: "right", sortValue: (row) => vendorBalance(store.data, row.id), render: (row) => <span className="font-semibold tabular-nums text-slate-800">{formatAED(vendorBalance(store.data, row.id))}</span> },
+    { key: "payable", header: "Outstanding", align: "right", sortValue: (row) => vendorBalance(store.data, row.id), render: (row) => <span className="font-semibold tabular-nums text-slate-800">{formatSAR(vendorBalance(store.data, row.id))}</span> },
     { key: "status", header: "Status", render: (row) => <StatusBadge status={row.status} /> },
   ];
 
@@ -86,7 +86,7 @@ export function VendorsView() {
 
       <StatGrid className="mb-4">
         <StatCard label="Vendors" value={vendors.length} icon={<Truck />} sub={`${vendors.filter((row) => row.status === "Active").length} active`} />
-        <StatCard label="Outstanding payables" value={formatAED(vendors.reduce((sum, row) => sum + vendorBalance(store.data, row.id), 0))} icon={<CircleDollarSign />} tone="rose" sub="Across all vendor bills" />
+        <StatCard label="Outstanding payables" value={formatSAR(vendors.reduce((sum, row) => sum + vendorBalance(store.data, row.id), 0))} icon={<CircleDollarSign />} tone="rose" sub="Across all vendor bills" />
         <StatCard label="Open bills" value={bills.filter((row) => row.total > row.paid).length} icon={<WalletCards />} tone="amber" sub={`${bills.length} bills recorded`} />
         <StatCard label="Categories" value={new Set(vendors.map((row) => row.category)).size} icon={<Truck />} tone="blue" sub="Supplier segmentation" />
       </StatGrid>

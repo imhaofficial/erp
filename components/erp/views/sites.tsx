@@ -12,7 +12,7 @@ import { StatCard, StatGrid } from "@/components/erp/stat-card";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
-import { formatDate, todayISO, EMIRATES, type Site } from "@/lib/uae-data";
+import { formatDate, todayISO, REGIONS, type Site } from "@/lib/ksa-data";
 import { useQueryParam } from "@/components/erp/use-query-param";
 
 export function SitesView() {
@@ -29,7 +29,7 @@ export function SitesView() {
   const fields: FormField[] = [
     { key: "name", label: "Site name", required: true },
     { key: "projectId", label: "Project", type: "select", required: true, options: projects.map((row) => ({ value: row.id, label: `${row.code} · ${row.name}` })) },
-    { key: "emirate", label: "Emirate", type: "select", required: true, options: EMIRATES.map((value) => ({ value, label: value })) },
+    { key: "region", label: "Region", type: "select", required: true, options: REGIONS.map((value) => ({ value, label: value })) },
     { key: "location", label: "Location", required: true },
     { key: "supervisor", label: "Site supervisor", required: true },
     { key: "contactPhone", label: "Contact phone", type: "tel" },
@@ -66,7 +66,7 @@ export function SitesView() {
       render: (row) => (
         <Link href={`/sites/${row.id}`} className="block">
           <strong className="block text-[11px] font-medium text-slate-700">{row.name}</strong>
-          <small className="text-[9.5px] text-slate-400">{row.code} · {row.location}, {row.emirate}</small>
+          <small className="text-[9.5px] text-slate-400">{row.code} · {row.location}, {row.region}</small>
         </Link>
       ),
     },
@@ -85,14 +85,14 @@ export function SitesView() {
         eyebrow="Business"
         description="Work locations tied to projects with supervisors, planned headcount, shifts and daily attendance context."
         breadcrumbs={[{ label: "Business" }, { label: "Sites" }]}
-        exportRows={sites.map((row) => ({ Code: row.code, Site: row.name, Project: projects.find((p) => p.id === row.projectId)?.name, Emirate: row.emirate, Status: row.status }))}
+        exportRows={sites.map((row) => ({ Code: row.code, Site: row.name, Project: projects.find((p) => p.id === row.projectId)?.name, Region: row.region, Status: row.status }))}
         exportName="nizam-sites"
         actions={<Button size="sm" onClick={() => { setEditing(null); setOpen(true); }}><Plus data-icon="inline-start" /> Add site</Button>}
       />
 
       <StatGrid className="mb-4">
         <StatCard label="Sites" value={sites.length} icon={<HardHat />} sub={`${sites.filter((row) => row.status === "Active").length} active`} />
-        <StatCard label="Emirates covered" value={new Set(sites.map((row) => row.emirate)).size} icon={<MapPin />} tone="blue" sub="Across the UAE" />
+        <StatCard label="Regions covered" value={new Set(sites.map((row) => row.region)).size} icon={<MapPin />} tone="blue" sub="Across the Kingdom" />
         <StatCard label="Workers deployed" value={workers.filter((w) => w.siteId).length} icon={<UsersRound />} tone="green" sub="Assigned to a site" />
         <StatCard label="Planned headcount" value={sites.reduce((sum, row) => sum + row.headcount, 0)} icon={<UsersRound />} tone="amber" sub="Across active sites" />
       </StatGrid>
@@ -102,10 +102,10 @@ export function SitesView() {
         columns={columns}
         getRowId={(row) => row.id}
         searchPlaceholder="Search site, project or supervisor…"
-        searchFields={(row) => `${row.name} ${row.code} ${row.location} ${row.supervisor} ${row.emirate}`}
+        searchFields={(row) => `${row.name} ${row.code} ${row.location} ${row.supervisor} ${row.region}`}
         filters={[
           { key: "status", label: "All statuses", options: ["Active", "Inactive", "Completed"].map((value) => ({ value, label: value })), match: (row, value) => row.status === value },
-          { key: "emirate", label: "All emirates", options: EMIRATES.map((value) => ({ value, label: value })), match: (row, value) => row.emirate === value },
+          { key: "region", label: "All regions", options: REGIONS.map((value) => ({ value, label: value })), match: (row, value) => row.region === value },
           { key: "project", label: "All projects", options: projects.map((row) => ({ value: row.id, label: row.name })), match: (row, value) => row.projectId === value },
         ]}
         initialFilters={deepLink ? { "project": deepLink } : undefined}

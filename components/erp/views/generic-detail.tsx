@@ -11,7 +11,7 @@ import { StatusBadge } from "@/components/erp/status-badge";
 import { LineItemsTable } from "@/components/erp/line-items";
 import { useErp } from "@/lib/store";
 import { billBalance } from "@/lib/metrics";
-import { formatAED, formatDate, type CollectionKey } from "@/lib/uae-data";
+import { formatSAR, formatDate, type CollectionKey } from "@/lib/ksa-data";
 
 type GenericDoc = {
   id: string;
@@ -24,7 +24,7 @@ type GenericDoc = {
   date?: string;
   billDate?: string;
   dueDate?: string;
-  items?: import("@/lib/uae-data").DocumentLine[];
+  items?: import("@/lib/ksa-data").DocumentLine[];
   total?: number;
   subtotal?: number;
   vat?: number;
@@ -87,7 +87,7 @@ export function GenericDocumentDetailView({ moduleKey }: { moduleKey: keyof type
       meta={[
         { label: "Date", value: formatDate(dateValue) },
         ...(record.dueDate ? [{ label: "Due date", value: formatDate(record.dueDate) }] : []),
-        { label: "Value", value: formatAED(amount) },
+        { label: "Value", value: formatSAR(amount) },
         ...(invoice ? [{ label: "Invoice", value: invoice.invoiceNo }] : []),
         ...(project ? [{ label: "Project", value: project.name }] : []),
       ]}
@@ -99,8 +99,8 @@ export function GenericDocumentDetailView({ moduleKey }: { moduleKey: keyof type
               rows={[
                 ...(settings.extra ?? []).map((extra) => ({ label: extra.label, value: String(record[extra.field] ?? "—") })),
                 ...(record.reference ? [{ label: "Reference", value: record.reference }] : []),
-                ...(record.paid !== undefined ? [{ label: "Paid", value: formatAED(record.paid) }] : []),
-                ...(record.paid !== undefined && record.total !== undefined ? [{ label: "Balance", value: formatAED(billBalance({ total: record.total, paid: record.paid } as never)) }] : []),
+                ...(record.paid !== undefined ? [{ label: "Paid", value: formatSAR(record.paid) }] : []),
+                ...(record.paid !== undefined && record.total !== undefined ? [{ label: "Balance", value: formatSAR(billBalance({ total: record.total, paid: record.paid } as never)) }] : []),
                 { label: "Status", value: record.status ?? "—" },
               ]}
             />
@@ -145,7 +145,7 @@ export function GenericDocumentDetailView({ moduleKey }: { moduleKey: keyof type
                 unit: "unit",
                 rate: record.subtotal ?? amount / 1.05,
                 discount: 0,
-                vatRate: 5,
+                vatRate: 15,
               },
             ]}
           />
@@ -153,7 +153,7 @@ export function GenericDocumentDetailView({ moduleKey }: { moduleKey: keyof type
       )}
       {record.status ? (
         <p className="text-[9.5px] text-slate-400">
-          This document is part of the fictional UAE prototype dataset. All {settings.label.toLowerCase()} actions are simulated in the browser only.
+          This document is part of the fictional Saudi prototype dataset. All {settings.label.toLowerCase()} actions are simulated in the browser only.
         </p>
       ) : null}
     </DetailLayout>

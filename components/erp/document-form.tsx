@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { LineItemsEditor, computeTotals, emptyLine } from "@/components/erp/line-items";
 import { FieldControl, type FormField, type FormValues } from "@/components/erp/form";
-import type { DocumentLine } from "@/lib/uae-data";
+import type { DocumentLine } from "@/lib/ksa-data";
 
 export type DocumentFormProps = {
   open: boolean;

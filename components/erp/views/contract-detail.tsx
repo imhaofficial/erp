@@ -9,7 +9,7 @@ import { Panel, DataList } from "@/components/erp/panel";
 import { StatCard, StatGrid } from "@/components/erp/stat-card";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
-import { formatAED, formatDate } from "@/lib/uae-data";
+import { formatSAR, formatDate } from "@/lib/ksa-data";
 
 export function ContractDetailView() {
   const params = useParams<{ id: string }>();
@@ -34,9 +34,9 @@ export function ContractDetailView() {
       meta={[
         { label: "Client", value: client ? <Link href={`/clients/${client.id}`} className="hover:text-teal-700">{client.name}</Link> : "—" },
         { label: "Project", value: project ? <Link href={`/projects/${project.id}`} className="hover:text-teal-700">{project.name}</Link> : "—" },
-        { label: "Value", value: formatAED(contract.value) },
+        { label: "Value", value: formatSAR(contract.value) },
         { label: "Period", value: `${formatDate(contract.startDate)} → ${formatDate(contract.endDate)}` },
-        { label: "Retention", value: `${contract.retention}% (${formatAED(retention)})` },
+        { label: "Retention", value: `${contract.retention}% (${formatSAR(retention)})` },
       ]}
       actions={<Button size="sm" variant="outline" onClick={() => store.notify("Contract PDF download simulated.")}><Download data-icon="inline-start" /> Download PDF</Button>}
       sidebar={
@@ -53,10 +53,10 @@ export function ContractDetailView() {
       }
     >
       <StatGrid className="lg:grid-cols-4">
-        <StatCard label="Contract value" value={formatAED(contract.value)} />
-        <StatCard label="Invoiced to date" value={formatAED(invoiced)} tone="green" sub={`${Math.round((invoiced / (contract.value || 1)) * 100)}% of contract`} />
-        <StatCard label="Retention held" value={formatAED(retention)} tone="amber" sub={`${contract.retention}% withheld`} />
-        <StatCard label="Remaining value" value={formatAED(Math.max(0, contract.value - invoiced))} tone="blue" sub="Unbilled balance" />
+        <StatCard label="Contract value" value={formatSAR(contract.value)} />
+        <StatCard label="Invoiced to date" value={formatSAR(invoiced)} tone="green" sub={`${Math.round((invoiced / (contract.value || 1)) * 100)}% of contract`} />
+        <StatCard label="Retention held" value={formatSAR(retention)} tone="amber" sub={`${contract.retention}% withheld`} />
+        <StatCard label="Remaining value" value={formatSAR(Math.max(0, contract.value - invoiced))} tone="blue" sub="Unbilled balance" />
       </StatGrid>
       <Panel title="Scope of work">
         <p className="text-[11px] leading-relaxed text-slate-600">{contract.scope}</p>
@@ -74,7 +74,7 @@ export function ContractDetailView() {
           {contract.milestones.map((milestone) => (
             <div key={milestone.id} className="flex items-center justify-between border-b border-slate-100 py-2 last:border-0">
               <span><strong className="block text-[11px] text-slate-700">{milestone.name}</strong><small className="text-[9.5px] text-slate-400">Due {formatDate(milestone.dueDate)}</small></span>
-              <span className="flex items-center gap-2"><span className="tabular-nums text-[10.5px]">{formatAED(milestone.amount)}</span><StatusBadge status={milestone.status} /></span>
+              <span className="flex items-center gap-2"><span className="tabular-nums text-[10.5px]">{formatSAR(milestone.amount)}</span><StatusBadge status={milestone.status} /></span>
             </div>
           ))}
         </div>

@@ -12,7 +12,7 @@ import { StatusBadge } from "@/components/erp/status-badge";
 import { Panel } from "@/components/erp/panel";
 import { useErp } from "@/lib/store";
 import { useCreateFlag, useQueryParam } from "@/components/erp/use-query-param";
-import { formatDate, getWorkerName, type Attendance } from "@/lib/uae-data";
+import { formatDate, getWorkerName, type Attendance } from "@/lib/ksa-data";
 import { attendanceRate } from "@/lib/metrics";
 
 const STATUSES = ["Present", "Absent", "Late", "Half day", "Leave", "Holiday", "Week off"] as const;

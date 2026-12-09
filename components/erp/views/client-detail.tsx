@@ -10,7 +10,7 @@ import { StatCard, StatGrid } from "@/components/erp/stat-card";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { clientBalance, invoiceBalance } from "@/lib/metrics";
-import { formatAED, formatDate } from "@/lib/uae-data";
+import { formatSAR, formatDate } from "@/lib/ksa-data";
 
 export function ClientDetailView() {
   const params = useParams<{ id: string }>();
@@ -38,7 +38,7 @@ export function ClientDetailView() {
   return (
     <DetailLayout
       title={client.name}
-      subtitle={`${client.type} client · ${client.emirate} · ${client.classification}`}
+      subtitle={`${client.type} client · ${client.region} · ${client.classification}`}
       backHref="/clients"
       backLabel="Clients"
       badges={<><StatusBadge status={client.status} /><span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9.5px] font-medium text-slate-600">{client.code}</span></>}
@@ -46,8 +46,8 @@ export function ClientDetailView() {
         { label: "TRN", value: client.trn },
         { label: "Contact", value: `${client.contactPerson} · ${client.contactTitle}` },
         { label: "Payment terms", value: client.paymentTerms },
-        { label: "Credit limit", value: formatAED(client.creditLimit) },
-        { label: "Outstanding", value: <span className="font-semibold text-rose-600">{formatAED(balance)}</span> },
+        { label: "Credit limit", value: formatSAR(client.creditLimit) },
+        { label: "Outstanding", value: <span className="font-semibold text-rose-600">{formatSAR(balance)}</span> },
       ]}
       actions={
         <>
@@ -71,7 +71,7 @@ export function ClientDetailView() {
             <DataList
               rows={[
                 { label: "Billing address", value: client.billingAddress },
-                { label: "Emirate", value: client.emirate },
+                { label: "Region", value: client.region },
                 { label: "Phone", value: client.phone },
                 { label: "Email", value: client.email },
                 { label: "TRN", value: client.trn },
@@ -97,17 +97,17 @@ export function ClientDetailView() {
       {tab === "overview" ? (
         <>
           <StatGrid className="lg:grid-cols-4">
-            <StatCard label="Contract value" value={formatAED(contracts.reduce((sum, row) => sum + row.value, 0))} sub={`${contracts.length} contracts`} />
-            <StatCard label="Invoiced" value={formatAED(revenue)} tone="blue" sub={`${invoices.length} invoices`} />
-            <StatCard label="Collected" value={formatAED(collected)} tone="green" sub={`${receipts.length} receipts`} />
-            <StatCard label="Outstanding" value={formatAED(balance)} tone="rose" sub="Balance receivable" />
+            <StatCard label="Contract value" value={formatSAR(contracts.reduce((sum, row) => sum + row.value, 0))} sub={`${contracts.length} contracts`} />
+            <StatCard label="Invoiced" value={formatSAR(revenue)} tone="blue" sub={`${invoices.length} invoices`} />
+            <StatCard label="Collected" value={formatSAR(collected)} tone="green" sub={`${receipts.length} receipts`} />
+            <StatCard label="Outstanding" value={formatSAR(balance)} tone="rose" sub="Balance receivable" />
           </StatGrid>
           <Panel title="Recent invoices">
             <div className="flex flex-col">
               {invoices.slice(0, 6).map((row) => (
                 <Link key={row.id} href={`/invoices/${row.id}`} className="flex items-center justify-between gap-2 border-b border-slate-100 py-1.5 text-[10.5px] last:border-0">
                   <span><strong className="text-slate-700">{row.invoiceNo}</strong><small className="ml-2 text-[9.5px] text-slate-400">{formatDate(row.date)} · due {formatDate(row.dueDate)}</small></span>
-                  <span className="flex items-center gap-2"><span className="tabular-nums">{formatAED(row.total)}</span><StatusBadge status={row.status} /></span>
+                  <span className="flex items-center gap-2"><span className="tabular-nums">{formatSAR(row.total)}</span><StatusBadge status={row.status} /></span>
                 </Link>
               ))}
               {!invoices.length ? <p className="py-2 text-[10.5px] text-slate-400">No invoices issued yet.</p> : null}
@@ -125,7 +125,7 @@ export function ClientDetailView() {
             {projects.map((row) => (
               <Link key={row.id} href={`/projects/${row.id}`} className="flex items-center justify-between gap-2 border-b border-slate-100 py-2 last:border-0">
                 <span><strong className="block text-[11px] text-slate-700">{row.name}</strong><small className="text-[9.5px] text-slate-400">{row.code} · {row.manager} · {row.progress}% complete</small></span>
-                <span className="text-right"><span className="block text-[10.5px] tabular-nums text-slate-700">{formatAED(row.contractValue)}</span><StatusBadge status={row.status} /></span>
+                <span className="text-right"><span className="block text-[10.5px] tabular-nums text-slate-700">{formatSAR(row.contractValue)}</span><StatusBadge status={row.status} /></span>
               </Link>
             ))}
             {!projects.length ? <p className="py-2 text-[10.5px] text-slate-400">No projects linked to this client.</p> : null}
@@ -146,8 +146,8 @@ export function ClientDetailView() {
                     <td className="py-1.5"><Link href={`/invoices/${row.id}`} className="text-teal-700 hover:underline">{row.invoiceNo}</Link></td>
                     <td className="py-1.5 tabular-nums text-slate-500">{formatDate(row.date)}</td>
                     <td className="py-1.5 tabular-nums text-slate-500">{formatDate(row.dueDate)}</td>
-                    <td className="py-1.5 text-right tabular-nums">{formatAED(row.total)}</td>
-                    <td className="py-1.5 text-right font-medium tabular-nums">{formatAED(invoiceBalance(row))}</td>
+                    <td className="py-1.5 text-right tabular-nums">{formatSAR(row.total)}</td>
+                    <td className="py-1.5 text-right font-medium tabular-nums">{formatSAR(invoiceBalance(row))}</td>
                     <td className="py-1.5"><StatusBadge status={row.status} /></td>
                   </tr>
                 ))}
@@ -163,7 +163,7 @@ export function ClientDetailView() {
             {contracts.map((row) => (
               <Link key={row.id} href={`/contracts/${row.id}`} className="flex items-center justify-between gap-2 border-b border-slate-100 py-2 last:border-0">
                 <span><strong className="block text-[11px] text-slate-700">{row.contractNo}</strong><small className="text-[9.5px] text-slate-400">{row.title}</small></span>
-                <span className="text-right"><span className="block text-[10.5px] tabular-nums">{formatAED(row.value)}</span><StatusBadge status={row.status} /></span>
+                <span className="text-right"><span className="block text-[10.5px] tabular-nums">{formatSAR(row.value)}</span><StatusBadge status={row.status} /></span>
               </Link>
             ))}
             {!contracts.length ? <p className="py-2 text-[10.5px] text-slate-400">No contracts recorded.</p> : null}
@@ -177,7 +177,7 @@ export function ClientDetailView() {
             {receipts.map((row) => (
               <div key={row.id} className="flex items-center justify-between gap-2 border-b border-slate-100 py-1.5 text-[10.5px] last:border-0">
                 <span><strong className="text-slate-700">{row.receiptNo}</strong><small className="ml-2 text-[9.5px] text-slate-400">{formatDate(row.date)} · {row.method} · {row.reference}</small></span>
-                <span className="tabular-nums font-medium">{formatAED(row.amount)}</span>
+                <span className="tabular-nums font-medium">{formatSAR(row.amount)}</span>
               </div>
             ))}
             {!receipts.length ? <p className="py-2 text-[10.5px] text-slate-400">No payments received.</p> : null}

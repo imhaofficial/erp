@@ -19,8 +19,8 @@ const partnerTypes = [
     icon: Handshake,
     name: "Implementation partner",
     summary:
-      "Consultancies and HR firms that onboard UAE workforce operators onto Nizam.",
-    fit: "You already run WPS payroll or HR onboarding for 5+ companies in the UAE.",
+      "Consultancies and HR firms that onboard Saudi workforce operators onto Nizam.",
+    fit: "You already run WPS payroll or HR onboarding for 5+ companies in KSA.",
     economics:
       "20% of first-year subscription · co-branded onboarding deck · named contact on our site.",
     responsibilities: [
@@ -54,7 +54,7 @@ const partnerTypes = [
     name: "Integration partner",
     summary:
       "Accounting, banking, and e-signature vendors building connectors to Nizam.",
-    fit: "You have a public API and at least one shared UAE customer with Nizam.",
+    fit: "You have a public API and at least one shared Saudi customer with Nizam.",
     economics:
       "Sandbox access · joint launch post · listed in the integrations directory.",
     responsibilities: [
@@ -70,7 +70,7 @@ const currentPartners = [
   { name: "Gulf HR Collective", type: "Implementation", since: "2024" },
   { name: "Eastern Workforce Solutions", type: "Reseller", since: "2025" },
   { name: "Tamara Payroll Gateway", type: "Integration", since: "2025" },
-  { name: "Emirates E-Signature Co.", type: "Integration", since: "2026" },
+  { name: "Saudi E-Signature Co.", type: "Integration", since: "2026" },
 ];
 
 export default function PartnersPage() {
@@ -80,7 +80,7 @@ export default function PartnersPage() {
         <PageMasthead
           eyebrow="Partners · Nizam"
           title="The people who make Nizam work in the field."
-          lede="Nizam is sold and implemented by people who know UAE workforce operations first-hand. We partner with three kinds of firms — implementers, resellers, and integrators — and we keep the terms on this page."
+          lede="Nizam is sold and implemented by people who know Saudi workforce operations first-hand. We partner with three kinds of firms — implementers, resellers, and integrators — and we keep the terms on this page."
         />
 
         {/* Partner types */}
@@ -227,7 +227,7 @@ export default function PartnersPage() {
                 <ul className="mt-3 space-y-2">
                   {[
                     "Access to the Nizam partner portal, sandbox tenant, and pricing calculator.",
-                    "Co-marketing on the Nizam site and in quarterly UAE workforce briefings.",
+                    "Co-marketing on the Nizam site and in quarterly Saudi workforce briefings.",
                     "Direct line to the product team for roadmap input on customer-critical workflows.",
                     "Commercial terms in writing before the first joint customer call.",
                   ].map((line) => (

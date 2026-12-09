@@ -21,13 +21,13 @@ import {
 import { useErp } from "@/lib/store";
 import { buildWpsFile, downloadTextFile } from "@/lib/export";
 import {
-  formatAED,
+  formatSAR,
   formatDate,
   formatMonth,
   formatNumber,
   getWorkerName,
   type PayrollLine,
-} from "@/lib/uae-data";
+} from "@/lib/ksa-data";
 
 export function PayrollView() {
   const store = useErp();
@@ -161,10 +161,10 @@ export function PayrollView() {
       </div>
 
       <StatGrid className="mb-4">
-        <StatCard label="Gross payroll" value={formatAED(totals.gross)} icon={<WalletCards />} sub={`${rows.length} workers`} />
-        <StatCard label="Allowances" value={formatAED(totals.allowances)} icon={<FileText />} tone="blue" sub="Housing, transport, food, site" />
-        <StatCard label="Overtime" value={formatAED(totals.overtime)} icon={<FileText />} tone="amber" sub={`${rows.reduce((sum, row) => sum + row.overtimeHours, 0)} hours`} />
-        <StatCard label="Net payable" value={formatAED(totals.net)} icon={<Banknote />} tone="green" sub={`${formatAED(totals.deductions)} deductions`} />
+        <StatCard label="Gross payroll" value={formatSAR(totals.gross)} icon={<WalletCards />} sub={`${rows.length} workers`} />
+        <StatCard label="Allowances" value={formatSAR(totals.allowances)} icon={<FileText />} tone="blue" sub="Housing, transport, food, site" />
+        <StatCard label="Overtime" value={formatSAR(totals.overtime)} icon={<FileText />} tone="amber" sub={`${rows.reduce((sum, row) => sum + row.overtimeHours, 0)} hours`} />
+        <StatCard label="Net payable" value={formatSAR(totals.net)} icon={<Banknote />} tone="green" sub={`${formatSAR(totals.deductions)} deductions`} />
       </StatGrid>
 
       <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -176,7 +176,7 @@ export function PayrollView() {
               { label: "Approved", value: rows.filter((row) => row.status === "Approved").length },
               { label: "Paid", value: rows.filter((row) => row.status === "Paid").length },
               { label: "WPS uploaded", value: rows.filter((row) => row.wpsStatus !== "Pending").length },
-              { label: "Advance recovery", value: formatAED(rows.reduce((sum, row) => sum + row.advanceDeduction, 0)) },
+              { label: "Advance recovery", value: formatSAR(rows.reduce((sum, row) => sum + row.advanceDeduction, 0)) },
             ]}
           />
         </Panel>
@@ -193,7 +193,7 @@ export function PayrollView() {
               .map(([dept, value]) => (
                 <div key={dept} className="flex items-center justify-between text-[10.5px] text-slate-600">
                   <span className="truncate">{dept}</span>
-                  <strong className="tabular-nums">{formatAED(value)}</strong>
+                  <strong className="tabular-nums">{formatSAR(value)}</strong>
                 </div>
               ))}
           </div>
@@ -201,7 +201,7 @@ export function PayrollView() {
         <Panel title="WPS readiness" description="Salary information file status for the selected period">
           <div className="flex flex-col gap-2">
             <div className="rounded-md border border-amber-100 bg-amber-50/60 p-2 text-[10px] text-amber-800">
-              This is a presentation of a WPS-style workflow. No bank, exchange house or MOHRE integration exists in this prototype.
+              This is a presentation of a WPS-style workflow. No bank, exchange house or HRSD integration exists in this prototype.
             </div>
             <div className="flex items-center justify-between text-[10.5px]"><span className="text-slate-500">Lines with IBAN</span><strong>{rows.filter((row) => workers.find((w) => w.id === row.workerId)?.iban).length} / {rows.length}</strong></div>
             <div className="flex items-center justify-between text-[10.5px]"><span className="text-slate-500">Provider</span><strong className="text-[10px]">{store.settings.wpsProvider}</strong></div>
@@ -291,12 +291,12 @@ export function PayrollView() {
                   ))}
                   <tr>
                     <td className="pt-2 text-[12px] font-semibold text-slate-800">Net salary payable</td>
-                    <td className="pt-2 text-right text-[12px] font-semibold tabular-nums text-slate-900">AED {formatNumber(payslip.netSalary)}</td>
+                    <td className="pt-2 text-right text-[12px] font-semibold tabular-nums text-slate-900">SAR {formatNumber(payslip.netSalary)}</td>
                   </tr>
                 </tbody>
               </table>
               <p className="mt-2 text-[8.5px] leading-relaxed text-slate-400">
-                Prototype payslip. WPS transfer is simulated — no funds move. Salary is paid in AED through the employer&apos;s WPS provider.
+                Prototype payslip. WPS transfer and GOSI contributions are simulated — no funds move. Salary is paid in SAR through the employer's WPS provider.
               </p>
             </div>
           ) : null}

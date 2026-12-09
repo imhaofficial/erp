@@ -13,7 +13,7 @@ import { StatusBadge } from "@/components/erp/status-badge";
 import { Panel } from "@/components/erp/panel";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
-import { formatAED, formatDate, formatMonth, type Expense } from "@/lib/uae-data";
+import { formatSAR, formatDate, formatMonth, type Expense } from "@/lib/ksa-data";
 
 export function ExpensesView() {
   const store = useErp();
@@ -96,8 +96,8 @@ export function ExpensesView() {
     { key: "date", header: "Date", sortValue: (row) => row.date, render: (row) => <span className="tabular-nums text-[10px]">{formatDate(row.date)}</span> },
     { key: "project", header: "Project", render: (row) => <span className="block max-w-[150px] truncate text-[10px] text-slate-500">{projects.find((p) => p.id === row.projectId)?.name ?? "—"}</span> },
     { key: "paidBy", header: "Paid by", render: (row) => <span className="text-[10px] text-slate-600">{row.paidBy}</span> },
-    { key: "amount", header: "Amount", align: "right", sortValue: (row) => row.amount, render: (row) => <span className="tabular-nums">{formatAED(row.amount)}</span> },
-    { key: "vat", header: "VAT", align: "right", render: (row) => <span className="tabular-nums text-slate-500">{formatAED(row.vat)}</span> },
+    { key: "amount", header: "Amount", align: "right", sortValue: (row) => row.amount, render: (row) => <span className="tabular-nums">{formatSAR(row.amount)}</span> },
+    { key: "vat", header: "VAT", align: "right", render: (row) => <span className="tabular-nums text-slate-500">{formatSAR(row.vat)}</span> },
     { key: "attachment", header: "Receipt", render: (row) => row.attachment ? <Paperclip className="mx-auto size-3.5 text-teal-700" /> : <span className="block text-center text-[10px] text-slate-300">—</span> },
     { key: "status", header: "Status", sortValue: (row) => row.status, render: (row) => <StatusBadge status={row.status} /> },
   ];
@@ -122,10 +122,10 @@ export function ExpensesView() {
       />
 
       <StatGrid className="mb-4">
-        <StatCard label="Expenses recorded" value={formatAED(expenses.reduce((sum, row) => sum + row.amount, 0))} icon={<CircleDollarSign />} sub={`${expenses.length} vouchers`} />
-        <StatCard label="Approved" value={formatAED(approved.reduce((sum, row) => sum + row.amount, 0))} icon={<Check />} tone="green" sub={`${approved.length} approved`} />
+        <StatCard label="Expenses recorded" value={formatSAR(expenses.reduce((sum, row) => sum + row.amount, 0))} icon={<CircleDollarSign />} sub={`${expenses.length} vouchers`} />
+        <StatCard label="Approved" value={formatSAR(approved.reduce((sum, row) => sum + row.amount, 0))} icon={<Check />} tone="green" sub={`${approved.length} approved`} />
         <StatCard label="Pending approval" value={expenses.filter((row) => row.status === "Pending approval").length} icon={<CircleDollarSign />} tone="amber" sub="Awaiting finance review" />
-        <StatCard label="Recoverable VAT" value={formatAED(approved.reduce((sum, row) => sum + row.vat, 0))} icon={<CircleDollarSign />} tone="violet" sub="Input tax on receipts" />
+        <StatCard label="Recoverable VAT" value={formatSAR(approved.reduce((sum, row) => sum + row.vat, 0))} icon={<CircleDollarSign />} tone="violet" sub="Input tax on receipts" />
       </StatGrid>
 
       <Panel title="Monthly expense summary" className="mb-4">
@@ -134,7 +134,7 @@ export function ExpensesView() {
             const max = Math.max(...Object.values(monthly));
             return (
               <div key={month} className="min-w-[120px] flex-1">
-                <div className="flex items-center justify-between text-[10px] text-slate-500"><span>{formatMonth(month)}</span><strong className="tabular-nums">{formatAED(value)}</strong></div>
+                <div className="flex items-center justify-between text-[10px] text-slate-500"><span>{formatMonth(month)}</span><strong className="tabular-nums">{formatSAR(value)}</strong></div>
                 <span className="mt-1 block h-1.5 w-full overflow-hidden rounded-full bg-slate-100"><span className="block h-full rounded-full bg-teal-600" style={{ width: `${Math.round((value / max) * 100)}%` }} /></span>
               </div>
             );

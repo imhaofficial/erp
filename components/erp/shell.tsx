@@ -28,7 +28,7 @@ import {
 import { ErpProvider, useErp } from "@/lib/store";
 import { allNavItems, findNavItem, navGroups, quickActions } from "@/lib/navigation";
 import { clearSession } from "@/lib/session";
-import { getWorkerName } from "@/lib/uae-data";
+import { getWorkerName } from "@/lib/ksa-data";
 
 type SearchResult = { label: string; detail: string; href: string; group: string };
 
@@ -60,7 +60,7 @@ function ErpChrome({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      setCollapsed(localStorage.getItem("nizam-sidebar-collapsed") === "true");
+      setCollapsed(localStorage.getItem("nizam-ksa-sidebar-collapsed") === "true");
     } catch {
       /* ignore */
     }
@@ -68,7 +68,7 @@ function ErpChrome({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem("nizam-sidebar-collapsed", String(collapsed));
+      localStorage.setItem("nizam-ksa-sidebar-collapsed", String(collapsed));
     } catch {
       /* ignore */
     }
@@ -120,11 +120,11 @@ function ErpChrome({ children }: { children: React.ReactNode }) {
         href: `/projects/${row.id}`,
         group: "Project",
       })),
-      ...sites.map((row) => ({ label: row.name, detail: `${row.code} · ${row.emirate}`, href: `/sites/${row.id}`, group: "Site" })),
+      ...sites.map((row) => ({ label: row.name, detail: `${row.code} · ${row.region}`, href: `/sites/${row.id}`, group: "Site" })),
       ...vendors.map((row) => ({ label: row.name, detail: `${row.code} · Vendor`, href: `/vendors/${row.id}`, group: "Vendor" })),
       ...invoices.map((row) => ({
         label: row.invoiceNo,
-        detail: `${clients.find((c) => c.id === row.clientId)?.name ?? "Client"} · AED ${Math.round(row.total).toLocaleString("en-AE")}`,
+        detail: `${clients.find((c) => c.id === row.clientId)?.name ?? "Client"} · SAR ${Math.round(row.total).toLocaleString("en-SA")}`,
         href: `/invoices/${row.id}`,
         group: "Invoice",
       })),
@@ -156,7 +156,7 @@ function ErpChrome({ children }: { children: React.ReactNode }) {
           {!collapsed && (
             <span className="brand-copy">
               <strong>NIZAM</strong>
-              <span>ERP · UAE</span>
+              <span>ERP · KSA</span>
             </span>
           )}
           <button
@@ -177,7 +177,7 @@ function ErpChrome({ children }: { children: React.ReactNode }) {
           {!collapsed && (
             <div className="min-w-0">
               <strong className="block truncate">{store.company.shortName}</strong>
-              <span className="block truncate">{store.company.emirate}, UAE</span>
+              <span className="block truncate">{store.company.region}, KSA</span>
             </div>
           )}
           {!collapsed && <span className="company-dot" />}
@@ -393,7 +393,7 @@ function ErpChrome({ children }: { children: React.ReactNode }) {
 
         <footer className="erp-footer">
           <span>© 2026 {store.company.tradeName} · Frontend prototype with fictional data</span>
-          <span>UAE · AED · VAT 5% <i>·</i> Asia/Dubai · No government or bank integrations</span>
+          <span>KSA · SAR · VAT 15% <i>·</i> Asia/Riyadh · No government or bank integrations</span>
         </footer>
       </div>
 
@@ -401,7 +401,7 @@ function ErpChrome({ children }: { children: React.ReactNode }) {
         <DialogContent className="sm:max-w-[480px]">
           <DialogHeader>
             <DialogTitle>Workspace help</DialogTitle>
-            <DialogDescription>Quick guidance for the Nizam UAE workforce and contracting ERP prototype.</DialogDescription>
+            <DialogDescription>Quick guidance for the Nizam Saudi workforce and contracting ERP prototype.</DialogDescription>
           </DialogHeader>
           <div className="help-content">
             <div>

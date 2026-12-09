@@ -13,7 +13,7 @@ import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
 import { invoiceBalance } from "@/lib/metrics";
-import { formatAED, formatDate, type Receipt } from "@/lib/uae-data";
+import { formatSAR, formatDate, type Receipt } from "@/lib/ksa-data";
 
 export function ReceiptsView() {
   const store = useErp();
@@ -36,7 +36,7 @@ export function ReceiptsView() {
   const openInvoices = invoices.filter((row) => invoiceBalance(row) > 0);
 
   const fields: FormField[] = [
-    { key: "invoiceId", label: "Invoice", type: "select", required: true, options: openInvoices.map((row) => ({ value: row.id, label: `${row.invoiceNo} · balance ${formatAED(invoiceBalance(row))}` })) },
+    { key: "invoiceId", label: "Invoice", type: "select", required: true, options: openInvoices.map((row) => ({ value: row.id, label: `${row.invoiceNo} · balance ${formatSAR(invoiceBalance(row))}` })) },
     { key: "date", label: "Payment date", type: "date", required: true, defaultValue: "2026-12-09" },
     { key: "method", label: "Payment method", type: "select", required: true, options: ["Bank transfer", "Cheque", "Cash", "Card", "Online"].map((value) => ({ value, label: value })) },
     { key: "amount", label: "Amount received", type: "money", required: true },
@@ -50,7 +50,7 @@ export function ReceiptsView() {
     const amount = Number(values.amount) || 0;
     if (amount <= 0) return "The amount received must be greater than zero.";
     if (amount > invoiceBalance(invoice) + 0.01) {
-      setError(`The amount exceeds the outstanding balance of ${formatAED(invoiceBalance(invoice))} on ${invoice.invoiceNo}.`);
+      setError(`The amount exceeds the outstanding balance of ${formatSAR(invoiceBalance(invoice))} on ${invoice.invoiceNo}.`);
       return null;
     }
     const newPaid = invoice.paid + amount;
@@ -74,7 +74,7 @@ export function ReceiptsView() {
       status: newPaid + invoice.credited >= invoice.total ? "Paid" : "Partially paid",
     });
     setError(null);
-    store.notify(`Receipt of ${formatAED(amount)} allocated to ${invoice.invoiceNo}.`);
+    store.notify(`Receipt of ${formatSAR(amount)} allocated to ${invoice.invoiceNo}.`);
     setCreateOpen(false);
     return null;
   };
@@ -94,7 +94,7 @@ export function ReceiptsView() {
     { key: "client", header: "Client", render: (row) => <span className="block max-w-[190px] truncate text-[10.5px] text-slate-600">{clients.find((c) => c.id === row.clientId)?.name ?? "—"}</span> },
     { key: "invoice", header: "Invoice", render: (row) => <span className="text-[10px] text-slate-500">{invoices.find((i) => i.id === row.invoiceId)?.invoiceNo ?? "Unallocated"}</span> },
     { key: "reference", header: "Reference", render: (row) => <span className="text-[10px] tabular-nums text-slate-500">{row.reference}</span> },
-    { key: "amount", header: "Amount", align: "right", sortValue: (row) => row.amount, render: (row) => <span className="font-semibold tabular-nums text-emerald-700">{formatAED(row.amount)}</span> },
+    { key: "amount", header: "Amount", align: "right", sortValue: (row) => row.amount, render: (row) => <span className="font-semibold tabular-nums text-emerald-700">{formatSAR(row.amount)}</span> },
     { key: "status", header: "Status", render: (row) => <StatusBadge status={row.status} /> },
   ];
 
@@ -112,8 +112,8 @@ export function ReceiptsView() {
 
       <StatGrid className="mb-4">
         <StatCard label="Receipts" value={receipts.length} icon={<Banknote />} sub={`${receipts.filter((row) => row.status === "Allocated").length} allocated`} />
-        <StatCard label="Collected" value={formatAED(receipts.reduce((sum, row) => sum + row.amount, 0))} icon={<Wallet />} tone="green" sub="Total cash received" />
-        <StatCard label="Open invoices" value={openInvoices.length} icon={<Check />} tone="amber" sub={`${formatAED(openInvoices.reduce((sum, row) => sum + invoiceBalance(row), 0))} outstanding`} />
+        <StatCard label="Collected" value={formatSAR(receipts.reduce((sum, row) => sum + row.amount, 0))} icon={<Wallet />} tone="green" sub="Total cash received" />
+        <StatCard label="Open invoices" value={openInvoices.length} icon={<Check />} tone="amber" sub={`${formatSAR(openInvoices.reduce((sum, row) => sum + invoiceBalance(row), 0))} outstanding`} />
         <StatCard label="Partial payments" value={invoices.filter((row) => row.status === "Partially paid").length} icon={<Banknote />} tone="blue" sub="Awaiting final settlement" />
       </StatGrid>
 

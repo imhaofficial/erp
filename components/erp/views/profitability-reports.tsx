@@ -10,7 +10,7 @@ import { DataTable, type Column } from "@/components/erp/data-table";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { profitByClient, profitByProject } from "@/lib/metrics";
-import { formatAED, formatMonth } from "@/lib/uae-data";
+import { formatSAR, formatMonth } from "@/lib/ksa-data";
 
 const COLORS = ["#0f766e", "#3f8f86", "#7fb3a9", "#c3d9d3", "#c99a3f", "#8b9ba3"];
 
@@ -52,9 +52,9 @@ export function ProfitabilityReportsView() {
         </Link>
       ),
     },
-    { key: "revenue", header: "Revenue", align: "right", sortValue: (row) => row.revenue, render: (row) => <span className="tabular-nums">{formatAED(row.revenue)}</span> },
-    { key: "cost", header: "Cost", align: "right", sortValue: (row) => row.cost, render: (row) => <span className="tabular-nums text-slate-600">{formatAED(row.cost)}</span> },
-    { key: "profit", header: "Gross profit", align: "right", sortValue: (row) => row.profit, render: (row) => <span className="font-semibold tabular-nums">{formatAED(row.profit)}</span> },
+    { key: "revenue", header: "Revenue", align: "right", sortValue: (row) => row.revenue, render: (row) => <span className="tabular-nums">{formatSAR(row.revenue)}</span> },
+    { key: "cost", header: "Cost", align: "right", sortValue: (row) => row.cost, render: (row) => <span className="tabular-nums text-slate-600">{formatSAR(row.cost)}</span> },
+    { key: "profit", header: "Gross profit", align: "right", sortValue: (row) => row.profit, render: (row) => <span className="font-semibold tabular-nums">{formatSAR(row.profit)}</span> },
     { key: "margin", header: "Margin", align: "right", sortValue: (row) => row.margin, render: (row) => <span className={`tabular-nums text-[10.5px] font-semibold ${row.margin >= 20 ? "text-emerald-700" : row.margin >= 0 ? "text-amber-600" : "text-rose-600"}`}>{row.margin}%</span> },
     { key: "budget", header: "Budget usage", align: "right", sortValue: (row) => row.budgetUsage, render: (row) => (
       <span className="ml-auto block w-20">
@@ -68,11 +68,11 @@ export function ProfitabilityReportsView() {
   const clientColumns: Column<(typeof clientRows)[number]>[] = [
     { key: "client", header: "Client", sortValue: (row) => row.client.name, render: (row) => <Link href={`/clients/${row.client.id}`} className="text-[11px] text-slate-700 hover:text-teal-700">{row.client.name}</Link> },
     { key: "projects", header: "Projects", align: "right", render: (row) => <span className="tabular-nums">{row.projects}</span> },
-    { key: "revenue", header: "Revenue", align: "right", sortValue: (row) => row.revenue, render: (row) => <span className="tabular-nums">{formatAED(row.revenue)}</span> },
-    { key: "cost", header: "Cost", align: "right", render: (row) => <span className="tabular-nums text-slate-600">{formatAED(row.cost)}</span> },
-    { key: "profit", header: "Profit", align: "right", sortValue: (row) => row.profit, render: (row) => <span className="font-semibold tabular-nums">{formatAED(row.profit)}</span> },
+    { key: "revenue", header: "Revenue", align: "right", sortValue: (row) => row.revenue, render: (row) => <span className="tabular-nums">{formatSAR(row.revenue)}</span> },
+    { key: "cost", header: "Cost", align: "right", render: (row) => <span className="tabular-nums text-slate-600">{formatSAR(row.cost)}</span> },
+    { key: "profit", header: "Profit", align: "right", sortValue: (row) => row.profit, render: (row) => <span className="font-semibold tabular-nums">{formatSAR(row.profit)}</span> },
     { key: "margin", header: "Margin", align: "right", sortValue: (row) => row.margin, render: (row) => <span className={`tabular-nums font-semibold ${row.margin >= 20 ? "text-emerald-700" : "text-amber-600"}`}>{row.margin}%</span> },
-    { key: "outstanding", header: "Outstanding", align: "right", sortValue: (row) => row.outstanding, render: (row) => <span className="tabular-nums text-rose-600">{formatAED(row.outstanding)}</span> },
+    { key: "outstanding", header: "Outstanding", align: "right", sortValue: (row) => row.outstanding, render: (row) => <span className="tabular-nums text-rose-600">{formatSAR(row.outstanding)}</span> },
   ];
 
   return (
@@ -101,10 +101,10 @@ export function ProfitabilityReportsView() {
       />
 
       <StatGrid className="mb-4">
-        <StatCard label="Revenue analysed" value={formatAED(totals.revenue)} sub={view === "project" ? `${filteredProjects.length} projects` : `${clientRows.length} clients`} />
-        <StatCard label="Allocated cost" value={formatAED(totals.cost)} tone="amber" sub="Direct + labour + vendor" />
-        <StatCard label="Gross profit" value={formatAED(totals.profit)} tone="green" sub={`${Math.round((totals.profit / (totals.revenue || 1)) * 100)}% blended margin`} />
-        <StatCard label="Budget variance" value={formatAED(projects.reduce((sum, row) => sum + (row.budget - row.actualCost), 0))} tone="blue" sub="Across portfolio" />
+        <StatCard label="Revenue analysed" value={formatSAR(totals.revenue)} sub={view === "project" ? `${filteredProjects.length} projects` : `${clientRows.length} clients`} />
+        <StatCard label="Allocated cost" value={formatSAR(totals.cost)} tone="amber" sub="Direct + labour + vendor" />
+        <StatCard label="Gross profit" value={formatSAR(totals.profit)} tone="green" sub={`${Math.round((totals.profit / (totals.revenue || 1)) * 100)}% blended margin`} />
+        <StatCard label="Budget variance" value={formatSAR(projects.reduce((sum, row) => sum + (row.budget - row.actualCost), 0))} tone="blue" sub="Across portfolio" />
       </StatGrid>
 
       <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -115,7 +115,7 @@ export function ProfitabilityReportsView() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#eef2f2" vertical={false} />
                 <XAxis dataKey="name" tick={{ fontSize: 9, fill: "#8a959a" }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 9, fill: "#9aa4a7" }} axisLine={false} tickLine={false} tickFormatter={(value) => `${Math.round(Number(value) / 1000)}k`} />
-                <Tooltip formatter={(value) => formatAED(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
+                <Tooltip formatter={(value) => formatSAR(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
                 <Bar dataKey="revenue" name="Revenue" fill={COLORS[0]} radius={[3, 3, 0, 0]} />
                 <Bar dataKey="cost" name="Cost" fill={COLORS[3]} radius={[3, 3, 0, 0]} />
@@ -132,7 +132,7 @@ export function ProfitabilityReportsView() {
                     <Cell key={entry.client.id} fill={COLORS[index % COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip formatter={(value) => formatAED(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
+                <Tooltip formatter={(value) => formatSAR(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
               </PieChart>
             </ResponsiveContainer>
           </div>
@@ -140,7 +140,7 @@ export function ProfitabilityReportsView() {
             {clientRows.filter((row) => row.revenue > 0).sort((a, b) => b.revenue - a.revenue).slice(0, 5).map((row, index) => (
               <div key={row.client.id} className="flex items-center justify-between text-[10px] text-slate-600">
                 <span className="flex items-center gap-1.5 max-w-[190px] truncate"><i className="legend-dot" style={{ background: COLORS[index % COLORS.length] }} />{row.client.name}</span>
-                <strong className="tabular-nums">{formatAED(row.revenue)}</strong>
+                <strong className="tabular-nums">{formatSAR(row.revenue)}</strong>
               </div>
             ))}
           </div>

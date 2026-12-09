@@ -13,7 +13,7 @@ import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
 import { clientBalance } from "@/lib/metrics";
-import { formatAED, type Client, EMIRATES } from "@/lib/uae-data";
+import { formatSAR, type Client, REGIONS } from "@/lib/ksa-data";
 
 export function ClientsView() {
   const store = useErp();
@@ -40,8 +40,8 @@ export function ClientsView() {
     { key: "contactTitle", label: "Contact title" },
     { key: "phone", label: "Phone", type: "tel", required: true },
     { key: "email", label: "Email", type: "email" },
-    { key: "trn", label: "TRN", placeholder: "100xxxxxxxxxx0003", help: "15-digit UAE Tax Registration Number." },
-    { key: "emirate", label: "Emirate", type: "select", required: true, options: EMIRATES.map((value) => ({ value, label: value })) },
+    { key: "trn", label: "TRN", placeholder: "100xxxxxxxxxx0003", help: "15-digit Saudi VAT registration Number." },
+    { key: "region", label: "Region", type: "select", required: true, options: REGIONS.map((value) => ({ value, label: value })) },
     { key: "paymentTerms", label: "Payment terms", type: "select", options: ["30 days", "45 days", "60 days", "90 days", "Advance"].map((value) => ({ value, label: value })) },
     { key: "creditLimit", label: "Credit limit", type: "money" },
     { key: "classification", label: "Classification", type: "select", options: ["Platinum", "Gold", "Silver", "Standard"].map((value) => ({ value, label: value })) },
@@ -72,7 +72,7 @@ export function ClientsView() {
       render: (row) => (
         <Link href={`/clients/${row.id}`} className="block">
           <strong className="block text-[11px] font-medium text-slate-700">{row.name}</strong>
-          <small className="text-[9.5px] text-slate-400">{row.code} · {row.emirate}</small>
+          <small className="text-[9.5px] text-slate-400">{row.code} · {row.region}</small>
         </Link>
       ),
     },
@@ -80,7 +80,7 @@ export function ClientsView() {
     { key: "className", header: "Class", render: (row) => <span className="text-[10px] font-medium text-slate-600">{row.classification}</span> },
     { key: "projects", header: "Projects", align: "right", sortValue: (row) => projects.filter((p) => p.clientId === row.id).length, render: (row) => <span className="tabular-nums">{projects.filter((p) => p.clientId === row.id).length}</span> },
     { key: "terms", header: "Terms", render: (row) => <span className="text-[10px] text-slate-600">{row.paymentTerms}</span> },
-    { key: "balance", header: "Outstanding", align: "right", sortValue: (row) => clientBalance(store.data, row.id), render: (row) => <span className="font-semibold tabular-nums text-slate-800">{formatAED(clientBalance(store.data, row.id))}</span> },
+    { key: "balance", header: "Outstanding", align: "right", sortValue: (row) => clientBalance(store.data, row.id), render: (row) => <span className="font-semibold tabular-nums text-slate-800">{formatSAR(clientBalance(store.data, row.id))}</span> },
     { key: "status", header: "Status", render: (row) => <StatusBadge status={row.status} /> },
   ];
 
@@ -89,9 +89,9 @@ export function ClientsView() {
       <PageHeader
         title="Clients"
         eyebrow="Business"
-        description="Client master data with UAE TRN, billing address, credit limits and receivable exposure across projects and invoices."
+        description="Client master data with Saudi VAT registration, billing address, credit limits and receivable exposure across projects and invoices."
         breadcrumbs={[{ label: "Business" }, { label: "Clients" }]}
-        exportRows={clients.map((row) => ({ Code: row.code, Name: row.name, Emirate: row.emirate, TRN: row.trn, Terms: row.paymentTerms, Outstanding: clientBalance(store.data, row.id), Status: row.status }))}
+        exportRows={clients.map((row) => ({ Code: row.code, Name: row.name, Region: row.region, TRN: row.trn, Terms: row.paymentTerms, Outstanding: clientBalance(store.data, row.id), Status: row.status }))}
         exportName="nizam-clients"
         actions={<Button size="sm" onClick={() => { setEditing(null); setOpen(true); }}><Plus data-icon="inline-start" /> Add client</Button>}
       />
@@ -100,7 +100,7 @@ export function ClientsView() {
         <StatCard label="Clients" value={clients.length} icon={<Building2 />} sub={`${clients.filter((row) => row.status === "Active").length} active`} />
         <StatCard label="Platinum / Gold" value={clients.filter((row) => ["Platinum", "Gold"].includes(row.classification)).length} icon={<Star />} tone="amber" sub="Priority accounts" />
         <StatCard label="Active projects" value={projects.filter((row) => row.status === "Active").length} icon={<Building2 />} tone="blue" sub="Linked to clients" />
-        <StatCard label="Receivables" value={formatAED(clients.reduce((sum, row) => sum + clientBalance(store.data, row.id), 0))} icon={<CircleDollarSign />} tone="rose" sub="Outstanding across all clients" />
+        <StatCard label="Receivables" value={formatSAR(clients.reduce((sum, row) => sum + clientBalance(store.data, row.id), 0))} icon={<CircleDollarSign />} tone="rose" sub="Outstanding across all clients" />
       </StatGrid>
 
       <DataTable
@@ -108,10 +108,10 @@ export function ClientsView() {
         columns={columns}
         getRowId={(row) => row.id}
         searchPlaceholder="Search client name, code, TRN or contact…"
-        searchFields={(row) => `${row.name} ${row.code} ${row.trn} ${row.contactPerson} ${row.emirate}`}
+        searchFields={(row) => `${row.name} ${row.code} ${row.trn} ${row.contactPerson} ${row.region}`}
         filters={[
           { key: "status", label: "All statuses", options: [{ value: "Active", label: "Active" }, { value: "Inactive", label: "Inactive" }], match: (row, value) => row.status === value },
-          { key: "emirate", label: "All emirates", options: EMIRATES.map((value) => ({ value, label: value })), match: (row, value) => row.emirate === value },
+          { key: "region", label: "All regions", options: REGIONS.map((value) => ({ value, label: value })), match: (row, value) => row.region === value },
           { key: "class", label: "All classes", options: ["Platinum", "Gold", "Silver", "Standard"].map((value) => ({ value, label: value })), match: (row, value) => row.classification === value },
         ]}
         rowActions={(row) => (
