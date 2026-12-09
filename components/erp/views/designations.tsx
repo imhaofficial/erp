@@ -11,7 +11,7 @@ import { StatCard, StatGrid } from "@/components/erp/stat-card";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
-import { formatAED, type Designation } from "@/lib/uae-data";
+import { formatSAR, type Designation } from "@/lib/ksa-data";
 
 export function DesignationsView() {
   const store = useErp();
@@ -69,7 +69,7 @@ export function DesignationsView() {
       ),
     },
     { key: "department", header: "Department", sortValue: (row) => row.department, render: (row) => <span className="text-[10.5px] text-slate-600">{row.department}</span> },
-    { key: "salary", header: "Salary band", align: "right", sortValue: (row) => row.minSalary, render: (row) => <span className="text-[10px] tabular-nums text-slate-600">{formatAED(row.minSalary)} – {formatAED(row.maxSalary)}</span> },
+    { key: "salary", header: "Salary band", align: "right", sortValue: (row) => row.minSalary, render: (row) => <span className="text-[10px] tabular-nums text-slate-600">{formatSAR(row.minSalary)} – {formatSAR(row.maxSalary)}</span> },
     { key: "assigned", header: "Assigned workers", align: "right", sortValue: (row) => workers.filter((w) => w.designationId === row.id).length, render: (row) => <span className="font-semibold tabular-nums text-slate-700">{workers.filter((w) => w.designationId === row.id).length}</span> },
     { key: "skills", header: "Required skills", render: (row) => <span className="block max-w-[220px] truncate text-[10px] text-slate-500">{row.skills.join(", ") || "—"}</span> },
     { key: "qualification", header: "Qualification", render: (row) => <span className="text-[10px] text-slate-500">{row.qualification}</span> },
@@ -81,7 +81,7 @@ export function DesignationsView() {
       <PageHeader
         title="Designations"
         eyebrow="Workforce"
-        description="Job catalogue used across recruitment, assignment rate cards and payroll components. Salary bands are indicative AED monthly figures."
+        description="Job catalogue used across recruitment, assignment rate cards and payroll components. Salary bands are indicative SAR monthly figures."
         breadcrumbs={[{ label: "Workforce" }, { label: "Designations" }]}
         exportRows={designations.map((row) => ({ Code: row.code, Title: row.title, Department: row.department, Min: row.minSalary, Max: row.maxSalary, Status: row.status }))}
         exportName="nizam-designations"
@@ -96,7 +96,7 @@ export function DesignationsView() {
         <StatCard label="Designations" value={designations.length} icon={<ContactRound />} sub={`${designations.filter((row) => row.status === "Active").length} active`} />
         <StatCard label="Departments" value={new Set(designations.map((row) => row.department)).size} icon={<UsersRound />} tone="blue" sub="Across the organisation" />
         <StatCard label="Assigned workers" value={workers.filter((w) => w.status === "Active").length} icon={<UsersRound />} tone="green" sub="Mapped to a designation" />
-        <StatCard label="Average band mid-point" value={formatAED(Math.round(designations.reduce((sum, row) => sum + (row.minSalary + row.maxSalary) / 2, 0) / (designations.length || 1)))} icon={<WalletCards />} tone="violet" sub="Indicative monthly salary" />
+        <StatCard label="Average band mid-point" value={formatSAR(Math.round(designations.reduce((sum, row) => sum + (row.minSalary + row.maxSalary) / 2, 0) / (designations.length || 1)))} icon={<WalletCards />} tone="violet" sub="Indicative monthly salary" />
       </StatGrid>
 
       <DataTable

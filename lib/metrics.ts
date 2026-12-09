@@ -9,8 +9,8 @@ import type {
   VendorBill,
   VendorPayment,
   WorkerDocument,
-} from "@/lib/uae-data";
-import { daysUntil } from "@/lib/uae-data";
+} from "@/lib/ksa-data";
+import { daysUntil } from "@/lib/ksa-data";
 
 export const CURRENT_MONTH = "2026-12";
 export const PREVIOUS_MONTH = "2026-11";

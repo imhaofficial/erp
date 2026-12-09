@@ -9,17 +9,17 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { buildDemoData } from "@/lib/uae-seed";
+import { buildDemoData } from "@/lib/ksa-seed";
 import type {
   AuditLog,
   CollectionKey,
   CompanySettings,
   DemoData,
   NotificationItem,
-} from "@/lib/uae-data";
+} from "@/lib/ksa-data";
 
-const STORAGE_KEY = "nizam-uae-erp-v2";
-const COMPANY_KEY = "nizam-uae-erp-company";
+const STORAGE_KEY = "nizam-ksa-erp-v1";
+const COMPANY_KEY = "nizam-ksa-erp-company";
 
 type Entity = { id: string; companyId?: string };
 type Collection = Entity[];
@@ -280,7 +280,7 @@ export function ErpProvider({ children }: { children: ReactNode }) {
                 legalName: (values.legalName as string) ?? row.legalName,
                 tradeName: (values.tradeName as string) ?? row.tradeName,
                 shortName: (values.tradeName as string) ?? row.shortName,
-                emirate: (values.emirate as string) ?? row.emirate,
+                region: (values.region as string) ?? row.region,
                 address: (values.address as string) ?? row.address,
                 trn: (values.trn as string) ?? row.trn,
                 phone: (values.phone as string) ?? row.phone,
@@ -353,7 +353,7 @@ export function ErpProvider({ children }: { children: ReactNode }) {
     const seeded = buildDemoData();
     setData(seeded);
     setCompanyIdState("co-01");
-    notify("Demo data restored to the original fictional UAE dataset.", "info");
+    notify("Demo data restored to the original fictional Saudi dataset.", "info");
   }, [notify]);
 
   const setCompanyId = useCallback((id: string) => {

@@ -1,6 +1,6 @@
-# Nizam UAE ERP — frontend prototype notes
+# Nizam KSA ERP — frontend prototype notes
 
-This repository now ships a UAE-flavoured, frontend-only ERP prototype built on the
+This repository now ships a Saudi Arabian, frontend-only ERP prototype built on the
 existing design system. There is **no backend, database, auth server, payment gateway or
 government/bank integration** in this phase. All records are fictional.
 
@@ -26,19 +26,19 @@ document details for `/purchase-orders/[id]`, `/delivery-notes/[id]`, `/receipts
 
 ## Data layer
 
-* `lib/uae-data.ts` — typed domain model (workers, documents, clients, projects, sites,
+* `lib/ksa-data.ts` — typed domain model (workers, documents, clients, projects, sites,
   contracts, vendors, assignments, attendance, timesheets, payroll, advances, quotations,
   purchase orders, delivery notes, invoices, receipts, credit notes, expenses, vendor
   bills, vendor payments, roles, users, notifications, audit logs, document types,
-  numbering series, holidays) plus UAE formatting helpers (`formatAED`, `formatDate`,
-  `todayISO`, …) and constants (`EMIRATES`, `DEFAULT_VAT_RATE`, `TIMEZONE`).
-* `lib/uae-seed.ts` — deterministic `buildDemoData()` seed: 3 entities, 96 workers,
+  numbering series, holidays) plus Saudi formatting helpers (`formatSAR`, `formatDate`,
+  `todayISO`, …) and constants (`REGIONS`, `DEFAULT_VAT_RATE` (15), `TIMEZONE` (Asia/Riyadh), `formatHijri`).
+* `lib/ksa-seed.ts` — deterministic `buildDemoData()` seed: 3 entities, 96 workers,
   workers' documents, 24 clients/projects/sites, contracts, vendors, assignments,
   attendance, timesheets, payroll lines, advances, sales & purchase documents,
   expenses, bills, payments, roles, users, notifications, audit logs, holidays.
 * `lib/store.tsx` — `ErpProvider` / `useErp()` mock service layer with
   `items / find / create / update / remove / archive / updateSettings / notify`,
-  audit logging and `localStorage` persistence (`nizam-uae-erp-v2`).
+  audit logging and `localStorage` persistence (`nizam-ksa-erp-v1`).
 * `lib/metrics.ts` — derived KPIs: invoice/bill balances, ageing buckets, profit by
   project/client, attendance rate, payroll and VAT summaries, revenue metrics.
 * `lib/export.ts` — CSV download, print and mock WPS-style file export.
@@ -66,15 +66,18 @@ column visibility, bulk actions), `form` (`FormDialog`, `ConfirmDialog`, `FormFi
 * Printable previews: payslip, quotation, delivery note, invoice, receipt, credit note.
 * Reports: filters, KPI cards, charts (recharts), CSV export and print.
 * Administration: user invites, role permission matrix (prototype edits), notification
-  centre with preferences, audit log browser, company settings (TRN, emirate, VAT rate,
+  centre with preferences, audit log browser, company settings (TRN, region, VAT rate,
   numbering, payroll defaults) and document settings (types, expiry windows, holidays).
 
-## UAE conventions
+## Saudi conventions
 
-AED formatting, configurable VAT (5% illustrative default), DD/MM/YYYY dates,
-`Asia/Dubai` timezone, Emirates dropdowns, TRN handling, Emirates ID / visa / labour
-card / passport / insurance document tracking, WPS-oriented payroll presentation
-(no real WPS transmission), UAE public holidays, and Arabic + English document support.
+SAR formatting, configurable VAT (15% standard rate default), DD/MM/YYYY dates with
+Hijri preview, `Asia/Riyadh` timezone, 13-region dropdowns, 15-digit VAT registration
+number (TRN) handling, Iqama / work permit / passport / medical insurance / visa
+document tracking, WPS-oriented payroll presentation with GOSI context (no real WPS
+or GOSI transmission), Saudi public holidays (Founding Day, Eid, National Day),
+and Arabic + English document support. ZATCA e-invoicing is presented as document
+layout only.
 
 ## Limitations
 
@@ -82,4 +85,5 @@ card / passport / insurance document tracking, WPS-oriented payroll presentation
 * Sign-in and sign-up create a local demo session — no credentials are sent anywhere.
 * Uploads are recorded as file names only; no binary is stored or transmitted.
 * Permission-matrix edits and notification preferences are presentation-level.
-* No e-invoicing transmission, bank file submission or government portal integration.
+* No ZATCA e-invoicing transmission, WPS/bank file submission, GOSI or Absher/Muqeem
+  government portal integration.

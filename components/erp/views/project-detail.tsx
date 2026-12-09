@@ -10,7 +10,7 @@ import { Panel, DataList } from "@/components/erp/panel";
 import { StatCard, StatGrid } from "@/components/erp/stat-card";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
-import { formatAED, formatDate, getWorkerName } from "@/lib/uae-data";
+import { formatSAR, formatDate, getWorkerName } from "@/lib/ksa-data";
 
 export function ProjectDetailView() {
   const params = useParams<{ id: string }>();
@@ -58,8 +58,8 @@ export function ProjectDetailView() {
       backLabel="Projects"
       badges={<><StatusBadge status={project.status} /><span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9.5px] text-slate-600">{project.progress}% complete</span></>}
       meta={[
-        { label: "Contract value", value: formatAED(project.contractValue) },
-        { label: "Budget", value: formatAED(project.budget) },
+        { label: "Contract value", value: formatSAR(project.contractValue) },
+        { label: "Budget", value: formatSAR(project.budget) },
         { label: "Timeline", value: `${formatDate(project.startDate)} → ${formatDate(project.endDate)}` },
         { label: "Workforce", value: `${workers.length} workers · ${sites.length} sites` },
         { label: "Margin", value: <span className={margin >= 20 ? "text-emerald-700" : "text-amber-700"}>{margin}%</span> },
@@ -102,10 +102,10 @@ export function ProjectDetailView() {
       {tab === "overview" ? (
         <>
           <StatGrid className="lg:grid-cols-4">
-            <StatCard label="Revenue" value={formatAED(revenue)} sub={`${invoices.length} invoices`} />
-            <StatCard label="Cost" value={formatAED(cost)} tone="amber" sub="Direct + labour allocation" />
-            <StatCard label="Gross profit" value={formatAED(profit)} tone="green" sub={`${margin}% margin`} />
-            <StatCard label="Budget variance" value={formatAED(project.budget - cost)} tone="blue" sub={`${Math.round((cost / (project.budget || 1)) * 100)}% consumed`} />
+            <StatCard label="Revenue" value={formatSAR(revenue)} sub={`${invoices.length} invoices`} />
+            <StatCard label="Cost" value={formatSAR(cost)} tone="amber" sub="Direct + labour allocation" />
+            <StatCard label="Gross profit" value={formatSAR(profit)} tone="green" sub={`${margin}% margin`} />
+            <StatCard label="Budget variance" value={formatSAR(project.budget - cost)} tone="blue" sub={`${Math.round((cost / (project.budget || 1)) * 100)}% consumed`} />
           </StatGrid>
           <Panel title="Invoice revenue vs allocated cost">
             <div className="h-[200px]">
@@ -114,7 +114,7 @@ export function ProjectDetailView() {
                   <CartesianGrid strokeDasharray="3 3" stroke="#eef2f2" vertical={false} />
                   <XAxis dataKey="name" tick={{ fontSize: 9, fill: "#8a959a" }} axisLine={false} tickLine={false} />
                   <YAxis tick={{ fontSize: 9, fill: "#9aa4a7" }} axisLine={false} tickLine={false} tickFormatter={(value) => `${Math.round(Number(value) / 1000)}k`} />
-                  <Tooltip formatter={(value) => formatAED(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
+                  <Tooltip formatter={(value) => formatSAR(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
                   <Bar dataKey="revenue" name="Revenue" fill="#0f766e" radius={[3, 3, 0, 0]} />
                   <Bar dataKey="cost" name="Cost" fill="#c3d9d3" radius={[3, 3, 0, 0]} />
                 </BarChart>
@@ -132,7 +132,7 @@ export function ProjectDetailView() {
           <StatGrid className="lg:grid-cols-3">
             <StatCard label="Workers" value={workers.length} sub="Assigned to project" />
             <StatCard label="Active assignments" value={assignments.filter((row) => row.status === "Active").length} tone="green" />
-            <StatCard label="Labour cost allocation" value={formatAED(labourCost)} tone="amber" sub="35% payroll allocation" />
+            <StatCard label="Labour cost allocation" value={formatSAR(labourCost)} tone="amber" sub="35% payroll allocation" />
           </StatGrid>
           <Panel title="Assigned workforce">
             <div className="flex flex-col">
@@ -152,7 +152,7 @@ export function ProjectDetailView() {
           <div className="flex flex-col">
             {sites.map((row) => (
               <Link key={row.id} href={`/sites/${row.id}`} className="flex items-center justify-between border-b border-slate-100 py-2 last:border-0">
-                <span><strong className="block text-[11px] text-slate-700">{row.name}</strong><small className="text-[9.5px] text-slate-400">{row.code} · {row.location}, {row.emirate}</small></span>
+                <span><strong className="block text-[11px] text-slate-700">{row.name}</strong><small className="text-[9.5px] text-slate-400">{row.code} · {row.location}, {row.region}</small></span>
                 <span className="text-right"><small className="block text-[9.5px] text-slate-400">{row.headcount} headcount · {row.shift} shift</small><StatusBadge status={row.status} /></span>
               </Link>
             ))}
@@ -174,8 +174,8 @@ export function ProjectDetailView() {
                     <tr key={row.id} className="border-b border-slate-100">
                       <td className="py-1.5"><Link href={`/invoices/${row.id}`} className="text-teal-700 hover:underline">{row.invoiceNo}</Link></td>
                       <td className="py-1.5 tabular-nums text-slate-500">{formatDate(row.date)}</td>
-                      <td className="py-1.5 text-right tabular-nums">{formatAED(row.total)}</td>
-                      <td className="py-1.5 text-right tabular-nums">{formatAED(row.paid)}</td>
+                      <td className="py-1.5 text-right tabular-nums">{formatSAR(row.total)}</td>
+                      <td className="py-1.5 text-right tabular-nums">{formatSAR(row.paid)}</td>
                       <td className="py-1.5"><StatusBadge status={row.status} /></td>
                     </tr>
                   ))}
@@ -188,7 +188,7 @@ export function ProjectDetailView() {
               {expenses.slice(0, 12).map((row) => (
                 <div key={row.id} className="flex items-center justify-between border-b border-slate-100 py-1.5 text-[10.5px] last:border-0">
                   <span><strong className="text-slate-700">{row.expenseNo}</strong><small className="ml-2 text-[9.5px] text-slate-400">{row.category} · {formatDate(row.date)}</small></span>
-                  <span className="tabular-nums">{formatAED(row.amount)}</span>
+                  <span className="tabular-nums">{formatSAR(row.amount)}</span>
                 </div>
               ))}
               {!expenses.length ? <p className="py-2 text-[10.5px] text-slate-400">No expenses allocated to this project.</p> : null}
@@ -199,7 +199,7 @@ export function ProjectDetailView() {
 
       {tab === "contracts" ? (
         <Panel title="Contracts">
-          <DataList rows={contracts.map((row) => ({ label: row.contractNo, value: <span>{formatAED(row.value)} · {row.status} · {row.paymentTerms}</span> }))} />
+          <DataList rows={contracts.map((row) => ({ label: row.contractNo, value: <span>{formatSAR(row.value)} · {row.status} · {row.paymentTerms}</span> }))} />
         </Panel>
       ) : null}
     </DetailLayout>

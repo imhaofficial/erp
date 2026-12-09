@@ -14,7 +14,7 @@ import type { FormField, FormValues } from "@/components/erp/form";
 import { computeTotals, emptyLine } from "@/components/erp/line-items";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
-import { formatAED, formatDate, type PurchaseOrder } from "@/lib/uae-data";
+import { formatSAR, formatDate, type PurchaseOrder } from "@/lib/ksa-data";
 
 export function PurchaseOrdersView() {
   const store = useErp();
@@ -30,7 +30,7 @@ export function PurchaseOrdersView() {
     { key: "clientId", label: "Client", type: "select", required: true, options: clients.map((row) => ({ value: row.id, label: row.name })) },
     { key: "projectId", label: "Project", type: "select", required: true, options: projects.map((row) => ({ value: row.id, label: `${row.code} · ${row.name}` })) },
     { key: "siteId", label: "Delivery site", type: "select", options: sites.map((row) => ({ value: row.id, label: `${row.code} · ${row.name}` })) },
-    { key: "quoteId", label: "Reference quotation", type: "select", options: quotations.map((row) => ({ value: row.id, label: `${row.quoteNo} · ${formatAED(row.total)}` })) },
+    { key: "quoteId", label: "Reference quotation", type: "select", options: quotations.map((row) => ({ value: row.id, label: `${row.quoteNo} · ${formatSAR(row.total)}` })) },
     { key: "date", label: "PO date", type: "date", required: true, defaultValue: "2026-12-09" },
     { key: "deliveryDate", label: "Expected delivery", type: "date", required: true, defaultValue: "2027-01-15" },
     { key: "status", label: "Status", type: "select", options: ["Draft", "Approved", "Open", "Delivered", "Closed", "Cancelled"].map((value) => ({ value, label: value })), defaultValue: "Open" },
@@ -78,9 +78,9 @@ export function PurchaseOrdersView() {
     },
     { key: "client", header: "Client", render: (row) => <span className="block max-w-[180px] truncate text-[10.5px] text-slate-600">{clients.find((c) => c.id === row.clientId)?.name ?? "—"}</span> },
     { key: "project", header: "Project", render: (row) => <span className="block max-w-[160px] truncate text-[10px] text-slate-500">{projects.find((p) => p.id === row.projectId)?.name ?? "—"}</span> },
-    { key: "total", header: "Value", align: "right", sortValue: (row) => row.total, render: (row) => <span className="font-semibold tabular-nums">{formatAED(row.total)}</span> },
-    { key: "invoiced", header: "Invoiced", align: "right", sortValue: (row) => row.invoiced, render: (row) => <span className="tabular-nums text-slate-600">{formatAED(row.invoiced)}</span> },
-    { key: "remaining", header: "Available", align: "right", sortValue: (row) => row.total - row.invoiced, render: (row) => <span className={`tabular-nums ${row.total - row.invoiced <= 0 ? "text-slate-400" : "text-emerald-700"}`}>{formatAED(row.total - row.invoiced)}</span> },
+    { key: "total", header: "Value", align: "right", sortValue: (row) => row.total, render: (row) => <span className="font-semibold tabular-nums">{formatSAR(row.total)}</span> },
+    { key: "invoiced", header: "Invoiced", align: "right", sortValue: (row) => row.invoiced, render: (row) => <span className="tabular-nums text-slate-600">{formatSAR(row.invoiced)}</span> },
+    { key: "remaining", header: "Available", align: "right", sortValue: (row) => row.total - row.invoiced, render: (row) => <span className={`tabular-nums ${row.total - row.invoiced <= 0 ? "text-slate-400" : "text-emerald-700"}`}>{formatSAR(row.total - row.invoiced)}</span> },
     { key: "status", header: "Status", sortValue: (row) => row.status, render: (row) => <StatusBadge status={row.status} /> },
   ];
 
@@ -98,9 +98,9 @@ export function PurchaseOrdersView() {
 
       <StatGrid className="mb-4">
         <StatCard label="Purchase orders" value={orders.length} icon={<FileCheck2 />} sub={`${orders.filter((row) => row.status === "Open").length} open`} />
-        <StatCard label="Committed value" value={formatAED(orders.reduce((sum, row) => sum + row.total, 0))} icon={<FileCheck2 />} tone="blue" sub="Across all open orders" />
-        <StatCard label="Invoiced" value={formatAED(orders.reduce((sum, row) => sum + row.invoiced, 0))} icon={<Receipt />} tone="green" sub="Certified against orders" />
-        <StatCard label="Available to invoice" value={formatAED(orders.reduce((sum, row) => sum + Math.max(0, row.total - row.invoiced), 0))} icon={<PackageCheck />} tone="amber" sub="Remaining commitment" />
+        <StatCard label="Committed value" value={formatSAR(orders.reduce((sum, row) => sum + row.total, 0))} icon={<FileCheck2 />} tone="blue" sub="Across all open orders" />
+        <StatCard label="Invoiced" value={formatSAR(orders.reduce((sum, row) => sum + row.invoiced, 0))} icon={<Receipt />} tone="green" sub="Certified against orders" />
+        <StatCard label="Available to invoice" value={formatSAR(orders.reduce((sum, row) => sum + Math.max(0, row.total - row.invoiced), 0))} icon={<PackageCheck />} tone="amber" sub="Remaining commitment" />
       </StatGrid>
 
       <DataTable

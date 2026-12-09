@@ -12,7 +12,7 @@ import { RowActions } from "@/components/erp/row-actions";
 import { ConfirmDialog, FormDialog, type FormField, type FormValues } from "@/components/erp/form";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
-import { formatDate, formatNumber, getWorkerName, type Worker } from "@/lib/uae-data";
+import { formatDate, formatNumber, getWorkerName, type Worker } from "@/lib/ksa-data";
 
 export function WorkersView() {
   const store = useErp();
@@ -62,8 +62,8 @@ export function WorkersView() {
       { key: "joiningDate", label: "Joining date", type: "date", required: true, section: "Employment" },
       { key: "mobile", label: "Mobile", type: "tel", required: true, section: "Contact" },
       { key: "email", label: "Email", type: "email", section: "Contact" },
-      { key: "emiratesId", label: "Emirates ID", required: true, section: "Documents", placeholder: "784-1990-1234567-1" },
-      { key: "emiratesIdExpiry", label: "Emirates ID expiry", type: "date", section: "Documents" },
+      { key: "iqamaNumber", label: "Iqama", required: true, section: "Documents", placeholder: "784-1990-1234567-1" },
+      { key: "iqamaExpiry", label: "Iqama expiry", type: "date", section: "Documents" },
       { key: "passportNumber", label: "Passport number", section: "Documents" },
       { key: "passportExpiry", label: "Passport expiry", type: "date", section: "Documents" },
       { key: "visaExpiry", label: "Visa expiry", type: "date", section: "Documents" },
@@ -72,7 +72,7 @@ export function WorkersView() {
       { key: "siteId", label: "Site", type: "select", section: "Deployment", options: siteOptions },
       { key: "basicSalary", label: "Basic salary", type: "money", section: "Salary & bank", required: true },
       { key: "housingAllowance", label: "Housing allowance", type: "money", section: "Salary & bank" },
-      { key: "bankName", label: "Bank", type: "select", section: "Salary & bank", options: ["Emirates NBD", "Mashreq Bank", "ADCB", "FAB", "Dubai Islamic Bank"].map((value) => ({ value, label: value })) },
+      { key: "bankName", label: "Bank", type: "select", section: "Salary & bank", options: ["Al Rajhi Bank", "Riyad Bank", "Saudi National Bank", "Banque Saudi Fransi", "Bank Albilad"].map((value) => ({ value, label: value })) },
       { key: "iban", label: "IBAN", section: "Salary & bank", placeholder: "AE290410239900123456789" },
       { key: "accommodation", label: "Accommodation", section: "Salary & bank" },
       { key: "notes", label: "Notes", type: "textarea", colSpan: 2, section: "Salary & bank" },
@@ -109,8 +109,8 @@ export function WorkersView() {
         emergencyPhone: "",
         visaType: "Employment Visa",
         visaNumber: `V-${Math.floor(Math.random() * 900000 + 100000)}`,
-        labourCardNumber: "",
-        labourCardExpiry: "",
+        workPermitNumber: "",
+        workPermitExpiry: "",
         medicalExpiry: "",
         insuranceProvider: "Oman Insurance",
         insurancePolicy: "",
@@ -184,7 +184,7 @@ export function WorkersView() {
       <PageHeader
         title="Workers"
         eyebrow="Workforce"
-        description="Central workforce register for the selected UAE entity. Track employment, residency documents, deployment and payroll readiness."
+        description="Central workforce register for the selected Saudi entity. Track employment, residency documents, deployment and payroll readiness."
         breadcrumbs={[{ label: "Workforce" }, { label: "Workers" }]}
         exportRows={workers.map((row) => ({ Code: row.code, Name: getWorkerName(row), Nationality: row.nationality, Status: row.status, Visa: row.visaExpiry, Basic: row.basicSalary }))}
         exportName="nizam-workers"
@@ -207,7 +207,7 @@ export function WorkersView() {
         columns={columns}
         getRowId={(row) => row.id}
         searchPlaceholder="Search by name, code, nationality…"
-        searchFields={(row) => `${getWorkerName(row)} ${row.code} ${row.nationality} ${row.emiratesId} ${row.mobile}`}
+        searchFields={(row) => `${getWorkerName(row)} ${row.code} ${row.nationality} ${row.iqamaNumber} ${row.mobile}`}
         filters={[
           { key: "status", label: "All statuses", options: ["Active", "On Leave", "Inactive", "Archived"].map((value) => ({ value, label: value })), match: (row, value) => row.status === value },
           { key: "designation", label: "All designations", options: designations.map((row) => ({ value: row.id, label: row.title })), match: (row, value) => row.designationId === value },

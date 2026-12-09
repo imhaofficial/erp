@@ -24,7 +24,7 @@ const empty: SignUpInput = {
   email: "",
   password: "",
   companyName: "",
-  companyCity: "Dubai",
+  companyCity: "Riyadh",
   vatNumber: "",
 };
 
@@ -57,7 +57,7 @@ export default function SignUpPage() {
     writeSession(
       buildSession({
         ...parsed.data,
-        companyCity: parsed.data.companyCity || "Dubai",
+        companyCity: parsed.data.companyCity || "Riyadh",
         vatNumber: parsed.data.vatNumber ?? "",
       }),
     );
@@ -139,7 +139,7 @@ export default function SignUpPage() {
           <Field
             label="Head office city"
             name="companyCity"
-            placeholder="Dubai"
+            placeholder="Riyadh"
             value={form.companyCity}
             onChange={(e) => set("companyCity", e.target.value)}
             error={errors.companyCity}
@@ -171,7 +171,7 @@ export default function SignUpPage() {
       </form>
 
       <p className="mt-4 font-mono text-[10px] leading-relaxed text-stone-400">
-        By continuing you agree to the Terms and the UAE PDPL-aligned privacy
+        By continuing you agree to the Terms and the Saudi PDPL-aligned privacy
         notice. You can add teammates and roles from Access Control after
         signing in.
       </p>

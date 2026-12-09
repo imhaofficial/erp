@@ -1,5 +1,5 @@
 /**
- * Fictional UAE demo data. Generated deterministically so screenshots, reports
+ * Fictional Saudi demo data. Generated deterministically so screenshots, reports
  * and dashboards stay consistent between reloads. All companies, people,
  * documents, bank details and TRNs are invented.
  */
@@ -38,7 +38,7 @@ import {
   type VendorPayment,
   type Worker,
   type WorkerDocument,
-} from "@/lib/uae-data";
+} from "@/lib/ksa-data";
 
 const round2 = (value: number) => Math.round(value * 100) / 100;
 const seq = (index: number, pad = 3) => String(index).padStart(pad, "0");
@@ -90,11 +90,11 @@ const clientNames = [
 const vendorNames = [
   "Al Safa Industrial Supply LLC",
   "Desert Rose Catering Services",
-  "Emirates Scaffolding Rental",
+  "Al Rajhi Scaffolding Rental",
   "Gulf Safety Equipment Trading",
   "Marina Fleet Services",
   "Sunrise Labour Accommodation LLC",
-  "Technical Parts Dubai",
+  "Technical Parts Riyadh",
   "Blue Line Logistics LLC",
   "Al Maktoum Medical Supplies",
   "Seven Sands Cleaning Co.",
@@ -103,27 +103,27 @@ const vendorNames = [
 ];
 
 const projectNames = [
-  "Marina Tower Phase 2",
-  "Al Reem Island Villas",
-  "Business Bay Fit-out",
-  "Jebel Ali Warehouse Expansion",
-  "Dubai Hills Community Park",
-  "Deira Creek Hotel Renovation",
-  "Sharjah Industrial Park",
-  "Abu Dhabi Corniche Residences",
-  "Expo City Pavilion Works",
-  "Ajman Beachfront Towers",
-  "Al Quoz Logistics Hub",
-  "Silicon Oasis Data Centre",
-  "Palm Jumeirah Villas",
-  "RAK Marina Promenade",
-  "Fujairah Port Access Road",
-  "Dubai South Aviation Campus",
-  "Mirdif Retail Extension",
-  "Jumeirah Golf Estate Clubhouse",
-  "Al Barsha Medical Centre",
-  "Yas Island Family Resort",
-  "International City Warehouses",
+  "Riyadh Marina Tower Phase 2",
+  "Diriyah Gate Residences",
+  "King Abdullah Financial District Fit-out",
+  "Dammam Port Warehouse Expansion",
+  "King Salman Park Community",
+  "Jeddah Corniche Hotel Renovation",
+  "Riyadh Second Industrial City",
+  "Jeddah Corniche Residences",
+  "Riyadh Expo Pavilion Works",
+  "Corniche Beachfront Towers",
+  "Al Kharj Logistics Hub",
+  "KACST Data Centre",
+  "Al Khobar Waterfront Villas",
+  "Yanbu Marina Promenade",
+  "Jazan Port Access Road",
+  "Jeddah South Logistics Campus",
+  "Al Nakheel Retail Extension",
+  "Dirab Golf Estate Clubhouse",
+  "Al Malqa Medical Centre",
+  "Umluj Family Resort",
+  "Sudair Industrial Warehouses",
 ];
 
 const departments = [
@@ -142,55 +142,55 @@ const designationSeed: Omit<Designation, "id" | "code" | "status">[] = [
   { title: "Site Engineer", department: "Civil Works", description: "Technical coordination, quality and drawing control.", minSalary: 6000, maxSalary: 9500, skills: ["AutoCAD", "QA/QC", "Site coordination"], qualification: "B.E. Civil", level: "Professional" },
   { title: "Safety Officer", department: "Facilities", description: "HSE inspection, toolbox talks and incident reporting.", minSalary: 4000, maxSalary: 6500, skills: ["HSE", "Risk assessment", "NEBOSH"], qualification: "NEBOSH IGC", level: "Professional" },
   { title: "Store Keeper", department: "Logistics", description: "Material receipt, issue control and stock reconciliation.", minSalary: 2200, maxSalary: 3200, skills: ["Inventory", "GRN", "MS Excel"], qualification: "Diploma", level: "Skilled" },
-  { title: "Driver (Light Vehicle)", department: "Logistics", description: "Workforce transport and material deliveries.", minSalary: 2000, maxSalary: 2900, skills: ["UAE manual licence", "Route planning"], qualification: "Valid UAE licence", level: "Skilled" },
+  { title: "Driver (Light Vehicle)", department: "Logistics", description: "Workforce transport and material deliveries.", minSalary: 2000, maxSalary: 2900, skills: ["Saudi manual licence", "Route planning"], qualification: "Valid Saudi licence", level: "Skilled" },
   { title: "Cleaner", department: "Facilities", description: "Common area and post-construction cleaning.", minSalary: 1200, maxSalary: 1700, skills: ["Cleaning", "Chemical handling"], qualification: "No formal qualification", level: "Entry" },
   { title: "Painter", department: "Fit-out", description: "Interior and exterior painting and surface preparation.", minSalary: 1700, maxSalary: 2400, skills: ["Painting", "Surface prep"], qualification: "Trade certificate", level: "Skilled" },
   { title: "Gypsum Installer", department: "Fit-out", description: "Partition, ceiling and drywall installation.", minSalary: 1900, maxSalary: 2900, skills: ["Drywall", "Ceiling", "Partition"], qualification: "Trade certificate", level: "Skilled" },
   { title: "Project Manager", department: "Administration", description: "Overall delivery ownership, commercial control and client liaison.", minSalary: 12000, maxSalary: 19000, skills: ["PMP", "Commercial control", "Client management"], qualification: "B.Sc. Engineering", level: "Management" },
-  { title: "HR Coordinator", department: "Administration", description: "Onboarding, documents and workforce welfare.", minSalary: 4500, maxSalary: 7000, skills: ["HR operations", "UAE labour knowledge", "MS Office"], qualification: "Bachelor's degree", level: "Professional" },
+  { title: "HR Coordinator", department: "Administration", description: "Onboarding, documents and workforce welfare.", minSalary: 4500, maxSalary: 7000, skills: ["HR operations", "Saudi labour law", "MS Office"], qualification: "Bachelor's degree", level: "Professional" },
 ];
 
 const companies: Company[] = [
   {
     id: "co-01",
-    legalName: "Nizam Integrated Services LLC",
+    legalName: "Nizam Integrated Services Company",
     tradeName: "Nizam Integrated Services",
     shortName: "Nizam",
-    emirate: "Dubai",
-    address: "Office 1204, Bay Square Building 8, Business Bay",
-    city: "Dubai",
-    trn: "100482736500003",
-    phone: "+971 4 555 0142",
-    email: "accounts@nizam.example.ae",
-    website: "nizam.example.ae",
+    region: "Riyadh",
+    address: "Office 1204, Al Faisaliah Tower, King Fahd Road, Olaya",
+    city: "Riyadh",
+    trn: "310482736500003",
+    phone: "+966 11 555 0142",
+    email: "accounts@nizam.example.sa",
+    website: "nizam.example.sa",
     logoInitials: "NZ",
   },
   {
     id: "co-02",
-    legalName: "Afaq Workforce Solutions LLC",
+    legalName: "Afaq Workforce Solutions Company",
     tradeName: "Afaq Manpower",
     shortName: "Afaq",
-    emirate: "Abu Dhabi",
-    address: "Level 9, Addax Tower, Al Reem Island",
-    city: "Abu Dhabi",
-    trn: "100739184600003",
-    phone: "+971 2 641 7788",
-    email: "finance@afaq.example.ae",
-    website: "afaq.example.ae",
+    region: "Eastern Province",
+    address: "Level 9, Al Rushaid Tower, King Fahd Road, Al Khobar",
+    city: "Al Khobar",
+    trn: "310739184600003",
+    phone: "+966 13 841 7788",
+    email: "finance@afaq.example.sa",
+    website: "afaq.example.sa",
     logoInitials: "AF",
   },
   {
     id: "co-03",
-    legalName: "Rimal Contracting & Rental LLC",
+    legalName: "Rimal Contracting & Rental Company",
     tradeName: "Rimal Contracting",
     shortName: "Rimal",
-    emirate: "Sharjah",
-    address: "Warehouse 14, Industrial Area 12",
-    city: "Sharjah",
-    trn: "100913472800003",
-    phone: "+971 6 533 9020",
-    email: "office@rimal.example.ae",
-    website: "rimal.example.ae",
+    region: "Makkah",
+    address: "Warehouse 14, Second Industrial City",
+    city: "Jeddah",
+    trn: "310913472800003",
+    phone: "+966 12 633 9020",
+    email: "office@rimal.example.sa",
+    website: "rimal.example.sa",
     logoInitials: "RM",
   },
 ];
@@ -199,17 +199,17 @@ const settings: CompanySettings[] = companies.map((company) => ({
   companyId: company.id,
   legalName: company.legalName,
   tradeName: company.tradeName,
-  emirate: company.emirate,
+  region: company.region,
   address: company.address,
   poBox: `P.O. Box ${company.id === "co-01" ? "28211" : company.id === "co-02" ? "41088" : "60214"}`,
   trn: company.trn,
   phone: company.phone,
   email: company.email,
-  currency: "AED",
+  currency: "SAR",
   dateFormat: "DD/MM/YYYY",
   fiscalYearStart: "01/01",
-  timezone: "Asia/Dubai",
-  vatRate: 5,
+  timezone: "Asia/Riyadh",
+  vatRate: 15,
   vatRegistration: "Registered",
   invoicePrefix: "INV",
   paymentTerms: "30 days from invoice date",
@@ -244,10 +244,10 @@ export function buildDemoData(): DemoData {
       contactPerson: ["Abdullah Al Marri", "Reem Al Hashemi", "Faisal Al Suwaidi", "Mariam Al Zaabi", "Omar Bin Sultan", "Hessa Al Falasi"][index % 6],
       contactTitle: ["Procurement Manager", "Contracts Lead", "Finance Director", "Project Director"][index % 4],
       phone: `+971 5${(index % 6) + 0}${String(2100450 + index * 3811).slice(0, 6)}`,
-      email: `accounts${index + 1}@${["alnoor", "gulfhorizon", "madar", "rawasi", "amanah", "damas"][index % 6]}.example.ae`,
-      trn: `100${String(4728190 + index * 137).padStart(7, "0")}0003`,
-      billingAddress: `${["Business Bay", "Al Reem Island", "Deira", "Jebel Ali", "Dubai Hills", "Al Quoz"][index % 6]}, ${["Dubai", "Abu Dhabi", "Dubai", "Dubai", "Sharjah"][index % 5]}`,
-      emirate: ["Dubai", "Abu Dhabi", "Sharjah", "Dubai", "Dubai"][index % 5],
+      email: `accounts${index + 1}@${["alnoor", "gulfhorizon", "madar", "rawasi", "amanah", "damas"][index % 6]}.example.sa`,
+      trn: `3${String(104728190 + index * 1370).padStart(13, "0")}`,
+      billingAddress: `${["Olaya", "Al Malqa", "Al Hamra", "Al Khobar North", "Al Rawdah", "Al Kharj Road"][index % 6]}, ${["Riyadh", "Jeddah", "Riyadh", "Dammam", "Jeddah"][index % 5]}`,
+      region: ["Riyadh", "Makkah", "Eastern Province", "Riyadh", "Riyadh"][index % 5],
       paymentTerms: `${[30, 45, 60][index % 3]} days`,
       creditLimit: [250000, 400000, 750000, 150000][index % 4],
       classification: (["Platinum", "Gold", "Silver", "Standard"] as const)[index % 4],
@@ -295,8 +295,8 @@ export function buildDemoData(): DemoData {
       name: `${["North Gate", "Zone A", "Plot 12", "Service Yard", "Tower 2", "Package 4", "Main Entrance", "Phase 3"][index % 8]}`,
       projectId: project?.id ?? projects[0].id,
       clientId: project?.clientId ?? clients[0].id,
-      emirate: ["Dubai", "Abu Dhabi", "Sharjah", "Dubai", "Ajman", "Dubai"][index % 6],
-      location: `${["Dubai Marina", "Al Reem Island", "Industrial Area 12", "Jebel Ali Free Zone", "Al Quoz", "Business Bay", "Yas Island"][index % 7]}`,
+      region: ["Riyadh", "Makkah", "Eastern Province", "Riyadh", "Al Qassim", "Riyadh"][index % 6],
+      location: `${["Diplomatic Quarter", "Al Malqa", "Second Industrial City", "Jeddah Islamic Port", "Al Kharj Road", "Olaya", "Yanbu Industrial City"][index % 7]}`,
       supervisor: ["Ahmed Al Mansoori", "Saeed Khan", "Khalid Nasser", "Ramesh Patel", "Vinod Thomas"][index % 5],
       contactPhone: `+971 5${(index % 6)}${String(1402030 + index * 7291).slice(0, 6)}`,
       headcount: 8 + ((index * 5) % 42),
@@ -344,13 +344,13 @@ export function buildDemoData(): DemoData {
       category: ["Equipment rental", "Catering", "Safety", "Logistics", "Accommodation", "Medical", "Hardware"][index % 7],
       contactPerson: ["Yasir Abdullah", "Lina Salem", "Sultan Al Qahtani", "Ravi Menon", "Mohammed Arif"][index % 5],
       phone: `+971 4 ${String(3301200 + index * 421).slice(0, 3)} ${String(1200 + index * 37).slice(0, 4)}`,
-      email: `accounts${index + 1}@vendor${index + 1}.example.ae`,
-      trn: `100${String(5731990 + index * 271).padStart(7, "0")}0003`,
-      address: `${["Al Quoz Industrial 3", "Jebel Ali South", "Ras Al Khor", "Sharjah Industrial 4"][index % 4]}`,
-      emirate: ["Dubai", "Dubai", "Sharjah", "Abu Dhabi"][index % 4],
+      email: `accounts${index + 1}@vendor${index + 1}.example.sa`,
+      trn: `3${String(105731990 + index * 2710).padStart(13, "0")}`,
+      address: `${["Al Kharj Road Industrial", "Jeddah Industrial 2", "Dammam Second Industrial", "Al Kharj Highway"][index % 4]}`,
+      region: ["Riyadh", "Makkah", "Eastern Province", "Riyadh"][index % 4],
       paymentTerms: `${[30, 45, 60][index % 3]} days`,
-      bankName: ["Emirates NBD", "Mashreq Bank", "ADCB", "Dubai Islamic Bank"][index % 4],
-      iban: `AE${String(7 + (index % 3))}03${String(240198130 + index * 7913).padStart(9, "0")}0${seq(index + 1, 2)}`,
+      bankName: ["Al Rajhi Bank", "Riyad Bank", "Saudi National Bank", "Bank Albilad"][index % 4],
+      iban: `SA${String(3 + (index % 6))}80000${String(240198130 + index * 7913).padStart(9, "0")}`,
       status: index === 10 ? "Blacklisted" : index === 8 ? "Inactive" : "Active",
     };
   });
@@ -386,20 +386,20 @@ export function buildDemoData(): DemoData {
       status: index % 23 === 0 ? "Inactive" : index % 17 === 0 ? "On Leave" : "Active",
       joiningDate: date(2022 + (index % 4), 1 + (index % 12), 1 + ((index * 3) % 27)),
       mobile: `+971 5${index % 6}${String(2800100 + index * 4313).slice(0, 6)}`,
-      email: `${firstName.toLowerCase()}.${lastName.toLowerCase()}${index}@nizam.example.ae`,
+      email: `${firstName.toLowerCase()}.${lastName.toLowerCase()}${index}@nizam.example.sa`,
       address: `Labour Accommodation ${["Block C", "Block D", "Block E"][index % 3]}, ${["Al Quoz", "Sonapur", "Muhaisnah", "Ras Al Khor"][index % 4]}`,
       emergencyName: `${firstNames[(index + 17) % firstNames.length]} ${lastNames[(index + 5) % lastNames.length]}`,
       emergencyRelation: ["Brother", "Wife", "Father", "Cousin"][index % 4],
       emergencyPhone: `+91 9${String(82001100 + index * 1311).slice(0, 8)}`,
-      emiratesId: `784-${1984 + (index % 14)}-${String(4000000 + index * 19237).slice(0, 7)}-${index % 9}`,
-      emiratesIdExpiry: date(index % 9 === 0 ? 2026 : 2028, visaExpiryMonth, 5 + (index % 22)),
+      iqamaNumber: `2${String(3418720 + index * 19237).padStart(9, "0")}`,
+      iqamaExpiry: date(index % 9 === 0 ? 2026 : 2028, visaExpiryMonth, 5 + (index % 22)),
       passportNumber: `P${String(7612040 + index * 321)}`,
       passportExpiry: date(2027 + (index % 3), 3 + (index % 9), 10 + ((index * 5) % 17)),
       visaType: ["Employment Visa", "Employment Visa", "Renewal in progress"][index % 3],
       visaNumber: `V-${String(3304821 + index * 71)}`,
       visaExpiry: date(index % 9 === 0 ? 2026 : 2027 + (index % 2), visaExpiryMonth, 5 + (index % 22)),
-      labourCardNumber: `LC-${String(9004214 + index * 63)}`,
-      labourCardExpiry: date(index % 12 === 0 ? 2026 : 2028, 1 + (index % 11), 9 + (index % 19)),
+      workPermitNumber: `WP-${String(9004214 + index * 63)}`,
+      workPermitExpiry: date(index % 12 === 0 ? 2026 : 2028, 1 + (index % 11), 9 + (index % 19)),
       medicalExpiry: date(2026 + (index % 3), 1 + (index % 12), 4 + (index % 24)),
       insuranceProvider: ["Oman Insurance", "AXA Gulf", "Daman", "Sukoon"][index % 4],
       insurancePolicy: `POL-${String(4471200 + index * 33)}`,
@@ -420,26 +420,26 @@ export function buildDemoData(): DemoData {
       salaryType: index % 5 === 0 ? "Hourly" : "Monthly",
       accommodation: ["Al Quoz Labour Camp", "Sonapur Staff Housing", "Muhaisnah Camp", "Employer arranged"][index % 4],
       accommodationStatus: index % 10 === 0 ? "Allowance" : index % 8 === 0 ? "Self arranged" : "Company provided",
-      bankName: ["Emirates NBD", "Mashreq Bank", "ADCB", "FAB", "Dubai Islamic Bank"][index % 5],
+      bankName: ["Al Rajhi Bank", "Riyad Bank", "Saudi National Bank", "Banque Saudi Fransi", "Bank Albilad"][index % 5],
       bankAccountName: `${firstName} ${lastName}`,
-      iban: `AE${String(29 + (index % 9))}${String(410239900 + index * 4211).padStart(9, "0")}${"0123456789"[index % 10]}`,
+      iban: `SA${String(3 + (index % 6))}${String(200000 + index * 4211).padStart(6, "0")}${String(410239900 + index * 4211).padStart(9, "0").slice(0, 9)}`,
       notes: "",
     };
   });
 
   /* ── Worker documents ── */
   const documentSpec = [
-    { type: "Emirates ID", category: "Identity", field: "emiratesIdExpiry" as const, number: "emiratesId" as const, prefix: "EID" },
+    { type: "Iqama", category: "Identity", field: "iqamaExpiry" as const, number: "iqamaNumber" as const, prefix: "IQ" },
     { type: "Passport", category: "Travel", field: "passportExpiry" as const, number: "passportNumber" as const, prefix: "PP" },
     { type: "Visa", category: "Residency", field: "visaExpiry" as const, number: "visaNumber" as const, prefix: "VS" },
-    { type: "Labour Card", category: "Employment", field: "labourCardExpiry" as const, number: "labourCardNumber" as const, prefix: "LC" },
+    { type: "Work Permit", category: "Employment", field: "workPermitExpiry" as const, number: "workPermitNumber" as const, prefix: "WP" },
     { type: "Medical Certificate", category: "Health", field: "medicalExpiry" as const, number: "insurancePolicy" as const, prefix: "MC" },
     { type: "Health Insurance", category: "Insurance", field: "insuranceExpiry" as const, number: "insurancePolicy" as const, prefix: "IN" },
   ];
   const workerDocuments: WorkerDocument[] = [];
   workers.forEach((worker, wi) => {
     documentSpec.forEach((spec, di) => {
-      if (spec.type === "Labour Card" && wi % 9 === 0) return;
+      if (spec.type === "Work Permit" && wi % 9 === 0) return;
       const expiry = worker[spec.field];
       const soon = new Date(`${expiry}T00:00:00`).getTime() - Date.now();
       const days = Math.ceil(soon / 86_400_000);
@@ -696,7 +696,7 @@ export function buildDemoData(): DemoData {
       rate,
       unit: unit ?? ["crew", "month", "unit", "lot"][index % 4],
       discount: index === 0 ? 0 : 0,
-      vatRate: 5,
+      vatRate: 15,
     }));
 
   /* ── Quotations ── */
@@ -976,16 +976,16 @@ export function buildDemoData(): DemoData {
   }));
 
   const userSeed = [
-    ["Nadia Al Mansoori", "nadia.almansoori@nizam.example.ae", "Operations Director", 0],
-    ["Omar Farooq", "omar.farooq@nizam.example.ae", "Finance Manager", 3],
-    ["Maha Al Suwaidi", "maha.alsuwaidi@nizam.example.ae", "HR Coordinator", 2],
-    ["Faisal Khan", "faisal.khan@nizam.example.ae", "Payroll Officer", 4],
-    ["Vinod Thomas", "vinod.thomas@nizam.example.ae", "Site Supervisor", 5],
-    ["Aisha Al Nuaimi", "aisha.alnuaimi@nizam.example.ae", "Operations Manager", 1],
-    ["James Fernandes", "james.fernandes@nizam.example.ae", "External Auditor", 6],
-    ["Sara Ibrahim", "sara.ibrahim@nizam.example.ae", "HR Coordinator", 2],
-    ["Rashid Al Hammadi", "rashid.alhammadi@nizam.example.ae", "Project Manager", 1],
-    ["Leena Mathew", "leena.mathew@nizam.example.ae", "Finance Executive", 3],
+    ["Nadia Al Mansoori", "nadia.almansoori@nizam.example.sa", "Operations Director", 0],
+    ["Omar Farooq", "omar.farooq@nizam.example.sa", "Finance Manager", 3],
+    ["Maha Al Suwaidi", "maha.alsuwaidi@nizam.example.sa", "HR Coordinator", 2],
+    ["Faisal Khan", "faisal.khan@nizam.example.sa", "Payroll Officer", 4],
+    ["Vinod Thomas", "vinod.thomas@nizam.example.sa", "Site Supervisor", 5],
+    ["Aisha Al Nuaimi", "aisha.alnuaimi@nizam.example.sa", "Operations Manager", 1],
+    ["James Fernandes", "james.fernandes@nizam.example.sa", "External Auditor", 6],
+    ["Sara Ibrahim", "sara.ibrahim@nizam.example.sa", "HR Coordinator", 2],
+    ["Rashid Al Hammadi", "rashid.alhammadi@nizam.example.sa", "Project Manager", 1],
+    ["Leena Mathew", "leena.mathew@nizam.example.sa", "Finance Executive", 3],
   ] as const;
   const users: User[] = userSeed.map(([name, email, , roleIndex], index) => ({
     id: `usr-${seq(index + 1)}`,
@@ -1004,17 +1004,17 @@ export function buildDemoData(): DemoData {
 
   /* ── Notifications ── */
   const notifications: NotificationItem[] = [
-    { id: "ntf-001", companyId: "co-01", title: "12 Emirates IDs expiring within 30 days", description: "Renewal follow-up required for workers on Marina Tower Phase 2.", category: "Documents", priority: "High", date: "2026-12-09T08:12:00", read: false, href: "/document-expiry-reports" },
+    { id: "ntf-001", companyId: "co-01", title: "12 Iqamas expiring within 30 days", description: "Renewal follow-up required for workers on Marina Tower Phase 2.", category: "Documents", priority: "High", date: "2026-12-09T08:12:00", read: false, href: "/document-expiry-reports" },
     { id: "ntf-002", companyId: "co-01", title: "November timesheets awaiting approval", description: "38 submitted timesheets are pending operations review.", category: "Timesheets", priority: "High", date: "2026-12-09T07:40:00", read: false, href: "/timesheets" },
     { id: "ntf-003", companyId: "co-01", title: "Invoice INV-26-1018 is overdue", description: "Gulf Horizon Contracting invoice is 12 days past due.", category: "Finance", priority: "High", date: "2026-12-08T15:20:00", read: false, href: "/invoices" },
     { id: "ntf-004", companyId: "co-01", title: "December payroll run not started", description: "Payroll cutoff is 24 December. 42 draft lines exist.", category: "Payroll", priority: "Normal", date: "2026-12-08T09:05:00", read: false, href: "/payroll" },
-    { id: "ntf-005", companyId: "co-01", title: "Vendor bill VB-26-407 due in 5 days", description: "Al Safa Industrial Supply — AED 12,600 payable.", category: "Finance", priority: "Normal", date: "2026-12-07T11:00:00", read: true, href: "/vendor-bills" },
+    { id: "ntf-005", companyId: "co-01", title: "Vendor bill VB-26-407 due in 5 days", description: "Al Safa Industrial Supply — SAR 12,600 payable.", category: "Finance", priority: "Normal", date: "2026-12-07T11:00:00", read: true, href: "/vendor-bills" },
     { id: "ntf-006", companyId: "co-01", title: "Absence spike at Zone A site", description: "9 absences recorded at ST-803 yesterday.", category: "Attendance", priority: "Normal", date: "2026-12-07T08:15:00", read: true, href: "/attendance" },
     { id: "ntf-007", companyId: "co-01", title: "Visa renewals completed", description: "6 workers received renewed residency documents.", category: "Documents", priority: "Low", date: "2026-12-06T16:30:00", read: true, href: "/worker-documents" },
-    { id: "ntf-008", companyId: "co-02", title: "Contract CTR-26-405 expiring soon", description: "Al Reem Island Villas contract ends 31 December 2026.", category: "Finance", priority: "Normal", date: "2026-12-06T10:00:00", read: false, href: "/contracts" },
+    { id: "ntf-008", companyId: "co-02", title: "Contract CTR-26-405 expiring soon", description: "Diriyah Gate Residences contract ends 31 December 2026.", category: "Finance", priority: "Normal", date: "2026-12-06T10:00:00", read: false, href: "/contracts" },
     { id: "ntf-009", companyId: "co-02", title: "Payroll WPS batch confirmed", description: "November WPS file was confirmed by the bank mock feed.", category: "Payroll", priority: "Low", date: "2026-12-05T14:45:00", read: true, href: "/payroll" },
     { id: "ntf-010", companyId: "co-03", title: "New quotation accepted", description: "QT-26-458 accepted by Sahara Builders LLC.", category: "Finance", priority: "Normal", date: "2026-12-05T09:20:00", read: false, href: "/quotations" },
-    { id: "ntf-011", companyId: "co-03", title: "System maintenance window", description: "Prototype data services paused on 20 December 02:00–04:00 GST.", category: "System", priority: "Low", date: "2026-12-04T18:00:00", read: true, href: "/notifications" },
+    { id: "ntf-011", companyId: "co-03", title: "System maintenance window", description: "Prototype data services paused on 20 December 02:00–04:00 AST.", category: "System", priority: "Low", date: "2026-12-04T18:00:00", read: true, href: "/notifications" },
     { id: "ntf-012", companyId: "co-01", title: "Invoice due reminder", description: "3 client invoices mature within 7 days.", category: "Finance", priority: "Normal", date: "2026-12-04T08:30:00", read: false, href: "/outstanding-reports" },
   ];
 
@@ -1042,10 +1042,10 @@ export function buildDemoData(): DemoData {
 
   /* ── Document settings ── */
   const documentTypes: DocumentType[] = [
-    { id: "dt-001", name: "Emirates ID", category: "Identity", required: true, trackExpiry: true, expiryWarningDays: 60, verificationRequired: true, numberingPrefix: "EID", template: "Standard compliance", status: "Active" },
+    { id: "dt-001", name: "Iqama", category: "Identity", required: true, trackExpiry: true, expiryWarningDays: 60, verificationRequired: true, numberingPrefix: "EID", template: "Standard compliance", status: "Active" },
     { id: "dt-002", name: "Passport", category: "Travel", required: true, trackExpiry: true, expiryWarningDays: 90, verificationRequired: true, numberingPrefix: "PP", template: "Standard compliance", status: "Active" },
     { id: "dt-003", name: "Residence Visa", category: "Residency", required: true, trackExpiry: true, expiryWarningDays: 60, verificationRequired: true, numberingPrefix: "VS", template: "Standard compliance", status: "Active" },
-    { id: "dt-004", name: "Labour Card", category: "Employment", required: true, trackExpiry: true, expiryWarningDays: 30, verificationRequired: true, numberingPrefix: "LC", template: "HR record", status: "Active" },
+    { id: "dt-004", name: "Work Permit", category: "Employment", required: true, trackExpiry: true, expiryWarningDays: 30, verificationRequired: true, numberingPrefix: "LC", template: "HR record", status: "Active" },
     { id: "dt-005", name: "Medical Certificate", category: "Health", required: true, trackExpiry: true, expiryWarningDays: 30, verificationRequired: false, numberingPrefix: "MC", template: "Health record", status: "Active" },
     { id: "dt-006", name: "Health Insurance", category: "Insurance", required: true, trackExpiry: true, expiryWarningDays: 45, verificationRequired: false, numberingPrefix: "IN", template: "Insurance record", status: "Active" },
     { id: "dt-007", name: "Driving Licence", category: "Licence", required: false, trackExpiry: true, expiryWarningDays: 30, verificationRequired: true, numberingPrefix: "DL", template: "Licence record", status: "Active" },
@@ -1068,14 +1068,15 @@ export function buildDemoData(): DemoData {
   ];
 
   const holidays = [
-    { id: "hol-01", name: "New Year's Day", date: "2026-01-01", type: "Public holiday" },
+    { id: "hol-01", name: "Founding Day", date: "2026-02-22", type: "Public holiday" },
     { id: "hol-02", name: "Eid Al Fitr", date: "2026-03-20", type: "Public holiday" },
-    { id: "hol-03", name: "Eid Al Adha", date: "2026-05-27", type: "Public holiday" },
-    { id: "hol-04", name: "Islamic New Year", date: "2026-06-17", type: "Public holiday" },
-    { id: "hol-05", name: "Prophet Muhammad's Birthday", date: "2026-08-26", type: "Public holiday" },
-    { id: "hol-06", name: "Commemoration Day", date: "2026-12-01", type: "Public holiday" },
-    { id: "hol-07", name: "UAE National Day", date: "2026-12-02", type: "Public holiday" },
-    { id: "hol-08", name: "UAE National Day (day 2)", date: "2026-12-03", type: "Public holiday" },
+    { id: "hol-03", name: "Eid Al Fitr (day 2)", date: "2026-03-21", type: "Public holiday" },
+    { id: "hol-04", name: "Eid Al Adha", date: "2026-05-27", type: "Public holiday" },
+    { id: "hol-05", name: "Eid Al Adha (day 2)", date: "2026-05-28", type: "Public holiday" },
+    { id: "hol-06", name: "Islamic New Year", date: "2026-06-17", type: "Public holiday" },
+    { id: "hol-07", name: "Prophet Muhammad's Birthday", date: "2026-08-26", type: "Public holiday" },
+    { id: "hol-08", name: "Saudi National Day", date: "2026-09-23", type: "Public holiday" },
+    { id: "hol-09", name: "Saudi National Day (day 2)", date: "2026-09-24", type: "Public holiday" },
   ];
 
   return {

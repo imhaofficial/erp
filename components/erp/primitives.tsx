@@ -4,7 +4,7 @@ import { useId, useMemo, useState, type ReactNode } from "react";
 import { Check, Download, FileText, Inbox, Paperclip, Printer, X } from "lucide-react";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
-import { formatAED } from "@/lib/uae-data";
+import { formatSAR } from "@/lib/ksa-data";
 import { downloadCsv, printPage } from "@/lib/export";
 
 /* ───────────────────────── EmptyState ───────────────────────── */
@@ -60,7 +60,7 @@ export function CurrencyDisplay({
         className,
       )}
     >
-      {formatAED(amount)}
+      {formatSAR(amount)}
     </span>
   );
 }

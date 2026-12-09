@@ -14,7 +14,7 @@ import type { FormField, FormValues } from "@/components/erp/form";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
 import { emptyLine } from "@/components/erp/line-items";
-import { formatDate, type DeliveryNote, type DocumentLine } from "@/lib/uae-data";
+import { formatDate, type DeliveryNote, type DocumentLine } from "@/lib/ksa-data";
 
 export function DeliveryNotesView() {
   const store = useErp();

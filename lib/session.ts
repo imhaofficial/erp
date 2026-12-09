@@ -17,7 +17,7 @@ export type SessionUser = {
   signedInAt: string;
 };
 
-const SESSION_KEY = "nizam-uae-session-v1";
+const SESSION_KEY = "nizam-ksa-session-v1";
 
 export function readSession(): SessionUser | null {
   if (typeof window === "undefined") return null;
@@ -69,7 +69,7 @@ export function buildSession(input: {
     name: input.fullName?.trim() || derivedName || "Nadia Al Mansoori",
     email: input.email,
     companyName: input.companyName?.trim() || "Nizam Integrated Services",
-    companyCity: input.companyCity?.trim() || "Dubai",
+    companyCity: input.companyCity?.trim() || "Riyadh",
     vatNumber: input.vatNumber?.trim() || "100234567800003",
     role: "Operations Director",
     signedInAt: new Date().toISOString(),

@@ -2,7 +2,7 @@
 
 import { useErp } from "@/lib/store";
 import { LineItemsTable } from "@/components/erp/line-items";
-import { formatDate, type DocumentLine } from "@/lib/uae-data";
+import { formatDate, type DocumentLine } from "@/lib/ksa-data";
 
 export type PreviewParty = {
   name: string;
@@ -46,7 +46,7 @@ export function DocumentPreview({
           <span className="grid size-10 place-items-center rounded-md bg-teal-700 text-[15px] font-bold text-white">{company.logoInitials}</span>
           <div>
             <strong className="block text-[13px] text-slate-800">{company.legalName}</strong>
-            <span className="block max-w-[280px] text-[9px] leading-relaxed text-slate-500">{company.address}, {company.emirate}, United Arab Emirates</span>
+            <span className="block max-w-[280px] text-[9px] leading-relaxed text-slate-500">{company.address}, {company.region}, Saudi Arabia</span>
             <span className="text-[9px] text-slate-500">TRN {company.trn} · {company.phone} · {company.email}</span>
           </div>
         </div>
@@ -90,7 +90,7 @@ export function DocumentPreview({
       ) : null}
       <div className="mt-3 flex items-end justify-between gap-4 border-t border-slate-200 pt-3">
         <p className="max-w-[60%] text-[8.5px] leading-relaxed text-slate-400">
-          {footerNote ?? "This is a prototype document generated from fictional data. VAT is presented at 5% for illustration and no e-invoicing transmission occurs."}
+          {footerNote ?? "This is a prototype document generated from fictional data. VAT is presented at 15% for illustration. No ZATCA e-invoicing transmission occurs."}
         </p>
         <div className="text-right">
           <span className="block text-[8.5px] text-slate-400">For {company.tradeName}</span>

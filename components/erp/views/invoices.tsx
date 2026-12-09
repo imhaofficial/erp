@@ -15,7 +15,7 @@ import { computeTotals, emptyLine } from "@/components/erp/line-items";
 import { useErp } from "@/lib/store";
 import { useCreateFlag, useQueryParam } from "@/components/erp/use-query-param";
 import { invoiceBalance } from "@/lib/metrics";
-import { daysUntil, formatAED, formatDate, type Invoice } from "@/lib/uae-data";
+import { daysUntil, formatSAR, formatDate, type Invoice } from "@/lib/ksa-data";
 
 export function InvoicesView() {
   const store = useErp();
@@ -51,7 +51,7 @@ export function InvoicesView() {
     const totals = computeTotals(items);
     const po = orders.find((row) => row.id === values.poId);
     if (po && po.total - po.invoiced < totals.total) {
-      return `This invoice exceeds the available value on ${po.poNo} (AED ${(po.total - po.invoiced).toLocaleString("en-AE")}). Reduce the invoice or select another order.`;
+      return `This invoice exceeds the available value on ${po.poNo} (SAR ${(po.total - po.invoiced).toLocaleString("en-SA")}). Reduce the invoice or select another order.`;
     }
     store.create(
       "invoices",
@@ -96,9 +96,9 @@ export function InvoicesView() {
       ),
     },
     { key: "client", header: "Client", render: (row) => <span className="block max-w-[190px] truncate text-[10.5px] text-slate-600">{clients.find((c) => c.id === row.clientId)?.name ?? "—"}</span> },
-    { key: "total", header: "Total", align: "right", sortValue: (row) => row.total, render: (row) => <span className="tabular-nums">{formatAED(row.total)}</span> },
-    { key: "paid", header: "Paid", align: "right", sortValue: (row) => row.paid, render: (row) => <span className="tabular-nums text-emerald-700">{formatAED(row.paid)}</span> },
-    { key: "balance", header: "Balance", align: "right", sortValue: (row) => invoiceBalance(row), render: (row) => <span className="font-semibold tabular-nums text-slate-800">{formatAED(invoiceBalance(row))}</span> },
+    { key: "total", header: "Total", align: "right", sortValue: (row) => row.total, render: (row) => <span className="tabular-nums">{formatSAR(row.total)}</span> },
+    { key: "paid", header: "Paid", align: "right", sortValue: (row) => row.paid, render: (row) => <span className="tabular-nums text-emerald-700">{formatSAR(row.paid)}</span> },
+    { key: "balance", header: "Balance", align: "right", sortValue: (row) => invoiceBalance(row), render: (row) => <span className="font-semibold tabular-nums text-slate-800">{formatSAR(invoiceBalance(row))}</span> },
     {
       key: "ageing",
       header: "Due in",
@@ -120,7 +120,7 @@ export function InvoicesView() {
       <PageHeader
         title="Tax invoices"
         eyebrow="Sales & operations"
-        description="VAT invoices with 5% standard rate, payment tracking and ageing. Creating an invoice updates the invoiced value on any linked client purchase order."
+        description="VAT invoices with 15% standard rate, payment tracking and ageing. Creating an invoice updates the invoiced value on any linked client purchase order."
         breadcrumbs={[{ label: "Sales & operations" }, { label: "Invoices" }]}
         exportRows={invoices.map((row) => ({ Invoice: row.invoiceNo, Client: clients.find((c) => c.id === row.clientId)?.name, Total: row.total, Paid: row.paid, Balance: invoiceBalance(row), Status: row.status }))}
         exportName="nizam-invoices"
@@ -128,10 +128,10 @@ export function InvoicesView() {
       />
 
       <StatGrid className="mb-4">
-        <StatCard label="Invoiced total" value={formatAED(invoices.reduce((sum, row) => sum + row.total, 0))} icon={<Receipt />} sub={`${invoices.length} invoices`} />
-        <StatCard label="Collected" value={formatAED(invoices.reduce((sum, row) => sum + row.paid, 0))} icon={<Banknote />} tone="green" sub={`${invoices.filter((row) => row.status === "Paid").length} paid in full`} />
-        <StatCard label="Outstanding" value={formatAED(outstanding)} icon={<CircleAlert />} tone="amber" sub={`${invoices.filter((row) => invoiceBalance(row) > 0).length} open balances`} />
-        <StatCard label="Overdue" value={formatAED(overdue.reduce((sum, row) => sum + invoiceBalance(row), 0))} icon={<CircleAlert />} tone="rose" sub={`${overdue.length} invoices past due`} />
+        <StatCard label="Invoiced total" value={formatSAR(invoices.reduce((sum, row) => sum + row.total, 0))} icon={<Receipt />} sub={`${invoices.length} invoices`} />
+        <StatCard label="Collected" value={formatSAR(invoices.reduce((sum, row) => sum + row.paid, 0))} icon={<Banknote />} tone="green" sub={`${invoices.filter((row) => row.status === "Paid").length} paid in full`} />
+        <StatCard label="Outstanding" value={formatSAR(outstanding)} icon={<CircleAlert />} tone="amber" sub={`${invoices.filter((row) => invoiceBalance(row) > 0).length} open balances`} />
+        <StatCard label="Overdue" value={formatSAR(overdue.reduce((sum, row) => sum + invoiceBalance(row), 0))} icon={<CircleAlert />} tone="rose" sub={`${overdue.length} invoices past due`} />
       </StatGrid>
 
       <DataTable
@@ -175,7 +175,7 @@ export function InvoicesView() {
         initialItems={[emptyLine(5)]}
         submitLabel="Create invoice"
         onSubmit={submit}
-        renderTotalsNote={(total) => `Invoice total including 5% VAT: ${formatAED(total)}.`}
+        renderTotalsNote={(total) => `Invoice total including 15% VAT: ${formatSAR(total)}.`}
       />
     </div>
   );

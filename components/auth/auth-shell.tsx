@@ -29,7 +29,7 @@ export function AuthShell({
                 Nizam
               </strong>
               <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.18em] text-stone-500">
-                Workforce ERP · UAE
+                Workforce ERP · KSA
               </span>
             </span>
           </Link>
@@ -51,7 +51,7 @@ export function AuthShell({
                 </span>
                 <span className="h-px w-8 bg-teal-800/40" />
                 <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-stone-400">
-                  Dubai · 2026
+                  Riyadh · 2026
                 </span>
               </div>
               <h1 className="max-w-[16ch] text-[42px] font-medium leading-[1.02] tracking-[-0.03em] text-stone-900">
@@ -64,8 +64,8 @@ export function AuthShell({
               <ul className="mt-10 space-y-3 border-t border-stone-200 pt-6 text-[12px] text-stone-500">
                 {[
                   "34 modular workspaces, one system of record",
-                  "UAE VAT invoicing · AED native",
-                  "Emirates ID & passport expiry tracking",
+                  "Saudi VAT invoicing · SAR native",
+                  "Iqama & passport expiry tracking",
                 ].map((line) => (
                   <li key={line} className="flex items-start gap-2">
                     <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-teal-800" />

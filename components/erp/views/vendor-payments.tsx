@@ -13,7 +13,7 @@ import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
 import { billBalance } from "@/lib/metrics";
-import { formatAED, formatDate, type VendorPayment } from "@/lib/uae-data";
+import { formatSAR, formatDate, type VendorPayment } from "@/lib/ksa-data";
 import { useQueryParam } from "@/components/erp/use-query-param";
 
 export function VendorPaymentsView() {
@@ -29,7 +29,7 @@ export function VendorPaymentsView() {
   const openBills = bills.filter((row) => billBalance(row) > 0);
 
   const fields: FormField[] = [
-    { key: "billId", label: "Vendor bill", type: "select", required: true, options: openBills.map((row) => ({ value: row.id, label: `${row.billNo} · ${vendors.find((v) => v.id === row.vendorId)?.name} · balance ${formatAED(billBalance(row))}` })) },
+    { key: "billId", label: "Vendor bill", type: "select", required: true, options: openBills.map((row) => ({ value: row.id, label: `${row.billNo} · ${vendors.find((v) => v.id === row.vendorId)?.name} · balance ${formatSAR(billBalance(row))}` })) },
     { key: "date", label: "Payment date", type: "date", required: true, defaultValue: "2026-12-09" },
     { key: "method", label: "Payment method", type: "select", required: true, options: ["Bank transfer", "Cheque", "Cash", "Online"].map((value) => ({ value, label: value })) },
     { key: "amount", label: "Amount paid", type: "money", required: true },
@@ -43,7 +43,7 @@ export function VendorPaymentsView() {
     const amount = Number(values.amount) || 0;
     if (amount <= 0) return "The payment amount must be greater than zero.";
     if (amount > billBalance(bill) + 0.01) {
-      setError(`The payment exceeds the outstanding balance of ${formatAED(billBalance(bill))} on ${bill.billNo}.`);
+      setError(`The payment exceeds the outstanding balance of ${formatSAR(billBalance(bill))} on ${bill.billNo}.`);
       return null;
     }
     store.create(
@@ -64,7 +64,7 @@ export function VendorPaymentsView() {
     const paid = bill.paid + amount;
     store.update("vendorBills", bill.id, { paid, status: paid >= bill.total ? "Paid" : "Partially paid" }, { silent: true });
     setError(null);
-    store.notify(`${formatAED(amount)} paid against ${bill.billNo}.`);
+    store.notify(`${formatSAR(amount)} paid against ${bill.billNo}.`);
     setCreateOpen(false);
     return null;
   };
@@ -84,7 +84,7 @@ export function VendorPaymentsView() {
     { key: "vendor", header: "Vendor", render: (row) => <span className="block max-w-[190px] truncate text-[10.5px] text-slate-600">{vendors.find((v) => v.id === row.vendorId)?.name ?? "—"}</span> },
     { key: "bill", header: "Bill", render: (row) => <span className="text-[10px] text-slate-500">{bills.find((b) => b.id === row.billId)?.billNo ?? "Unallocated"}</span> },
     { key: "reference", header: "Reference", render: (row) => <span className="text-[10px] tabular-nums text-slate-500">{row.reference}</span> },
-    { key: "amount", header: "Amount", align: "right", sortValue: (row) => row.amount, render: (row) => <span className="font-semibold tabular-nums text-rose-600">{formatAED(row.amount)}</span> },
+    { key: "amount", header: "Amount", align: "right", sortValue: (row) => row.amount, render: (row) => <span className="font-semibold tabular-nums text-rose-600">{formatSAR(row.amount)}</span> },
     { key: "status", header: "Status", render: (row) => <StatusBadge status={row.status} /> },
   ];
 
@@ -102,8 +102,8 @@ export function VendorPaymentsView() {
 
       <StatGrid className="mb-4">
         <StatCard label="Payments" value={payments.length} icon={<WalletCards />} sub="Recorded vouchers" />
-        <StatCard label="Total paid" value={formatAED(payments.reduce((sum, row) => sum + row.amount, 0))} icon={<Banknote />} tone="green" sub="Cash out to suppliers" />
-        <StatCard label="Open bills" value={openBills.length} icon={<Truck />} tone="amber" sub={formatAED(openBills.reduce((sum, row) => sum + billBalance(row), 0))} />
+        <StatCard label="Total paid" value={formatSAR(payments.reduce((sum, row) => sum + row.amount, 0))} icon={<Banknote />} tone="green" sub="Cash out to suppliers" />
+        <StatCard label="Open bills" value={openBills.length} icon={<Truck />} tone="amber" sub={formatSAR(openBills.reduce((sum, row) => sum + billBalance(row), 0))} />
         <StatCard label="Fully settled bills" value={bills.filter((row) => row.status === "Paid").length} icon={<Banknote />} tone="blue" sub="No balance remaining" />
       </StatGrid>
 

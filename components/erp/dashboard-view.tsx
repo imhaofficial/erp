@@ -52,14 +52,14 @@ import {
   workforceMetrics,
 } from "@/lib/metrics";
 import {
-  formatAED,
+  formatSAR,
   formatDate,
   formatDateTime,
   formatMonth,
   formatNumber,
   formatMonth as monthLabel,
   getWorkerName,
-} from "@/lib/uae-data";
+} from "@/lib/ksa-data";
 
 const CHART = ["#0f766e", "#3f8f86", "#7fb3a9", "#c3d9d3", "#c99a3f", "#8b9ba3"];
 
@@ -155,8 +155,8 @@ export function DashboardView() {
     <div>
       <PageHeader
         eyebrow="Overview"
-        title="Dubai operations control centre"
-        description="Live prototype view of workforce deployment, certified revenue, payroll readiness and compliance exposure across the selected UAE entity. All figures derive from the shared mock dataset."
+        title="Riyadh operations control centre"
+        description="Live prototype view of workforce deployment, certified revenue, payroll readiness and compliance exposure across the selected Saudi entity. All figures derive from the shared mock dataset."
         actions={
           <>
             <select
@@ -184,14 +184,14 @@ export function DashboardView() {
       </StatGrid>
 
       <StatGrid className="mb-4">
-        <StatCard label="Invoiced (90 days)" value={formatAED(rev.invoiced)} sub={`${rev.invoices.length} tax invoices issued`} icon={<Receipt />} tone="teal" />
-        <StatCard label="Collected" value={formatAED(rev.collected)} sub={`${Math.round((rev.collected / (rev.invoiced || 1)) * 100)}% collection rate`} icon={<Banknote />} tone="green" trend={{ value: "+12.4%" }} />
-        <StatCard label="Receivables outstanding" value={formatAED(rev.outstanding)} sub={`${formatAED(rev.overdue)} overdue`} icon={<CircleAlert />} tone="amber" />
-        <StatCard label="Payables outstanding" value={formatAED(payable.payable)} sub={`${vendorBills.filter((b) => billBalance(b) > 0).length} open vendor bills`} icon={<Truck />} tone="rose" />
+        <StatCard label="Invoiced (90 days)" value={formatSAR(rev.invoiced)} sub={`${rev.invoices.length} tax invoices issued`} icon={<Receipt />} tone="teal" />
+        <StatCard label="Collected" value={formatSAR(rev.collected)} sub={`${Math.round((rev.collected / (rev.invoiced || 1)) * 100)}% collection rate`} icon={<Banknote />} tone="green" trend={{ value: "+12.4%" }} />
+        <StatCard label="Receivables outstanding" value={formatSAR(rev.outstanding)} sub={`${formatSAR(rev.overdue)} overdue`} icon={<CircleAlert />} tone="amber" />
+        <StatCard label="Payables outstanding" value={formatSAR(payable.payable)} sub={`${vendorBills.filter((b) => billBalance(b) > 0).length} open vendor bills`} icon={<Truck />} tone="rose" />
       </StatGrid>
 
       <StatGrid className="mb-5">
-        <StatCard label="Payroll · Nov 2026" value={formatAED(pay.net)} sub={`${pay.rows.length} workers · ${pay.paid} paid`} icon={<WalletCards />} tone="teal" />
+        <StatCard label="Payroll · Nov 2026" value={formatSAR(pay.net)} sub={`${pay.rows.length} workers · ${pay.paid} paid`} icon={<WalletCards />} tone="teal" />
         <StatCard label="Attendance today" value={`${todayRate}%`} sub={`${attendanceToday.filter((r) => r.status === "Present").length} present of ${attendanceToday.length}`} icon={<CalendarCheck2 />} tone="blue" />
         <StatCard label="Timesheets awaiting approval" value={formatNumber(pendingTimesheets.length)} sub="Operations review queue" icon={<ClipboardCheck />} tone="amber" />
         <StatCard label="Compliance alerts" value={formatNumber(expiring.length)} sub="Expired or expiring within 30 days" icon={<FileArchive />} tone="rose" />
@@ -201,7 +201,7 @@ export function DashboardView() {
         <Panel
           title="Revenue, cost and collections"
           description="Invoiced revenue against operating cost and cash collected"
-          action={<span className="chart-note">AED · Sep–Dec 2026</span>}
+          action={<span className="chart-note">SAR · Sep–Dec 2026</span>}
         >
           <div className="h-[248px] w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -209,7 +209,7 @@ export function DashboardView() {
                 <CartesianGrid strokeDasharray="3 3" stroke="#eef2f2" vertical={false} />
                 <XAxis dataKey="month" tick={{ fontSize: 10, fill: "#7c898e" }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 9, fill: "#9aa4a7" }} axisLine={false} tickLine={false} tickFormatter={(value) => `${Math.round(Number(value) / 1000)}k`} />
-                <Tooltip formatter={(value) => formatAED(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
+                <Tooltip formatter={(value) => formatSAR(Number(value))} contentStyle={{ fontSize: 11, borderRadius: 8 }} />
                 <Legend wrapperStyle={{ fontSize: 10 }} />
                 <Bar dataKey="revenue" name="Revenue" fill={CHART[0]} radius={[3, 3, 0, 0]} />
                 <Bar dataKey="cost" name="Cost" fill={CHART[3]} radius={[3, 3, 0, 0]} />
@@ -269,11 +269,11 @@ export function DashboardView() {
         <Panel title="Payroll readiness" description={`Run for ${monthLabel("2026-11")}`} action={<PanelLink href="/payroll">Payroll</PanelLink>}>
           <div className="flex flex-col gap-2">
             {[
-              { label: "Gross pay", value: formatAED(pay.gross) },
-              { label: "Allowances", value: formatAED(pay.allowances) },
-              { label: "Overtime", value: formatAED(pay.overtime) },
-              { label: "Deductions", value: formatAED(pay.deductions) },
-              { label: "Net payable", value: formatAED(pay.net) },
+              { label: "Gross pay", value: formatSAR(pay.gross) },
+              { label: "Allowances", value: formatSAR(pay.allowances) },
+              { label: "Overtime", value: formatSAR(pay.overtime) },
+              { label: "Deductions", value: formatSAR(pay.deductions) },
+              { label: "Net payable", value: formatSAR(pay.net) },
             ].map((row) => (
               <div key={row.label} className="flex items-center justify-between border-b border-dashed border-slate-100 pb-1 text-[10.5px]">
                 <span className="text-slate-500">{row.label}</span>
@@ -322,7 +322,7 @@ export function DashboardView() {
                     <span className="block h-full rounded-full bg-teal-600" style={{ width: `${Math.min(100, row.budgetUsage)}%` }} />
                   </span>
                 </span>
-                <span className="w-20 text-right text-[10.5px] font-semibold tabular-nums text-slate-700">{formatAED(row.revenue)}</span>
+                <span className="w-20 text-right text-[10.5px] font-semibold tabular-nums text-slate-700">{formatSAR(row.revenue)}</span>
                 <span className={`w-12 text-right text-[10.5px] font-semibold tabular-nums ${row.margin >= 20 ? "text-emerald-700" : "text-amber-700"}`}>{row.margin}%</span>
               </Link>
             ))}
@@ -338,7 +338,7 @@ export function DashboardView() {
                   <small className="block truncate text-[9.5px] text-slate-400">{clients.find((c) => c.id === invoice.clientId)?.name}</small>
                 </span>
                 <span className="shrink-0 text-right">
-                  <strong className="block tabular-nums text-slate-700">{formatAED(invoice.total)}</strong>
+                  <strong className="block tabular-nums text-slate-700">{formatSAR(invoice.total)}</strong>
                   <StatusBadge status={invoice.status} className="mt-0.5" />
                 </span>
               </Link>

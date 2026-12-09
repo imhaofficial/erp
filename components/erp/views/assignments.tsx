@@ -12,7 +12,7 @@ import { StatCard, StatGrid } from "@/components/erp/stat-card";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
-import { formatDate, getWorkerName, todayISO, type Assignment } from "@/lib/uae-data";
+import { formatDate, getWorkerName, todayISO, type Assignment } from "@/lib/ksa-data";
 
 export function AssignmentsView() {
   const store = useErp();
@@ -52,7 +52,7 @@ export function AssignmentsView() {
     { key: "workerId", label: "Worker", type: "select", required: true, options: workers.map((row) => ({ value: row.id, label: `${getWorkerName(row)} · ${row.code}` })) },
     { key: "clientId", label: "Client", type: "select", required: true, options: clients.map((row) => ({ value: row.id, label: row.name })) },
     { key: "projectId", label: "Project", type: "select", required: true, options: projects.map((row) => ({ value: row.id, label: `${row.code} · ${row.name}` })) },
-    { key: "siteId", label: "Site", type: "select", required: true, options: sites.map((row) => ({ value: row.id, label: `${row.code} · ${row.name} · ${row.emirate}` })) },
+    { key: "siteId", label: "Site", type: "select", required: true, options: sites.map((row) => ({ value: row.id, label: `${row.code} · ${row.name} · ${row.region}` })) },
     { key: "contractId", label: "Contract", type: "select", options: contracts.map((row) => ({ value: row.id, label: `${row.contractNo} · ${row.title.slice(0, 34)}` })) },
     { key: "role", label: "Role at project", required: true },
     { key: "shift", label: "Shift", type: "select", options: ["Day", "Night", "General", "Split"].map((value) => ({ value, label: value })) },

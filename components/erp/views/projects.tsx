@@ -12,7 +12,7 @@ import { StatCard, StatGrid } from "@/components/erp/stat-card";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
-import { formatAED, formatDate, type Project } from "@/lib/uae-data";
+import { formatSAR, formatDate, type Project } from "@/lib/ksa-data";
 import { useQueryParam } from "@/components/erp/use-query-param";
 
 export function ProjectsView() {
@@ -75,8 +75,8 @@ export function ProjectsView() {
       ),
     },
     { key: "manager", header: "Manager", render: (row) => <span className="text-[10px] text-slate-600">{row.manager}</span> },
-    { key: "contract", header: "Contract value", align: "right", sortValue: (row) => row.contractValue, render: (row) => <span className="tabular-nums">{formatAED(row.contractValue)}</span> },
-    { key: "revenue", header: "Revenue", align: "right", sortValue: (row) => row.revenue, render: (row) => <span className="tabular-nums text-emerald-700">{formatAED(row.revenue)}</span> },
+    { key: "contract", header: "Contract value", align: "right", sortValue: (row) => row.contractValue, render: (row) => <span className="tabular-nums">{formatSAR(row.contractValue)}</span> },
+    { key: "revenue", header: "Revenue", align: "right", sortValue: (row) => row.revenue, render: (row) => <span className="tabular-nums text-emerald-700">{formatSAR(row.revenue)}</span> },
     { key: "workers", header: "Workers", align: "right", sortValue: (row) => workers.filter((w) => w.projectId === row.id).length, render: (row) => <span className="tabular-nums">{workers.filter((w) => w.projectId === row.id).length}</span> },
     { key: "sites", header: "Sites", align: "right", render: (row) => <span className="tabular-nums">{sites.filter((s) => s.projectId === row.id).length}</span> },
     { key: "dates", header: "Timeline", sortValue: (row) => row.startDate, render: (row) => <span className="whitespace-nowrap text-[10px] tabular-nums text-slate-500">{formatDate(row.startDate)} → {formatDate(row.endDate)}</span> },
@@ -97,8 +97,8 @@ export function ProjectsView() {
 
       <StatGrid className="mb-4">
         <StatCard label="Projects" value={projects.length} icon={<ClipboardList />} sub={`${projects.filter((row) => row.status === "Active").length} active`} />
-        <StatCard label="Contract value" value={formatAED(projects.reduce((sum, row) => sum + row.contractValue, 0))} icon={<CircleDollarSign />} tone="blue" sub="Portfolio total" />
-        <StatCard label="Recognised revenue" value={formatAED(projects.reduce((sum, row) => sum + row.revenue, 0))} icon={<Activity />} tone="green" sub="From linked invoices" />
+        <StatCard label="Contract value" value={formatSAR(projects.reduce((sum, row) => sum + row.contractValue, 0))} icon={<CircleDollarSign />} tone="blue" sub="Portfolio total" />
+        <StatCard label="Recognised revenue" value={formatSAR(projects.reduce((sum, row) => sum + row.revenue, 0))} icon={<Activity />} tone="green" sub="From linked invoices" />
         <StatCard label="Average progress" value={`${Math.round(projects.reduce((sum, row) => sum + row.progress, 0) / (projects.length || 1))}%`} icon={<Activity />} tone="amber" sub="Weighted delivery" />
       </StatGrid>
 

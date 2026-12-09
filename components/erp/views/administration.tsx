@@ -23,7 +23,7 @@ import { DataTable, type Column } from "@/components/erp/data-table";
 import { FormDialog, type FormField, type FormValues } from "@/components/erp/form";
 import { RowActions } from "@/components/erp/row-actions";
 import { useErp } from "@/lib/store";
-import { formatDate, formatDateTime } from "@/lib/uae-data";
+import { formatDate, formatDateTime } from "@/lib/ksa-data";
 
 /* ───────────────────────── Users & roles ───────────────────────── */
 const PERMISSIONS = ["view", "create", "edit", "delete", "approve", "export"] as const;
@@ -411,7 +411,7 @@ export function CompanySettingsView() {
       <PageHeader
         title="Company settings"
         eyebrow="Administration"
-        description="Legal identity, VAT registration, payroll defaults, document numbering and localisation for the selected UAE entity."
+        description="Legal identity, VAT registration, payroll defaults, document numbering and localisation for the selected Saudi entity."
         breadcrumbs={[{ label: "Administration" }, { label: "Company settings" }]}
         actions={<Button size="sm" onClick={() => { store.updateSettings(values); store.notify("Company settings saved."); }}>Save settings</Button>}
       />
@@ -436,14 +436,14 @@ export function CompanySettingsView() {
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {[
-                ["legalName", "Legal name"], ["tradeName", "Trade name"], ["trn", "TRN"], ["emirate", "Emirate"],
+                ["legalName", "Legal name"], ["tradeName", "Trade name"], ["trn", "TRN"], ["region", "Region"],
                 ["address", "Registered address"], ["poBox", "P.O. Box"], ["phone", "Phone"], ["email", "Accounts email"],
               ].map(([key, label]) => (
                 <label key={key} className="flex flex-col gap-1 text-[10.5px] text-slate-600">
                   {label}
-                  {key === "emirate" ? (
-                    <select className="erp-select h-8" value={String(values.emirate)} onChange={(event) => set(key, event.target.value)}>
-                      {["Dubai", "Abu Dhabi", "Sharjah", "Ajman", "Ras Al Khaimah", "Fujairah", "Umm Al Quwain"].map((value) => (<option key={value} value={value}>{value}</option>))}
+                  {key === "region" ? (
+                    <select className="erp-select h-8" value={String(values.region)} onChange={(event) => set(key, event.target.value)}>
+                      {["Riyadh", "Makkah", "Madinah", "Eastern Province", "Al Qassim", "Asir", "Tabuk", "Hail", "Jazan", "Najran", "Al Bahah", "Al Jouf", "Northern Borders"].map((value) => (<option key={value} value={value}>{value}</option>))}
                     </select>
                   ) : (
                     <input className="h-8 rounded-md border border-slate-200 px-2 text-[11.5px]" value={String(values[key as keyof typeof values] ?? "")} onChange={(event) => set(key, event.target.value)} />
@@ -456,12 +456,12 @@ export function CompanySettingsView() {
           <Panel title="Financial and payroll defaults">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {[
-                ["currency", "Currency", ["AED"]], ["dateFormat", "Date format", ["DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"]],
-                ["fiscalYearStart", "Fiscal year start", ["01/01", "01/04"]], ["timezone", "Timezone", ["Asia/Dubai"]],
+                ["currency", "Currency", ["SAR"]], ["dateFormat", "Date format", ["DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"]],
+                ["fiscalYearStart", "Fiscal year start", ["01/01", "01/04"]], ["timezone", "Timezone", ["Asia/Riyadh"]],
                 ["paymentTerms", "Default payment terms", ["30 days from invoice date", "45 days from invoice date", "60 days from invoice date"]],
                 ["wpsProvider", "WPS presentation provider", ["Mock WPS file export (no bank connection)"]],
-                ["workingDays", "Working days", ["Sunday – Friday (6 days)", "Monday – Friday (5 days)"]],
-                ["weekend", "Weekend", ["Saturday & Sunday", "Friday & Saturday"]],
+                ["workingDays", "Working days", ["Sunday – Thursday (5 days)", "Sunday – Thursday (5 days)"]],
+                ["weekend", "Weekend", ["Friday & Saturday", "Thursday & Friday"]],
                 ["vatRegistration", "VAT registration", ["Registered", "Not registered"]],
               ].map(([key, label, options]) => (
                 <label key={String(key)} className="flex flex-col gap-1 text-[10.5px] text-slate-600">
@@ -509,7 +509,7 @@ export function CompanySettingsView() {
                   <span className="text-[8.5px] text-slate-500">TRN {values.trn}</span>
                 </div>
               </div>
-              <p className="mt-2 text-[8.5px] leading-relaxed text-slate-500">{values.address}, {values.emirate}, United Arab Emirates<br />{values.phone} · {values.email}</p>
+              <p className="mt-2 text-[8.5px] leading-relaxed text-slate-500">{values.address}, {values.region}, Saudi Arabia<br />{values.phone} · {values.email}</p>
               <p className="mt-2 text-[8px] text-slate-400">Tax Invoice · INV-26-1033 · Payment {values.paymentTerms}</p>
             </div>
           </Panel>
@@ -517,7 +517,7 @@ export function CompanySettingsView() {
             <DataList
               rows={[
                 { label: "Entity", value: store.company.shortName },
-                { label: "Emirate", value: values.emirate },
+                { label: "Region", value: values.region },
                 { label: "Currency", value: values.currency },
                 { label: "Timezone", value: values.timezone },
                 { label: "VAT", value: `${values.vatRate}%` },
@@ -615,7 +615,7 @@ export function DocumentSettingsView() {
           </div>
           <p className="mt-2 text-[9.5px] leading-relaxed text-slate-400">Alerts surface in the notification centre and the document expiry report. No email or SMS provider is connected in this prototype.</p>
           <div className="mt-3">
-            <p className="mb-1 text-[10px] font-semibold text-slate-600">UAE public holidays (sample)</p>
+            <p className="mb-1 text-[10px] font-semibold text-slate-600">Saudi public holidays (sample)</p>
             <div className="flex flex-col">
               {holidays.map((row) => (
                 <div key={row.id} className="flex items-center justify-between border-b border-slate-100 py-1 text-[10px] text-slate-600 last:border-0">

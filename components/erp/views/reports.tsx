@@ -34,12 +34,12 @@ import {
 } from "@/lib/metrics";
 import {
   daysUntil,
-  formatAED,
+  formatSAR,
   formatDate,
   formatMonth,
   formatNumber,
   getWorkerName,
-} from "@/lib/uae-data";
+} from "@/lib/ksa-data";
 
 const COLORS = ["#0f766e", "#3f8f86", "#7fb3a9", "#c3d9d3", "#c99a3f", "#8b9ba3"];
 
@@ -263,10 +263,10 @@ export function PayrollReportsView() {
         actions={<select aria-label="Month" className="erp-select h-8 text-[11px]" value={month} onChange={(event) => setMonth(event.target.value)}>{["2026-10", "2026-11", "2026-12"].map((value) => (<option key={value} value={value}>{formatMonth(value)}</option>))}</select>}
       />
       <StatGrid className="mb-4">
-        <StatCard label="Gross payroll" value={formatAED(totals.gross)} sub={`${rows.length} workers`} />
-        <StatCard label="Overtime cost" value={formatAED(totals.ot)} tone="amber" sub="Overtime component" />
-        <StatCard label="Deductions" value={formatAED(totals.ded)} tone="rose" sub="Absence, advances, other" />
-        <StatCard label="Net payable" value={formatAED(totals.net)} tone="green" sub="After deductions" />
+        <StatCard label="Gross payroll" value={formatSAR(totals.gross)} sub={`${rows.length} workers`} />
+        <StatCard label="Overtime cost" value={formatSAR(totals.ot)} tone="amber" sub="Overtime component" />
+        <StatCard label="Deductions" value={formatSAR(totals.ded)} tone="rose" sub="Absence, advances, other" />
+        <StatCard label="Net payable" value={formatSAR(totals.net)} tone="green" sub="After deductions" />
       </StatGrid>
       <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <BarPanel title="Net pay by department" data={byDept} horizontal />
@@ -296,11 +296,11 @@ export function ClientReportsView() {
   }).sort((a, b) => b.revenue - a.revenue);
 
   const columns: Column<(typeof rows)[number]>[] = [
-    { key: "client", header: "Client", sortValue: (row) => row.client.name, render: (row) => <Link href={`/clients/${row.client.id}`} className="block"><strong className="block text-[11px] text-slate-700">{row.client.name}</strong><small className="text-[9.5px] text-slate-400">{row.client.classification} · {row.client.emirate}</small></Link> },
+    { key: "client", header: "Client", sortValue: (row) => row.client.name, render: (row) => <Link href={`/clients/${row.client.id}`} className="block"><strong className="block text-[11px] text-slate-700">{row.client.name}</strong><small className="text-[9.5px] text-slate-400">{row.client.classification} · {row.client.region}</small></Link> },
     { key: "projects", header: "Projects", align: "right", sortValue: (row) => row.projects, render: (row) => <span className="tabular-nums">{row.projects}</span> },
     { key: "invoices", header: "Invoices", align: "right", render: (row) => <span className="tabular-nums">{row.invoices}</span> },
-    { key: "revenue", header: "Revenue", align: "right", sortValue: (row) => row.revenue, render: (row) => <span className="font-semibold tabular-nums">{formatAED(row.revenue)}</span> },
-    { key: "outstanding", header: "Outstanding", align: "right", sortValue: (row) => row.outstanding, render: (row) => <span className="tabular-nums text-rose-600">{formatAED(row.outstanding)}</span> },
+    { key: "revenue", header: "Revenue", align: "right", sortValue: (row) => row.revenue, render: (row) => <span className="font-semibold tabular-nums">{formatSAR(row.revenue)}</span> },
+    { key: "outstanding", header: "Outstanding", align: "right", sortValue: (row) => row.outstanding, render: (row) => <span className="tabular-nums text-rose-600">{formatSAR(row.outstanding)}</span> },
     { key: "status", header: "Status", render: (row) => <StatusBadge status={row.client.status} /> },
   ];
 
@@ -316,15 +316,15 @@ export function ClientReportsView() {
       />
       <StatGrid className="mb-4">
         <StatCard label="Clients" value={clients.length} sub={`${clients.filter((row) => row.status === "Active").length} active`} />
-        <StatCard label="Revenue" value={formatAED(rows.reduce((sum, row) => sum + row.revenue, 0))} tone="green" sub="Across all clients" />
-        <StatCard label="Outstanding" value={formatAED(rows.reduce((sum, row) => sum + row.outstanding, 0))} tone="rose" sub="Receivable balance" />
+        <StatCard label="Revenue" value={formatSAR(rows.reduce((sum, row) => sum + row.revenue, 0))} tone="green" sub="Across all clients" />
+        <StatCard label="Outstanding" value={formatSAR(rows.reduce((sum, row) => sum + row.outstanding, 0))} tone="rose" sub="Receivable balance" />
         <StatCard label="Avg projects / client" value={(rows.reduce((sum, row) => sum + row.projects, 0) / (clients.length || 1)).toFixed(1)} tone="blue" sub="Project density" />
       </StatGrid>
       <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <BarPanel title="Top clients by revenue" data={rows.slice(0, 8).map((row) => ({ name: row.client.name.split(" ")[0], value: Math.round(row.revenue) }))} />
         <BarPanel title="Project distribution" data={rows.slice(0, 8).map((row) => ({ name: row.client.name.split(" ")[0], value: row.projects }))} />
       </div>
-      <DataTable rows={rows} columns={columns} getRowId={(row) => row.client.id} searchPlaceholder="Search client…" searchFields={(row) => `${row.client.name} ${row.client.emirate}`} defaultPageSize={20} />
+      <DataTable rows={rows} columns={columns} getRowId={(row) => row.client.id} searchPlaceholder="Search client…" searchFields={(row) => `${row.client.name} ${row.client.region}`} defaultPageSize={20} />
     </div>
   );
 }
@@ -354,9 +354,9 @@ export function RevenueReportsView() {
     { key: "client", header: "Client", render: (row) => <span className="block max-w-[180px] truncate text-[10px] text-slate-600">{clients.find((c) => c.id === row.clientId)?.name}</span> },
     { key: "project", header: "Project", render: (row) => <span className="block max-w-[150px] truncate text-[10px] text-slate-500">{projects.find((p) => p.id === row.projectId)?.name ?? "—"}</span> },
     { key: "date", header: "Date", sortValue: (row) => row.date, render: (row) => <span className="tabular-nums text-[10px]">{formatDate(row.date)}</span> },
-    { key: "subtotal", header: "Net", align: "right", sortValue: (row) => row.subtotal, render: (row) => <span className="tabular-nums">{formatAED(row.subtotal)}</span> },
-    { key: "vat", header: "VAT", align: "right", render: (row) => <span className="tabular-nums text-slate-500">{formatAED(row.vat)}</span> },
-    { key: "total", header: "Total", align: "right", sortValue: (row) => row.total, render: (row) => <span className="font-semibold tabular-nums">{formatAED(row.total)}</span> },
+    { key: "subtotal", header: "Net", align: "right", sortValue: (row) => row.subtotal, render: (row) => <span className="tabular-nums">{formatSAR(row.subtotal)}</span> },
+    { key: "vat", header: "VAT", align: "right", render: (row) => <span className="tabular-nums text-slate-500">{formatSAR(row.vat)}</span> },
+    { key: "total", header: "Total", align: "right", sortValue: (row) => row.total, render: (row) => <span className="font-semibold tabular-nums">{formatSAR(row.total)}</span> },
     { key: "status", header: "Status", render: (row) => <StatusBadge status={row.status} /> },
   ];
 
@@ -372,10 +372,10 @@ export function RevenueReportsView() {
         actions={<select aria-label="Period" className="erp-select h-8 text-[11px]" value={month} onChange={(event) => setMonth(event.target.value)}><option value="all">All periods</option>{["2026-08", "2026-09", "2026-10", "2026-11", "2026-12"].map((value) => (<option key={value} value={value}>{formatMonth(value)}</option>))}</select>}
       />
       <StatGrid className="mb-4">
-        <StatCard label="Invoiced" value={formatAED(rev.invoiced)} sub={`${filtered.length} invoices`} />
-        <StatCard label="Credited" value={formatAED(rev.credited)} tone="rose" sub="Credit notes issued" />
-        <StatCard label="Collected" value={formatAED(rev.collected)} tone="green" sub={`${Math.round((rev.collected / (rev.invoiced || 1)) * 100)}% collection`} />
-        <StatCard label="Output VAT" value={formatAED(vat.output)} tone="violet" sub="5% standard rate" />
+        <StatCard label="Invoiced" value={formatSAR(rev.invoiced)} sub={`${filtered.length} invoices`} />
+        <StatCard label="Credited" value={formatSAR(rev.credited)} tone="rose" sub="Credit notes issued" />
+        <StatCard label="Collected" value={formatSAR(rev.collected)} tone="green" sub={`${Math.round((rev.collected / (rev.invoiced || 1)) * 100)}% collection`} />
+        <StatCard label="Output VAT" value={formatSAR(vat.output)} tone="violet" sub="15% standard rate" />
       </StatGrid>
       <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <BarPanel title="Revenue by month" data={byMonth} />
@@ -402,9 +402,9 @@ export function OutstandingReportsView() {
     { key: "invoice", header: "Invoice", sortValue: (row) => row.invoiceNo, render: (row) => <Link href={`/invoices/${row.id}`} className="text-[11px] text-teal-700 hover:underline">{row.invoiceNo}</Link> },
     { key: "client", header: "Client", render: (row) => <span className="block max-w-[180px] truncate text-[10px] text-slate-600">{clients.find((c) => c.id === row.clientId)?.name}</span> },
     { key: "due", header: "Due date", sortValue: (row) => row.dueDate, render: (row) => <span className="tabular-nums text-[10px]">{formatDate(row.dueDate)}</span> },
-    { key: "total", header: "Invoice", align: "right", render: (row) => <span className="tabular-nums">{formatAED(row.total)}</span> },
-    { key: "paid", header: "Paid", align: "right", render: (row) => <span className="tabular-nums text-emerald-700">{formatAED(row.paid)}</span> },
-    { key: "balance", header: "Balance", align: "right", sortValue: (row) => invoiceBalance(row), render: (row) => <span className="font-semibold tabular-nums">{formatAED(invoiceBalance(row))}</span> },
+    { key: "total", header: "Invoice", align: "right", render: (row) => <span className="tabular-nums">{formatSAR(row.total)}</span> },
+    { key: "paid", header: "Paid", align: "right", render: (row) => <span className="tabular-nums text-emerald-700">{formatSAR(row.paid)}</span> },
+    { key: "balance", header: "Balance", align: "right", sortValue: (row) => invoiceBalance(row), render: (row) => <span className="font-semibold tabular-nums">{formatSAR(invoiceBalance(row))}</span> },
     { key: "age", header: "Ageing", align: "right", sortValue: (row) => daysUntil(row.dueDate), render: (row) => { const days = -daysUntil(row.dueDate); return <span className={`tabular-nums text-[10px] ${days > 0 ? "font-semibold text-rose-600" : "text-slate-500"}`}>{days > 0 ? `${days}d overdue` : "Current"}</span>; } },
     { key: "status", header: "Status", render: (row) => <StatusBadge status={row.status} /> },
   ];
@@ -413,9 +413,9 @@ export function OutstandingReportsView() {
     { key: "bill", header: "Bill", sortValue: (row) => row.billNo, render: (row) => <Link href={`/vendor-bills/${row.id}`} className="text-[11px] text-teal-700 hover:underline">{row.billNo}</Link> },
     { key: "vendor", header: "Vendor", render: (row) => <span className="block max-w-[180px] truncate text-[10px] text-slate-600">{vendors.find((v) => v.id === row.vendorId)?.name}</span> },
     { key: "due", header: "Due date", sortValue: (row) => row.dueDate, render: (row) => <span className="tabular-nums text-[10px]">{formatDate(row.dueDate)}</span> },
-    { key: "total", header: "Bill", align: "right", render: (row) => <span className="tabular-nums">{formatAED(row.total)}</span> },
-    { key: "paid", header: "Paid", align: "right", render: (row) => <span className="tabular-nums text-emerald-700">{formatAED(row.paid)}</span> },
-    { key: "balance", header: "Balance", align: "right", sortValue: (row) => billBalance(row), render: (row) => <span className="font-semibold tabular-nums">{formatAED(billBalance(row))}</span> },
+    { key: "total", header: "Bill", align: "right", render: (row) => <span className="tabular-nums">{formatSAR(row.total)}</span> },
+    { key: "paid", header: "Paid", align: "right", render: (row) => <span className="tabular-nums text-emerald-700">{formatSAR(row.paid)}</span> },
+    { key: "balance", header: "Balance", align: "right", sortValue: (row) => billBalance(row), render: (row) => <span className="font-semibold tabular-nums">{formatSAR(billBalance(row))}</span> },
     { key: "age", header: "Ageing", align: "right", sortValue: (row) => daysUntil(row.dueDate), render: (row) => { const days = -daysUntil(row.dueDate); return <span className={`tabular-nums text-[10px] ${days > 0 ? "font-semibold text-rose-600" : "text-slate-500"}`}>{days > 0 ? `${days}d overdue` : "Current"}</span>; } },
     { key: "status", header: "Status", render: (row) => <StatusBadge status={row.status} /> },
   ];
@@ -439,17 +439,17 @@ export function OutstandingReportsView() {
         }
       />
       <StatGrid className="mb-4">
-        <StatCard label={tab === "receivable" ? "Total receivable" : "Total payable"} value={formatAED(buckets.reduce((sum, row) => sum + row.amount, 0))} sub={`${buckets.reduce((sum, row) => sum + row.count, 0)} open documents`} />
-        <StatCard label="Current" value={formatAED(buckets[0].amount)} tone="green" sub="Not yet due" />
-        <StatCard label="31–60 days" value={formatAED(buckets[2].amount + buckets[3].amount)} tone="amber" sub="Escalation required" />
-        <StatCard label="90+ days" value={formatAED(buckets[4].amount)} tone="rose" sub="Provision review" />
+        <StatCard label={tab === "receivable" ? "Total receivable" : "Total payable"} value={formatSAR(buckets.reduce((sum, row) => sum + row.amount, 0))} sub={`${buckets.reduce((sum, row) => sum + row.count, 0)} open documents`} />
+        <StatCard label="Current" value={formatSAR(buckets[0].amount)} tone="green" sub="Not yet due" />
+        <StatCard label="31–60 days" value={formatSAR(buckets[2].amount + buckets[3].amount)} tone="amber" sub="Escalation required" />
+        <StatCard label="90+ days" value={formatSAR(buckets[4].amount)} tone="rose" sub="Provision review" />
       </StatGrid>
       <Panel title={tab === "receivable" ? "Receivable ageing" : "Payable ageing"} className="mb-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-5">
           {buckets.map((row, index) => (
             <div key={row.label} className="rounded-md border border-slate-200 p-2">
               <span className="block text-[9px] uppercase tracking-wide text-slate-400">{row.label}</span>
-              <strong className="mt-1 block text-[12px] tabular-nums text-slate-800">{formatAED(row.amount)}</strong>
+              <strong className="mt-1 block text-[12px] tabular-nums text-slate-800">{formatSAR(row.amount)}</strong>
               <span className="text-[9px] text-slate-400">{row.count} documents</span>
               <span className="mt-1 block h-1 w-full overflow-hidden rounded-full bg-slate-100">
                 <span className="block h-full rounded-full" style={{ width: `${Math.min(100, Math.round((row.amount / Math.max(1, buckets.reduce((sum, item) => sum + item.amount, 0))) * 100))}%`, background: COLORS[index] }} />

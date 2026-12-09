@@ -1,30 +1,43 @@
 /**
- * Nizam ERP — UAE domain model.
+ * Nizam ERP — Saudi Arabian domain model.
  *
  * All records are fictional and generated locally for the frontend prototype.
- * No government, bank or payment integrations are implied by these types.
+ * No government (Absher, GOSI, ZATCA, Muqeem), bank or payment integrations
+ * are implied by these types.
  */
 
-export const EMIRATES = [
-  "Dubai",
-  "Abu Dhabi",
-  "Sharjah",
-  "Ajman",
-  "Ras Al Khaimah",
-  "Fujairah",
-  "Umm Al Quwain",
+export const REGIONS = [
+  "Riyadh",
+  "Makkah",
+  "Madinah",
+  "Eastern Province",
+  "Al Qassim",
+  "Asir",
+  "Tabuk",
+  "Hail",
+  "Jazan",
+  "Najran",
+  "Al Bahah",
+  "Al Jouf",
+  "Northern Borders",
 ] as const;
 
-export const CURRENCY = "AED";
-export const DEFAULT_VAT_RATE = 5;
-export const TIMEZONE = "Asia/Dubai";
+/** Backwards-compatible alias so older imports keep working. */
+export const EMIRATES = REGIONS;
+
+export const CURRENCY = "SAR";
+export const CURRENCY_SYMBOL = "SAR";
+export const DEFAULT_VAT_RATE = 15;
+export const TIMEZONE = "Asia/Riyadh";
+export const COUNTRY_NAME = "Saudi Arabia";
+export const COUNTRY_SHORT = "KSA";
 
 export type Company = {
   id: string;
   legalName: string;
   tradeName: string;
   shortName: string;
-  emirate: string;
+  region: string;
   address: string;
   city: string;
   trn: string;
@@ -71,15 +84,15 @@ export type Worker = {
   emergencyName: string;
   emergencyRelation: string;
   emergencyPhone: string;
-  emiratesId: string;
-  emiratesIdExpiry: string;
+  iqamaNumber: string;
+  iqamaExpiry: string;
   passportNumber: string;
   passportExpiry: string;
   visaType: string;
   visaNumber: string;
   visaExpiry: string;
-  labourCardNumber: string;
-  labourCardExpiry: string;
+  workPermitNumber: string;
+  workPermitExpiry: string;
   medicalExpiry: string;
   insuranceProvider: string;
   insurancePolicy: string;
@@ -134,7 +147,7 @@ export type Client = {
   email: string;
   trn: string;
   billingAddress: string;
-  emirate: string;
+  region: string;
   paymentTerms: string;
   creditLimit: number;
   classification: "Platinum" | "Gold" | "Silver" | "Standard";
@@ -167,7 +180,7 @@ export type Site = {
   name: string;
   projectId: string;
   clientId: string;
-  emirate: string;
+  region: string;
   location: string;
   supervisor: string;
   contactPhone: string;
@@ -206,7 +219,7 @@ export type Vendor = {
   email: string;
   trn: string;
   address: string;
-  emirate: string;
+  region: string;
   paymentTerms: string;
   bankName: string;
   iban: string;
@@ -562,7 +575,7 @@ export type CompanySettings = {
   companyId: string;
   legalName: string;
   tradeName: string;
-  emirate: string;
+  region: string;
   address: string;
   poBox: string;
   trn: string;
@@ -625,22 +638,22 @@ export type DemoData = {
 
 /* ─────────────────────────── Formatting ─────────────────────────── */
 
-export const formatAED = (amount: number, withSymbol = true) =>
-  new Intl.NumberFormat("en-AE", {
+export const formatSAR = (amount: number, withSymbol = true) =>
+  new Intl.NumberFormat("en-SA", {
     style: withSymbol ? "currency" : "decimal",
-    currency: "AED",
+    currency: "SAR",
     currencyDisplay: "code",
     maximumFractionDigits: 0,
   }).format(Number.isFinite(amount) ? amount : 0);
 
 export const formatMoney = (amount: number) =>
-  new Intl.NumberFormat("en-AE", {
+  new Intl.NumberFormat("en-SA", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(Number.isFinite(amount) ? amount : 0);
 
 export const formatNumber = (value: number) =>
-  new Intl.NumberFormat("en-AE").format(Number.isFinite(value) ? value : 0);
+  new Intl.NumberFormat("en-SA").format(Number.isFinite(value) ? value : 0);
 
 export const formatDate = (value: string) => {
   if (!value) return "—";
@@ -650,7 +663,7 @@ export const formatDate = (value: string) => {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
-    timeZone: "Asia/Dubai",
+    timeZone: "Asia/Riyadh",
   }).format(date);
 };
 
@@ -664,7 +677,7 @@ export const formatDateTime = (value: string) => {
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-    timeZone: "Asia/Dubai",
+    timeZone: "Asia/Riyadh",
   }).format(date);
 };
 
@@ -675,11 +688,28 @@ export const formatMonth = (value: string) => {
   return new Intl.DateTimeFormat("en-GB", {
     month: "long",
     year: "numeric",
-    timeZone: "Asia/Dubai",
+    timeZone: "Asia/Riyadh",
   }).format(date);
 };
 
 export const todayISO = () => new Date().toISOString().slice(0, 10);
+
+/** Hijri preview used on Saudi documents (Gregorian stays the system of record). */
+export const formatHijri = (value: string) => {
+  if (!value) return "—";
+  const date = new Date(`${value.slice(0, 10)}T12:00:00`);
+  if (Number.isNaN(date.getTime())) return "—";
+  try {
+    return new Intl.DateTimeFormat("en-SA-u-ca-islamic-umalqura", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      timeZone: "Asia/Riyadh",
+    }).format(date);
+  } catch {
+    return "—";
+  }
+};
 
 export const daysUntil = (dateValue: string) => {
   if (!dateValue) return 0;

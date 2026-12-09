@@ -4,7 +4,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: { default: 'Nizam ERP | Workforce & Rental Management', template: '%s | Nizam ERP' },
-  description: 'A complete workforce, manpower, rental, HR and finance ERP workspace for UAE operations.',
+  description: 'A complete workforce, manpower, rental, HR and finance ERP workspace for Saudi operations.',
   icons: {
     icon: [
       {

@@ -10,7 +10,7 @@ import { StatCard, StatGrid } from "@/components/erp/stat-card";
 import { StatusBadge } from "@/components/erp/status-badge";
 import { Panel } from "@/components/erp/panel";
 import { useErp } from "@/lib/store";
-import { formatMonth, getWorkerName, type Timesheet } from "@/lib/uae-data";
+import { formatMonth, getWorkerName, type Timesheet } from "@/lib/ksa-data";
 
 export function TimesheetsView() {
   const store = useErp();

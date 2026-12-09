@@ -15,7 +15,7 @@ import { computeTotals, emptyLine } from "@/components/erp/line-items";
 import { useErp } from "@/lib/store";
 import { useCreateFlag } from "@/components/erp/use-query-param";
 import { invoiceBalance } from "@/lib/metrics";
-import { formatAED, formatDate, type CreditNote } from "@/lib/uae-data";
+import { formatSAR, formatDate, type CreditNote } from "@/lib/ksa-data";
 
 export function CreditNotesView() {
   const store = useErp();
@@ -37,7 +37,7 @@ export function CreditNotesView() {
     if (!invoice) return "Select a valid invoice.";
     const totals = computeTotals(items);
     if (totals.total > invoiceBalance(invoice)) {
-      return `The credit note value (${formatAED(totals.total)}) exceeds the outstanding balance on ${invoice.invoiceNo} (${formatAED(invoiceBalance(invoice))}).`;
+      return `The credit note value (${formatSAR(totals.total)}) exceeds the outstanding balance on ${invoice.invoiceNo} (${formatSAR(invoiceBalance(invoice))}).`;
     }
     store.create(
       "creditNotes",
@@ -88,9 +88,9 @@ export function CreditNotesView() {
     },
     { key: "client", header: "Client", render: (row) => <span className="block max-w-[180px] truncate text-[10.5px] text-slate-600">{clients.find((c) => c.id === row.clientId)?.name ?? "—"}</span> },
     { key: "invoice", header: "Invoice", render: (row) => <span className="text-[10px] text-slate-500">{invoices.find((i) => i.id === row.invoiceId)?.invoiceNo ?? "—"}</span> },
-    { key: "subtotal", header: "Net", align: "right", render: (row) => <span className="tabular-nums">{formatAED(row.subtotal)}</span> },
-    { key: "vat", header: "VAT", align: "right", render: (row) => <span className="tabular-nums text-slate-500">{formatAED(row.vat)}</span> },
-    { key: "total", header: "Credit total", align: "right", sortValue: (row) => row.total, render: (row) => <span className="font-semibold tabular-nums text-rose-600">{formatAED(row.total)}</span> },
+    { key: "subtotal", header: "Net", align: "right", render: (row) => <span className="tabular-nums">{formatSAR(row.subtotal)}</span> },
+    { key: "vat", header: "VAT", align: "right", render: (row) => <span className="tabular-nums text-slate-500">{formatSAR(row.vat)}</span> },
+    { key: "total", header: "Credit total", align: "right", sortValue: (row) => row.total, render: (row) => <span className="font-semibold tabular-nums text-rose-600">{formatSAR(row.total)}</span> },
     { key: "status", header: "Status", render: (row) => <StatusBadge status={row.status} /> },
   ];
 
@@ -108,9 +108,9 @@ export function CreditNotesView() {
 
       <StatGrid className="mb-4">
         <StatCard label="Credit notes" value={notes.length} icon={<FileArchive />} sub={`${notes.filter((row) => row.status === "Issued").length} issued`} />
-        <StatCard label="Total credited" value={formatAED(notes.filter((row) => row.status !== "Draft").reduce((sum, row) => sum + row.total, 0))} icon={<Undo2 />} tone="rose" sub="Applied against invoices" />
+        <StatCard label="Total credited" value={formatSAR(notes.filter((row) => row.status !== "Draft").reduce((sum, row) => sum + row.total, 0))} icon={<Undo2 />} tone="rose" sub="Applied against invoices" />
         <StatCard label="Drafts" value={notes.filter((row) => row.status === "Draft").length} icon={<FileCheck2 />} tone="amber" sub="Awaiting issue" />
-        <StatCard label="VAT adjustment" value={formatAED(notes.filter((row) => row.status !== "Draft").reduce((sum, row) => sum + row.vat, 0))} icon={<FileArchive />} tone="violet" sub="Output VAT reduced" />
+        <StatCard label="VAT adjustment" value={formatSAR(notes.filter((row) => row.status !== "Draft").reduce((sum, row) => sum + row.vat, 0))} icon={<FileArchive />} tone="violet" sub="Output VAT reduced" />
       </StatGrid>
 
       <DataTable
